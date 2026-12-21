@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><title>02-zones-conduits</title><style>
+@page { size: A4; margin: 18mm 20mm; }
+body { font-family: 'Cambria', 'Georgia', serif; font-size: 11pt; color: #1a1a1a; line-height: 1.45; }
+h1 { font-size: 17pt; font-weight: bold; border-bottom: 1pt solid #1a1a1a; padding-bottom: 3pt; margin-bottom: 10pt; }
+h2 { font-size: 13pt; font-weight: bold; margin-top: 16pt; }
+h3 { font-size: 11.5pt; font-weight: bold; font-style: italic; margin-top: 12pt; }
+p { text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-family: 'Calibri', sans-serif; font-size: 9pt; }
+th, td { border: 0.75pt solid #666; padding: 3pt 5pt; text-align: left; vertical-align: top; background: #fff; }
+th { font-weight: bold; }
+code { font-family: Consolas, monospace; font-size: 9pt; }
+pre { border: 0.75pt solid #999; padding: 6pt; white-space: pre-wrap; font-size: 9pt; font-family: Consolas, monospace; }
+img { max-width: 100%; border: 0.75pt solid #999; margin-top: 6pt; }
+em { color: #333; }
+blockquote { border-left: 2pt solid #999; margin-left: 0; padding-left: 8pt; color: #333; }
+</style></head><body><h1>Zones, conduits et matrice de flux - agence de Douala</h1>
+<p>Document de production, aligné sur IEC 62443 et sur ce qui est réellement configuré dans
+<code>../../configs/pare-feu/</code>. Rendu de référence : <code>../LIVRABLE.md</code>.</p>
+<h2>1. Zones et niveau cible</h2>
+<p>Le niveau cible (SL-T) est le niveau de sécurité visé pour la zone, décidé par le RSSI après
+évaluation du risque. Les niveaux atteints (SL-A) restent à mesurer.</p>
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>VLAN</th>
+<th>Réseau</th>
+<th>Niveau Purdue</th>
+<th>SL-T</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z0 - Internet / WAN</td>
+<td>-</td>
+<td>NAT</td>
+<td>5</td>
+<td>0</td>
+<td>Zone non fiable, aucun flux entrant</td>
+</tr>
+<tr>
+<td>Z1 - IoT</td>
+<td>70</td>
+<td>10.20.70.0/24</td>
+<td>1-2</td>
+<td>1</td>
+<td>Objets peu critiques mais compromettables, isolés</td>
+</tr>
+<tr>
+<td>Z2 - Services IoT</td>
+<td>71</td>
+<td>10.20.71.0/24</td>
+<td>3,5</td>
+<td>2</td>
+<td>Concentre le broker, l'enregistreur et les journaux</td>
+</tr>
+<tr>
+<td>Z3 - OT contrôle</td>
+<td>80</td>
+<td>10.20.80.0/24</td>
+<td>2</td>
+<td>3</td>
+<td>Agit sur le physique (groupe électrogène)</td>
+</tr>
+<tr>
+<td>Z4 - OT supervision</td>
+<td>81</td>
+<td>10.20.81.0/24</td>
+<td>3</td>
+<td>3</td>
+<td>Station d'ingénierie : accès privilégié aux automates</td>
+</tr>
+<tr>
+<td>Z5 - Administration</td>
+<td>99</td>
+<td>10.20.99.0/24</td>
+<td>4</td>
+<td>3</td>
+<td>Postes et comptes à hauts privilèges</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">                      Z0 - Internet / WAN
+                              │  ✕ aucun flux entrant
+                        ┌─────┴─────┐
+                        │  FW-DLA   │
+                        └─┬──┬──┬──┬┘
+          ┌───────────────┘  │  │  └────────────────┐
+   Z1 IoT (70)        Z2 Services IoT (71)     Z5 Admin (99)
+   IOT-SIM .20        SRV-IOT .10              POSTE-ADMIN .50
+          │                 │  ▲                    │
+          └── C1 ──────────►│  └──── C4 ◄───────────┘
+                            │  ▲
+                     F29    │  │
+   Z4 OT supervision (81)   │  │      Z3 OT contrôle (80)
+   ENG-ST .10 ──────────────┘  │      PLC-GE .10
+        │                     │          ▲
+        └──── C2 Modbus 502 / web 8080 ──┘
+   SONDE-OT .20 écoute une copie du VLAN 80 (sans IP)
+</code></pre>
+<p>Aucun flux direct entre l'entreprise (Z5) et l'OT (Z3, Z4) : l'administration passe par des conduits
+explicites et le contrôle n'initie jamais de connexion. Aucune redirection de port n'existe.</p>
+<h2>2. Conduits</h2>
+<table>
+<thead>
+<tr>
+<th>Conduit</th>
+<th>De</th>
+<th>Vers</th>
+<th>Contenu</th>
+<th>Règle pare-feu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Z1</td>
+<td>Z2 (et retour RTSP)</td>
+<td>MQTT TLS, mises à jour, NTP, enregistreur vers caméras</td>
+<td>IOT + SRVIOT du TP8c.1</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Z4</td>
+<td>Z3</td>
+<td>Modbus 502, interface web 8080</td>
+<td>OTSUP : H_ENG vers H_PLC</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Z5</td>
+<td>Z2</td>
+<td>SSH d'administration</td>
+<td>LAN : H_ADMIN vers H_SRVIOT</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Z2</td>
+<td>Z5</td>
+<td>Journaux syslog</td>
+<td>SRVIOT : H_SRVIOT vers H_ADMIN</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Z5</td>
+<td>Z4</td>
+<td>SSH vers la station d'ingénierie</td>
+<td>LAN : H_ADMIN vers H_ENG</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Z4</td>
+<td>Z5</td>
+<td>Alertes de la sonde OT</td>
+<td>OTSUP : H_SONDE vers H_ADMIN</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Z4</td>
+<td>Z2</td>
+<td>Copie du niveau de carburant</td>
+<td>OTSUP : H_ENG vers H_SRVIOT</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Matrice de flux F20 à F29</h2>
+<table>
+<thead>
+<tr>
+<th>Flux</th>
+<th>Source</th>
+<th>Destination</th>
+<th>Port</th>
+<th>Conduit</th>
+<th>État configuré</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F20</td>
+<td>IOT-SIM</td>
+<td>SRV-IOT</td>
+<td>TCP 8883 (MQTT TLS)</td>
+<td>C1</td>
+<td>Pass NET_IOT -&gt; H_SRVIOT (P_IOT_MONTANT)</td>
+</tr>
+<tr>
+<td>F21</td>
+<td>SRV-IOT</td>
+<td>IOT-SIM</td>
+<td>TCP 8554 (RTSP)</td>
+<td>C1</td>
+<td>Pass H_SRVIOT -&gt; NET_IOT 8554</td>
+</tr>
+<tr>
+<td>F22</td>
+<td>IOT-SIM</td>
+<td>SRV-IOT</td>
+<td>TCP 443 (mises à jour)</td>
+<td>C1</td>
+<td>Pass NET_IOT -&gt; H_SRVIOT (P_IOT_MONTANT)</td>
+</tr>
+<tr>
+<td>F23</td>
+<td>IOT-SIM</td>
+<td>FW-DLA</td>
+<td>UDP 123 (NTP)</td>
+<td>C1</td>
+<td>Pass NET_IOT -&gt; IOT address</td>
+</tr>
+<tr>
+<td>F24</td>
+<td>SRV-IOT</td>
+<td>POSTE-ADMIN</td>
+<td>UDP 514 (syslog)</td>
+<td>C4</td>
+<td>Pass H_SRVIOT -&gt; H_ADMIN</td>
+</tr>
+<tr>
+<td>F25</td>
+<td>POSTE-ADMIN</td>
+<td>SRV-IOT</td>
+<td>TCP 22 (SSH)</td>
+<td>C3</td>
+<td>Pass H_ADMIN -&gt; H_SRVIOT</td>
+</tr>
+<tr>
+<td>F26</td>
+<td>ENG-ST</td>
+<td>PLC-GE</td>
+<td>TCP 502, 8080</td>
+<td>C2</td>
+<td>Pass H_ENG -&gt; H_PLC</td>
+</tr>
+<tr>
+<td>F27</td>
+<td>POSTE-ADMIN</td>
+<td>ENG-ST</td>
+<td>TCP 22 (SSH)</td>
+<td>C5</td>
+<td>Pass H_ADMIN -&gt; H_ENG</td>
+</tr>
+<tr>
+<td>F28</td>
+<td>SONDE-OT</td>
+<td>POSTE-ADMIN</td>
+<td>UDP 514 (alertes)</td>
+<td>C6</td>
+<td>Pass H_SONDE -&gt; H_ADMIN</td>
+</tr>
+<tr>
+<td>F29</td>
+<td>ENG-ST</td>
+<td>SRV-IOT</td>
+<td>TCP 8883 (carburant)</td>
+<td>C7</td>
+<td>Pass H_ENG -&gt; H_SRVIOT</td>
+</tr>
+</tbody>
+</table>
+<p>Tous les autres flux sont refusés et journalisés par la règle de refus par défaut de chaque
+interface. Les réponses de l'automate (Z3) passent par le suivi d'état, sans règle sur OTCTRL.</p></body></html>

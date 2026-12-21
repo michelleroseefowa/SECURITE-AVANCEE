@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><title>01-politique-iot</title><style>
+@page { size: A4; margin: 18mm 20mm; }
+body { font-family: 'Cambria', 'Georgia', serif; font-size: 11pt; color: #1a1a1a; line-height: 1.45; }
+h1 { font-size: 17pt; font-weight: bold; border-bottom: 1pt solid #1a1a1a; padding-bottom: 3pt; margin-bottom: 10pt; }
+h2 { font-size: 13pt; font-weight: bold; margin-top: 16pt; }
+h3 { font-size: 11.5pt; font-weight: bold; font-style: italic; margin-top: 12pt; }
+p { text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-family: 'Calibri', sans-serif; font-size: 9pt; }
+th, td { border: 0.75pt solid #666; padding: 3pt 5pt; text-align: left; vertical-align: top; background: #fff; }
+th { font-weight: bold; }
+code { font-family: Consolas, monospace; font-size: 9pt; }
+pre { border: 0.75pt solid #999; padding: 6pt; white-space: pre-wrap; font-size: 9pt; font-family: Consolas, monospace; }
+img { max-width: 100%; border: 0.75pt solid #999; margin-top: 6pt; }
+em { color: #333; }
+blockquote { border-left: 2pt solid #999; margin-left: 0; padding-left: 8pt; color: #333; }
+</style></head><body><h1>Politique de sécurité des objets connectés - CamTrust Bank</h1>
+<p>Version 1.0 - [date] - Rédigée pour le RSSI, à approuver par la Direction générale.
+Fichier de référence : ce document s'applique tel quel dans les services achats, moyens généraux et
+informatique.</p>
+<h2>1. Champ d'application</h2>
+<p>Tout équipement connecté qui n'est ni un poste de travail ni un serveur : caméras IP, sondes,
+automates, capteurs, équipements de bâtiment, badges, imprimantes connectées, objets des
+prestataires. La politique couvre toutes les agences, le siège et les sous-traitants. Un objet
+acheté, loué ou fourni entre dans le champ dès qu'il se raccorde au réseau de la banque.</p>
+<h2>2. Rôles et responsabilités</h2>
+<table>
+<thead>
+<tr>
+<th>Rôle</th>
+<th>Qui</th>
+<th>Ce qu'il fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Propriétaire</td>
+<td>Direction métier qui exprime le besoin</td>
+<td>Décide de l'achat, finance, assume le risque résiduel</td>
+</tr>
+<tr>
+<td>Exploitant</td>
+<td>Moyens généraux</td>
+<td>Installe, gère les comptes, applique les mises à jour, retire les objets</td>
+</tr>
+<tr>
+<td>Prestataire</td>
+<td>Fournisseur ou intégrateur</td>
+<td>Documente, maintient, intervient à distance par le bastion, sous contrat</td>
+</tr>
+<tr>
+<td>RSSI</td>
+<td>Sécurité</td>
+<td>Cadre, valide les exceptions, surveille, audite ; peut bloquer un raccordement</td>
+</tr>
+<tr>
+<td>Informatique</td>
+<td>DSI</td>
+<td>Héberge les services, applique la segmentation, fournit bastion et SIEM</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Règles d'achat</h2>
+<ul>
+<li>Aucun bon de commande d'objet connecté sans la <strong>checklist d'achat</strong> remplie et l'avis du RSSI.</li>
+<li>Exigences minimales : identifiants uniques et modifiables, mises à jour signées et durée de
+  support annoncée, pas de cloud du fabricant obligatoire, protocoles locaux documentés
+  (RTSP/ONVIF), journalisation, possibilité de désactiver les services inutiles.</li>
+<li>Le fournisseur remet la documentation de sécurité et une adresse de signalement.</li>
+<li>Tout matériel refusé est motivé par écrit.</li>
+</ul>
+<h2>4. Mise en service - les huit étapes</h2>
+<p>Aucun objet ne se raccorde au réseau avant les étapes 1 à 4.</p>
+<ol>
+<li><strong>Inventaire et classement</strong> : qui l'utilise, à quoi il sert, quelles données il traite.</li>
+<li><strong>Vérification de l'achat</strong> : checklist, contrat, documentation, support.</li>
+<li><strong>Segmentation et adressage</strong> : VLAN dédié, passerelle du segment, jamais d'accès Internet direct.</li>
+<li><strong>Durcissement avant raccordement</strong> : mots de passe uniques, services inutiles coupés,
+   micrologiciel à jour.</li>
+<li><strong>Comptes et certificats</strong> : compte nominatif, TLS pour les objets qui le supportent.</li>
+<li><strong>Journalisation et supervision</strong> : flux vers le collecteur, alertes connues du RSSI.</li>
+<li><strong>Tests de recette</strong> : flux autorisés, refus des flux non prévus, alerte de détection.</li>
+<li><strong>Registre et formation</strong> : fiche d'inventaire, étiquette, formation de l'exploitant, revue annuelle.</li>
+</ol>
+<h2>5. Interdits</h2>
+<ul>
+<li>Redirection de port (NAT) vers un objet, même temporaire.</li>
+<li>Accès cellulaire (4G/5G) non déclaré.</li>
+<li>Cloud du fabricant sans décision écrite du RSSI.</li>
+<li>Identifiants d'usine conservés, comptes partagés, mots de passe dans un document ou un script.</li>
+<li>Télémaintenance hors du bastion.</li>
+<li>Branchement d'un objet sur le réseau des postes ou des guichets.</li>
+</ul>
+<p>Toute dérogation est écrite, datée, limitée dans le temps, signée par le RSSI et revue.</p>
+<h2>6. Télémaintenance</h2>
+<p>Uniquement par le bastion d'administration, avec compte nominatif, journalisation de la session,
+fenêtre validée et présence de l'exploitant. Le prestataire n'obtient jamais d'accès direct aux
+objets ni de compte partagé.</p>
+<h2>7. Surveillance</h2>
+<p>Les flux des zones IoT et OT sont journalisés et envoyés au SIEM. Sont alertés : un objet qui
+cherche Internet, une écriture Modbus hors station d'ingénierie, une nouvelle source, une sonde
+muette. L'exploitant est prévenu, le RSSI traite l'alerte et décide de l'isolement. Les refus sont
+revus chaque mois, la matrice de flux chaque année.</p>
+<h2>8. Fin de vie</h2>
+<p>Retrait du réseau d'abord, puis effacement des données (supports locaux et cloud), suppression des
+comptes, désactivation des radios. Le registre est mis à jour et le matériel rejoint la filière de
+recyclage. Un objet dont le support fabricant est terminé entre dans un plan de remplacement sous
+six mois, ou fait l'objet d'une exception signée du RSSI.</p>
+<h2>9. Cadre légal</h2>
+<p>La loi n° 2010/012 (cybersécurité et cybercriminalité), la loi n° 2010/013 (communications
+électroniques) et la loi n° 2024/017 (protection des données personnelles) encadrent ces
+traitements. Les images des caméras et les journaux peuvent contenir des données personnelles :
+finalité limitée, conservation bornée, accès restreint et tracé. Tout incident est signalé au RSSI,
+qui saisit les autorités compétentes. En cas de doute, le service juridique tranche.</p>
+<hr />
+<p>Approuvée par : ______________________ (RSSI)   Date : __________</p></body></html>

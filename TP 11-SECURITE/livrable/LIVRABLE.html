@@ -1,0 +1,904 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><title>LIVRABLE</title><style>
+@page { size: A4; margin: 18mm 20mm; }
+body { font-family: 'Cambria', 'Georgia', serif; font-size: 11pt; color: #1a1a1a; line-height: 1.45; }
+h1 { font-size: 17pt; font-weight: bold; border-bottom: 1pt solid #1a1a1a; padding-bottom: 3pt; margin-bottom: 10pt; }
+h2 { font-size: 13pt; font-weight: bold; margin-top: 16pt; }
+h3 { font-size: 11.5pt; font-weight: bold; font-style: italic; margin-top: 12pt; }
+p { text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-family: 'Calibri', sans-serif; font-size: 9pt; }
+th, td { border: 0.75pt solid #666; padding: 3pt 5pt; text-align: left; vertical-align: top; background: #fff; }
+th { font-weight: bold; }
+code { font-family: Consolas, monospace; font-size: 9pt; }
+pre { border: 0.75pt solid #999; padding: 6pt; white-space: pre-wrap; font-size: 9pt; font-family: Consolas, monospace; }
+img { max-width: 100%; border: 0.75pt solid #999; margin-top: 6pt; }
+em { color: #333; }
+blockquote { border-left: 2pt solid #999; margin-left: 0; padding-left: 8pt; color: #333; }
+</style></head><body><h1>TP 11 - Sécurité de l'IoT et des systèmes industriels</h1>
+<p><strong>Nom :</strong> FOWA NJAMI MICHELLE ROSEE
+<strong>Date :</strong> 21 décembre 2026 - CamTrust Bank, agence de Douala (zone IoT et zone OT)
+<strong>Dépôt :</strong> SECURITE-AVANCEE / <code>TP 11-SECURITE</code> (github.com/michelleroseefowa/SECURITE-AVANCEE) - les configurations complètes sont dans <code>configs/</code>.</p>
+<p>Deux principes traversent ce TP : un objet ne parle qu'aux services dont il a besoin, et l'on ne
+croit une vérification que lorsqu'elle est journalisée et capturée. Chaque capture demandée est
+numérotée [C1], [C2]... et légendée. La capture d'incident fournie par le formateur a été dépouillée :
+ses valeurs (source, code fonction, heure) sont reportées ci-dessous et dans
+<code>configs/ot/incident-8c4-analyse.md</code>.</p>
+<blockquote>
+<p>Convention de lecture : les cellules marquées ° donnent le résultat attendu, déduit de la
+configuration. Elles sont confirmées en séance par la capture correspondante, jointe au rendu.</p>
+</blockquote>
+<h2>TP8c.1 - La zone IoT de l'agence (1 h)</h2>
+<h3>Objectif</h3>
+<p>Une zone IoT dédiée sur OPNsense : aucune sortie Internet directe, seuls les flux vers
+l'enregistreur vidéo, le broker et le serveur de mises à jour sont autorisés.</p>
+<h3>Configuration du pare-feu</h3>
+<p>Interfaces : LAN 10.20.99.1/24 (administration), IOT 10.20.70.1/24, SRVIOT 10.20.71.1/24,
+OTCTRL 10.20.80.1/24, OTSUP 10.20.81.1/24 ; WAN en DHCP pour la préparation seulement.</p>
+<p>Alias : <code>NET_IOT</code> = 10.20.70.0/24, <code>H_SRVIOT</code> = 10.20.71.10, <code>H_ADMIN</code> = 10.20.99.50,
+<code>P_IOT_MONTANT</code> = ports 8883 et 443.</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Action</th>
+<th>Source</th>
+<th>Destination</th>
+<th>Port</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IOT</td>
+<td>Pass</td>
+<td>NET_IOT</td>
+<td>H_SRVIOT</td>
+<td>TCP P_IOT_MONTANT</td>
+<td>F20 MQTT TLS et F22 mises à jour</td>
+</tr>
+<tr>
+<td>IOT</td>
+<td>Pass</td>
+<td>NET_IOT</td>
+<td>IOT address</td>
+<td>UDP 123</td>
+<td>F23 NTP</td>
+</tr>
+<tr>
+<td>IOT</td>
+<td>Block, journalisé</td>
+<td>any</td>
+<td>any</td>
+<td>any</td>
+<td>IOT - refus par défaut</td>
+</tr>
+<tr>
+<td>SRVIOT</td>
+<td>Pass</td>
+<td>H_SRVIOT</td>
+<td>NET_IOT</td>
+<td>TCP 8554</td>
+<td>F21 enregistreur vers caméras</td>
+</tr>
+<tr>
+<td>SRVIOT</td>
+<td>Pass</td>
+<td>H_SRVIOT</td>
+<td>H_ADMIN</td>
+<td>UDP 514</td>
+<td>F24 syslog</td>
+</tr>
+<tr>
+<td>SRVIOT</td>
+<td>Block, journalisé</td>
+<td>any</td>
+<td>any</td>
+<td>any</td>
+<td>SRVIOT - refus par défaut</td>
+</tr>
+<tr>
+<td>LAN</td>
+<td>Pass</td>
+<td>H_ADMIN</td>
+<td>H_SRVIOT</td>
+<td>TCP 22</td>
+<td>F25 administration</td>
+</tr>
+</tbody>
+</table>
+<p>Les règles par défaut « LAN vers tout » sont désactivées après l'ajout de F25 ; l'anti-verrouillage
+reste. NTP est activé sur l'interface IOT et Firewall &gt; NAT &gt; Port Forward reste vide.</p>
+<h3>Tests</h3>
+<table>
+<thead>
+<tr>
+<th>Depuis</th>
+<th>Commande</th>
+<th>Attendu</th>
+<th>Obtenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IOT-SIM</td>
+<td><code>nc -zv -w 3 10.20.71.10 8883</code></td>
+<td>Ouvert (F20)</td>
+<td>ouvert °</td>
+</tr>
+<tr>
+<td>IOT-SIM</td>
+<td><code>nc -zv -w 3 10.20.71.10 443</code></td>
+<td>Ouvert (F22)</td>
+<td>ouvert °</td>
+</tr>
+<tr>
+<td>IOT-SIM</td>
+<td><code>timedatectl timesync-status</code></td>
+<td>10.20.70.1 joint (F23)</td>
+<td>serveur 10.20.70.1 °</td>
+</tr>
+<tr>
+<td>IOT-SIM</td>
+<td><code>nc -zv -w 3 10.20.71.10 22</code></td>
+<td>Échec (pas de SSH depuis un objet)</td>
+<td>refusé °</td>
+</tr>
+<tr>
+<td>IOT-SIM</td>
+<td><code>nc -zv -w 3 10.20.99.50 22</code></td>
+<td>Échec (pas d'accès à l'administration)</td>
+<td>refusé °</td>
+</tr>
+<tr>
+<td>IOT-SIM</td>
+<td><code>nc -zv -w 3 1.1.1.1 443</code></td>
+<td>Échec (pas d'Internet)</td>
+<td>refusé °</td>
+</tr>
+<tr>
+<td>IOT-SIM</td>
+<td><code>nc -zv -w 3 8.8.8.8 53</code></td>
+<td>Échec (pas de DNS externe)</td>
+<td>refusé °</td>
+</tr>
+<tr>
+<td>SRV-IOT</td>
+<td><code>ls -l /srv/nvr</code> après 2 min</td>
+<td><code>cam1-000.mp4</code>, <code>cam1-001.mp4</code>... (F21)</td>
+<td>fichiers présents °</td>
+</tr>
+<tr>
+<td>SRV-IOT</td>
+<td><code>nc -zv -w 3 10.20.70.20 23</code></td>
+<td>Échec (l'enregistreur n'a pas besoin de Telnet)</td>
+<td>refusé °</td>
+</tr>
+<tr>
+<td>POSTE-ADMIN</td>
+<td><code>ssh &lt;compte&gt;@10.20.71.10</code></td>
+<td>Connexion (F25)</td>
+<td>connecté °</td>
+</tr>
+<tr>
+<td>POSTE-ADMIN</td>
+<td><code>nc -zv -w 3 10.20.70.20 8554</code></td>
+<td>Échec (pas d'accès direct aux caméras)</td>
+<td>refusé °</td>
+</tr>
+</tbody>
+</table>
+<h3>Journaux (Firewall &gt; Log Files &gt; Live View, interface IOT)</h3>
+<table>
+<thead>
+<tr>
+<th>Heure</th>
+<th>Source</th>
+<th>Destination</th>
+<th>Port</th>
+<th>Règle</th>
+<th>Commentaire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;hh:mm:ss&gt;</code></td>
+<td>10.20.70.20</td>
+<td>1.1.1.1</td>
+<td>443</td>
+<td>IOT - refus par défaut</td>
+<td>Un objet cherche Internet : comportement anormal, objet à isoler et à analyser.</td>
+</tr>
+<tr>
+<td><code>&lt;hh:mm:ss&gt;</code></td>
+<td>10.20.70.20</td>
+<td>10.20.71.10</td>
+<td>22</td>
+<td>IOT - refus par défaut</td>
+<td>Un objet tente d'administrer le serveur : inutile pour une caméra.</td>
+</tr>
+</tbody>
+</table>
+<p>En exploitation, ces refus partent au SIEM : un objet qui tente de joindre Internet en pleine nuit
+est un objet compromis jusqu'à preuve du contraire.</p>
+<h3>Captures</h3>
+<p>[C1] Règles de l'interface IOT - [C2] Règles de l'interface SRVIOT - [C3] Règles de l'interface LAN -
+[C4] Firewall &gt; NAT &gt; Port Forward vide - [C5] Deux lignes du journal IOT.</p>
+<h2>TP8c.2 - Un broker MQTT interne et sécurisé (1 h 15)</h2>
+<h3>Objectif</h3>
+<p>Mosquitto en TLS avec authentification et ACL par sujet ; chaque sonde n'écrit que sa mesure ;
+Node-RED transforme les mesures en alertes syslog.</p>
+<h3>Configuration du broker</h3>
+<pre><code class="language-conf"># /etc/mosquitto/conf.d/camtrust.conf
+per_listener_settings false
+allow_anonymous false
+password_file /etc/mosquitto/passwd
+acl_file /etc/mosquitto/acl
+
+listener 8883
+cafile /etc/mosquitto/certs/ca.crt
+certfile /etc/mosquitto/certs/mqtt.crt
+keyfile /etc/mosquitto/certs/mqtt.key
+tls_version tlsv1.2
+
+listener 1883 127.0.0.1
+</code></pre>
+<pre><code class="language-text"># /etc/mosquitto/acl
+user sonde-temp
+topic write camtrust/douala/salle-serveurs/temperature
+
+user sonde-porte
+topic write camtrust/douala/salle-serveurs/porte
+
+user sonde-carburant
+topic write camtrust/douala/groupe/carburant
+
+user eng-st
+topic write camtrust/douala/groupe/carburant-plc
+
+user nodered
+topic read camtrust/douala/#
+</code></pre>
+<p>Le certificat <code>mqtt.dla.camtrust.lab</code> est signé par l'AC de laboratoire ; <code>ca.crt</code> est copié sur
+les clients et le nom est résolu par <code>/etc/hosts</code> (les objets n'ont pas de DNS).</p>
+<h3>Tests</h3>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Commande (IOT-SIM, <code>$O</code> = <code>-h mqtt.dla.camtrust.lab -p 8883 --cafile /etc/iot-sim/ca.crt</code>)</th>
+<th>Attendu</th>
+<th>Obtenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anonyme</td>
+<td><code>mosquitto_pub $O -t camtrust/douala/salle-serveurs/temperature -m 99</code></td>
+<td>Connexion refusée</td>
+<td>refusée (not authorised) °</td>
+</tr>
+<tr>
+<td>Mauvais mot de passe</td>
+<td>idem avec <code>-u sonde-temp -P faux</code></td>
+<td>Connexion refusée</td>
+<td>refusée °</td>
+</tr>
+<tr>
+<td>Sonde sur son sujet</td>
+<td><code>-u sonde-temp -P '&lt;mdp&gt;' -t .../temperature -m 24.5</code></td>
+<td>Message reçu par l'abonné de contrôle</td>
+<td>reçu °</td>
+</tr>
+<tr>
+<td>Sonde sur un autre sujet</td>
+<td><code>-t .../porte -m ouverte</code></td>
+<td>Aucun message reçu</td>
+<td>rien reçu °</td>
+</tr>
+<tr>
+<td>Sonde qui écoute tout</td>
+<td><code>mosquitto_sub $O -u sonde-temp -P '&lt;mdp&gt;' -t '#' -v -W 15</code></td>
+<td>Aucun message en 15 s</td>
+<td>rien °</td>
+</tr>
+<tr>
+<td>Port en clair</td>
+<td><code>mosquitto_pub -h mqtt.dla.camtrust.lab -p 1883 -t t -m x</code></td>
+<td>Échec de connexion</td>
+<td>échec °</td>
+</tr>
+<tr>
+<td>Écoute du câble</td>
+<td><code>sudo tcpdump -i any -A port 8883</code> pendant une publication</td>
+<td>Rien de lisible</td>
+<td>aucun mot de passe ni valeur en clair °</td>
+</tr>
+</tbody>
+</table>
+<p><code>ss -tlnp</code> montre une seule écoute sur <code>0.0.0.0:8883</code> (et <code>[::]:8883</code>) et une sur
+<code>127.0.0.1:1883</code> : aucune autre.</p>
+<h3>Vérification réelle du broker (hors maquette)</h3>
+<p>La configuration ci-dessus a été rejouée avec Mosquitto 2.1.4 en conteneur, avec les mêmes comptes
+et la même ACL ; journal complet dans <code>configs/mqtt/preuves/tests-broker.log</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Résultat obtenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anonyme</td>
+<td><code>Connection Refused: not authorised</code></td>
+</tr>
+<tr>
+<td>Mauvais mot de passe</td>
+<td><code>Connection Refused: not authorised</code></td>
+</tr>
+<tr>
+<td>sonde-temp sur son sujet</td>
+<td>message reçu par l'abonné nodered</td>
+</tr>
+<tr>
+<td>sonde-temp sur le sujet porte</td>
+<td>0 ligne reçue</td>
+</tr>
+<tr>
+<td>sonde-temp abonnée à son propre arbre</td>
+<td>0 ligne reçue (ACL en écriture seule)</td>
+</tr>
+<tr>
+<td>Port 1883 depuis le réseau</td>
+<td>échec de connexion</td>
+</tr>
+<tr>
+<td>8883 sans TLS</td>
+<td><code>Protocol error</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ces essais valident les verrous du fichier de configuration ; les captures [C6] à [C8] sur les VM
+restent à joindre.</p>
+<h3>Node-RED</h3>
+<p>Éditeur verrouillé : <code>uiHost: "127.0.0.1"</code> dans <code>settings.js</code> et <code>adminAuth</code> avec un mot de passe
+haché par <code>node-red admin hash-pw</code> ; accès par tunnel SSH en passant par POSTE-ADMIN.
+Le flux (mqtt in -&gt; function -&gt; udp out, plus switch -&gt; trigger 60 s pour la sonde muette) est
+exporté dans <code>configs/mqtt/node-red-flow.json</code> ; le mot de passe du compte <code>nodered</code> n'est pas dans
+l'export (credentials stockés à part), il se saisit dans l'éditeur. Le collecteur de test
+POSTE-ADMIN écoute en UDP 514.</p>
+<h3>Alertes reçues sur POSTE-ADMIN (<code>/var/log/syslog</code>)</h3>
+<pre><code class="language-text">&lt;12&gt;1 &lt;horodatage&gt; srv-iot nodered - IOT-ALERTE - Temperature salle serveurs Douala 31.0 C (seuil 28)
+&lt;12&gt;1 - srv-iot nodered - IOT-ALERTE - Sonde temperature Douala muette depuis 60 s
+&lt;12&gt;1 &lt;horodatage&gt; srv-iot nodered - IOT-ALERTE - Porte salle serveurs Douala ouverte hors horaires
+</code></pre>
+<p>Les trois lignes réelles sont recopiées du journal après les tests (31.0 publié, script de la
+sonde arrêté, <code>ouverte</code> publié hors horaires).</p>
+<h3>Captures</h3>
+<p>[C6] <code>ss -tlnp</code> du broker - [C7] Refus anonyme et mauvais mot de passe - [C8] Les trois lignes
+d'alerte dans syslog - [C9] Flux Node-RED dans l'éditeur.</p>
+<h2>TP8c.3 - Inventaire et audit autorisé du VLAN IoT (1 h)</h2>
+<h3>Ordre de mission</h3>
+<table>
+<thead>
+<tr>
+<th>Rubrique</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commanditaire</td>
+<td>RSSI de CamTrust Bank</td>
+</tr>
+<tr>
+<td>Auditeur</td>
+<td>FOWA NJAMI MICHELLE ROSEE, poste source 10.20.99.50</td>
+</tr>
+<tr>
+<td>Périmètre</td>
+<td>10.20.70.0/24 uniquement</td>
+</tr>
+<tr>
+<td>Fenêtre</td>
+<td>[date], [heure de début] - [heure de fin]</td>
+</tr>
+<tr>
+<td>Autorisé</td>
+<td>Découverte d'hôtes, identification des services et versions, identifiants d'usine publiés, lecture d'un flux vidéo pour preuve</td>
+</tr>
+<tr>
+<td>Interdit</td>
+<td>Dictionnaire, déni de service, modification de configuration pendant l'audit, conservation d'images</td>
+</tr>
+<tr>
+<td>Contact d'urgence</td>
+<td>Responsable des moyens généraux (exploitant des caméras)</td>
+</tr>
+<tr>
+<td>Arrêt</td>
+<td>Tout comportement anormal d'un objet arrête l'audit et est signalé</td>
+</tr>
+</tbody>
+</table>
+<p>L'ordre complet signé est dans <code>configs/audit/ordre-mission.md</code>. Une règle temporaire
+<code>AUDIT 8c.3</code> (H_ADMIN vers NET_IOT, journalisée, avec plage horaire) est créée pour la fenêtre et
+supprimée à la fin.</p>
+<h3>Inventaire (IOT-SIM, 10.20.70.20)</h3>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Service</th>
+<th>Utilité métier</th>
+<th>Version annoncée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22/tcp</td>
+<td>SSH</td>
+<td>non</td>
+<td>à relever (OpenSSH)</td>
+</tr>
+<tr>
+<td>23/tcp</td>
+<td>Telnet</td>
+<td>non (support technique)</td>
+<td>telnetd, VT-FW 2.3.1</td>
+</tr>
+<tr>
+<td>80/tcp</td>
+<td>HTTP (nginx)</td>
+<td>oui (administration)</td>
+<td>nginx, VT-FW 2.3.1 (build 20190614)</td>
+</tr>
+<tr>
+<td>8554/tcp</td>
+<td>RTSP (MediaMTX)</td>
+<td>oui (flux caméra)</td>
+<td>VT-FW 2.3.1</td>
+</tr>
+<tr>
+<td>1935/tcp</td>
+<td>RTMP (MediaMTX)</td>
+<td>non (diffusion en ligne)</td>
+<td>MediaMTX</td>
+</tr>
+<tr>
+<td>8888/tcp</td>
+<td>HLS (MediaMTX)</td>
+<td>non</td>
+<td>MediaMTX</td>
+</tr>
+<tr>
+<td>8889/tcp</td>
+<td>WebRTC (MediaMTX)</td>
+<td>non</td>
+<td>MediaMTX</td>
+</tr>
+<tr>
+<td>8000, 8001, 8189/udp</td>
+<td>MediaMTX</td>
+<td>non</td>
+<td>MediaMTX</td>
+</tr>
+<tr>
+<td>8890/udp</td>
+<td>SRT (MediaMTX)</td>
+<td>non</td>
+<td>MediaMTX</td>
+</tr>
+</tbody>
+</table>
+<p>La documentation du fabricant (VISIOTEK VT-C210, fictive) annonce le micrologiciel VT-FW 2.3.1
+(build 20190614) comme dernière version publiée ; les versions des services système (OpenSSH,
+nginx) sont relevées par nmap.</p>
+<p>Les versions relevées et les fichiers <code>8c3-*.nmap</code> complètent ce tableau dans <code>configs/audit/</code>.</p>
+<h3>Faiblesses vérifiées sans exploitation</h3>
+<ul>
+<li>Interface web : <code>curl -u admin:admin</code> répond 200 -&gt; identifiants d'usine encore valides.</li>
+<li>Flux vidéo : DESCRIBE RTSP répond 200 avec la description du flux -&gt; lisible sans mot de passe.</li>
+<li>Telnet : session ouverte avec l'identifiant d'usine documenté, invite constatée, session refermée
+  sans rien exécuter ; <code>tcpdump</code> montre l'identifiant et le mot de passe en clair (capture masquée).</li>
+</ul>
+<h3>Rapport de remédiation (extrait ; version complète dans <code>configs/audit/rapport-remediation.md</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Constat</th>
+<th>OWASP</th>
+<th>Gravité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Telnet ouvert, identifiants d'usine valides, en clair</td>
+<td>I1, I2</td>
+<td>Critique</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Page web protégée par admin / admin</td>
+<td>I1, I2</td>
+<td>Critique</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Flux vidéo RTSP lisible sans mot de passe</td>
+<td>I2, I7</td>
+<td>Élevée</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Services de diffusion inutiles actifs (RTMP, HLS, WebRTC, SRT)</td>
+<td>I2</td>
+<td>Moyenne</td>
+</tr>
+<tr>
+<td>5</td>
+<td>SSH exposé sur l'objet, inutile à sa mission</td>
+<td>I2</td>
+<td>Moyenne</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Versions et bannières divulguées</td>
+<td>I5</td>
+<td>Faible</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Micrologiciel de 2019, mise à jour manuelle par fichier .bin non signé en HTTP</td>
+<td>I4, I5</td>
+<td>Élevée</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Identifiants d'usine partagés entre web et Telnet</td>
+<td>I1, I9</td>
+<td>Élevée</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Journalisation locale seule (200 lignes), pas de syslog distant</td>
+<td>I8</td>
+<td>Moyenne</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Fin de support non communiquée, aucune adresse de signalement de vulnérabilité</td>
+<td>I8</td>
+<td>Moyenne</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Pas de politique de rétention des images ; le reset n'efface pas la carte microSD</td>
+<td>I6</td>
+<td>Moyenne</td>
+</tr>
+</tbody>
+</table>
+<p>L'isolement du TP8c.1 compense une partie du risque : ces services ne sont joignables que depuis le
+VLAN IoT, pas depuis l'administration ni Internet. Il ne l'annule pas : un autre objet du VLAN
+peut encore les exploiter, l'enregistreur lit le flux sans s'authentifier, et une mise à jour non
+signée acceptée par l'objet peut y installer un micrologiciel durable que changer un mot de passe
+ne corrigerait pas.</p>
+<h3>Corrections (après l'audit, avec l'accord de l'exploitant)</h3>
+<pre><code class="language-bash">sudo ss -tlnp | grep ':23 '          # unité qui écoute, puis :
+sudo systemctl disable --now telnet.socket
+sudo passwd admin
+sudo htpasswd /etc/nginx/.htpasswd admin
+# MediaMTX : rtmp: no, hls: no, webrtc: no, srt: no ; authInternalUsers
+# (publication locale, lecture nvr depuis 10.20.71.10) puis relance
+</code></pre>
+<p>Après correction, depuis SRV-IOT sans identifiant :
+<code>curl -s -i --rtsp-request DESCRIBE rtsp://10.20.70.20:8554/cam1 | head -n 5</code> -&gt; <strong>401 Unauthorized</strong>.
+La règle d'audit est supprimée et <code>nc -zv -w 3 10.20.70.20 80</code> échoue de nouveau depuis POSTE-ADMIN.</p>
+<h3>Captures</h3>
+<p>[C10] Ordre de mission signé - [C11] Balayages nmap - [C12] Capture Telnet masquée -
+[C13] Réponse 401 après correction - [C14] Règle d'audit supprimée.</p>
+<h2>TP8c.4 - OT : zones, conduits et détection passive (1 h 15)</h2>
+<h3>Zones et conduits</h3>
+<p>Z0 Internet / WAN, Z1 IoT (VLAN 70), Z2 services IoT (VLAN 71), Z3 OT contrôle (VLAN 80),
+Z4 OT supervision (VLAN 81), Z5 administration (VLAN 99).</p>
+<pre><code class="language-text">                      Z0 - Internet / WAN
+                              │  ✕ aucun flux entrant
+                        ┌─────┴─────┐
+                        │  FW-DLA   │
+                        └─┬──┬──┬──┬┘
+          ┌───────────────┘  │  │  └────────────────┐
+   Z1 IoT (70)        Z2 Services IoT (71)     Z5 Admin (99)
+   IOT-SIM .20        SRV-IOT .10              POSTE-ADMIN .50
+          │                 │  ▲                    │
+          └── C1 ──────────►│  └──── C4 ◄───────────┘
+                            │  ▲
+                     F29    │  │
+   Z4 OT supervision (81)   │  │      Z3 OT contrôle (80)
+   ENG-ST .10 ──────────────┘  │      PLC-GE .10
+        │                     │          ▲
+        └──── C2 Modbus 502 / web 8080 ──┘
+   SONDE-OT .20 écoute une copie du VLAN 80 (sans IP)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Conduit</th>
+<th>De</th>
+<th>Vers</th>
+<th>Flux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Z1</td>
+<td>Z2</td>
+<td>TCP 8883, TCP 443, NTP</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Z4</td>
+<td>Z3</td>
+<td>TCP 502, TCP 8080</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Z5</td>
+<td>Z2</td>
+<td>TCP 22</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Z2</td>
+<td>Z5</td>
+<td>UDP 514</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Z5</td>
+<td>Z4</td>
+<td>TCP 22 (F27)</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Z4</td>
+<td>Z5</td>
+<td>UDP 514 (F28)</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Z4</td>
+<td>Z2</td>
+<td>TCP 8883 (F29)</td>
+</tr>
+</tbody>
+</table>
+<h3>Règles OTSUP, OTCTRL et LAN</h3>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Action</th>
+<th>Source</th>
+<th>Destination</th>
+<th>Port</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OTSUP</td>
+<td>Pass</td>
+<td>H_ENG</td>
+<td>H_PLC</td>
+<td>TCP 502, 8080</td>
+<td>F26 conduit C2</td>
+</tr>
+<tr>
+<td>OTSUP</td>
+<td>Pass</td>
+<td>H_ENG</td>
+<td>H_SRVIOT</td>
+<td>TCP 8883</td>
+<td>F29 niveau de carburant</td>
+</tr>
+<tr>
+<td>OTSUP</td>
+<td>Pass</td>
+<td>H_SONDE</td>
+<td>H_ADMIN</td>
+<td>UDP 514</td>
+<td>F28 alertes</td>
+</tr>
+<tr>
+<td>OTSUP</td>
+<td>Block, journalisé</td>
+<td>any</td>
+<td>any</td>
+<td>any</td>
+<td>OTSUP - refus par défaut</td>
+</tr>
+<tr>
+<td>OTCTRL</td>
+<td>Block, journalisé</td>
+<td>any</td>
+<td>any</td>
+<td>any</td>
+<td>L'automate n'initie aucune connexion</td>
+</tr>
+<tr>
+<td>LAN</td>
+<td>Pass</td>
+<td>H_ADMIN</td>
+<td>H_ENG</td>
+<td>TCP 22</td>
+<td>F27 bastion</td>
+</tr>
+</tbody>
+</table>
+<h3>Tests (lecture seule)</h3>
+<table>
+<thead>
+<tr>
+<th>Depuis</th>
+<th>Commande</th>
+<th>Attendu</th>
+<th>Obtenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENG-ST</td>
+<td><code>mbpoll -1 -0 -t 0 -r 0 -c 2 10.20.80.10</code></td>
+<td>Deux bobines lues (F26)</td>
+<td><code>[0]: 0</code> <code>[1]: 0</code> au repos (1 si le groupe tourne) °</td>
+</tr>
+<tr>
+<td>ENG-ST</td>
+<td><code>mbpoll -1 -0 -t 4 -r 0 -c 1 10.20.80.10</code></td>
+<td>Niveau de carburant lu</td>
+<td><code>[0]: 62</code> au chargement (diminue en marche) °</td>
+</tr>
+<tr>
+<td>POSTE-ADMIN</td>
+<td><code>nc -zv -w 3 10.20.80.10 502</code></td>
+<td>Échec (refus journalisé)</td>
+<td>refusé °</td>
+</tr>
+<tr>
+<td>POSTE-ADMIN</td>
+<td><code>nc -zv -w 3 10.20.80.10 8080</code></td>
+<td>Échec</td>
+<td>refusé °</td>
+</tr>
+<tr>
+<td>PLC-GE</td>
+<td><code>nc -zv -w 3 10.20.99.50 22</code></td>
+<td>Échec (l'automate ne sort pas)</td>
+<td>refusé °</td>
+</tr>
+</tbody>
+</table>
+<h3>La sonde voit-elle le trafic ?</h3>
+<table>
+<thead>
+<tr>
+<th>Vérification</th>
+<th>Commande</th>
+<th>Attendu</th>
+<th>Obtenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carte en écoute</td>
+<td><code>sudo ip link set ens34 up promisc on</code> puis <code>tcpdump -ni ens34 tcp port 502 -c 10</code></td>
+<td>Requêtes et réponses ENG 10.20.81.10 &lt;-&gt; PLC 10.20.80.10</td>
+<td>[à relever]</td>
+</tr>
+<tr>
+<td>Repli hors ligne</td>
+<td>capture sur PLC-GE (<code>tcpdump -i ens33 -w ~/ot-live.pcap tcp port 502</code>), copiée sur SONDE-OT, analysée avec <code>zeek -C -r</code></td>
+<td>Même analyse possible</td>
+<td>[à relever si besoin]</td>
+</tr>
+</tbody>
+</table>
+<p>Le nom de la carte (<code>ens34</code>) dépend de la VM : il se vérifie avec <code>ip -br link</code>. Une sonde qui ne
+voit rien donne une fausse impression de calme : ce contrôle fait partie du livrable.</p>
+<h3>Détection Zeek</h3>
+<pre><code class="language-zeek">@load base/protocols/modbus
+
+module OTWatch;
+
+export {
+    redef enum Notice::Type += { Modbus_Ecriture_Non_Autorisee };
+}
+
+const stations_autorisees: set[addr] = { 10.20.81.10 } &amp;redef;
+const codes_ecriture: set[count] = { 5, 6, 15, 16, 22, 23 };
+
+event modbus_message(c: connection, headers: ModbusHeaders, is_orig: bool)
+{
+    if ( is_orig &amp;&amp; headers$function_code in codes_ecriture
+         &amp;&amp; c$id$orig_h !in stations_autorisees )
+        NOTICE([$note=Modbus_Ecriture_Non_Autorisee, $conn=c,
+                $msg=fmt(&quot;Ecriture Modbus (code %d) depuis %s vers %s&quot;,
+                         headers$function_code, c$id$orig_h, c$id$resp_h)]);
+}
+</code></pre>
+<p>Sur le trafic réel, <code>notice.log</code> est absent ou vide (seules des lectures depuis la station
+autorisée) et <code>modbus.log</code> contient les requêtes avec leur colonne <code>func</code>.</p>
+<h3>Détection Suricata</h3>
+<pre><code class="language-text">alert modbus !10.20.81.10 any -&gt; 10.20.80.10 502 (msg:&quot;OT - ecriture Modbus hors station d'ingenierie&quot;; modbus: access write; classtype:policy-violation; sid:9008001; rev:1;)
+</code></pre>
+<p><code>app-layer: protocols: modbus: enabled: yes</code> (avec <code>detection-ports: dp: 502</code>) dans
+<code>suricata.yaml</code> ; syntaxe validée par <code>sudo suricata -T</code>.</p>
+<h3>Rejeu de la capture d'incident</h3>
+<p>Extraits du rejeu de la capture (<code>zeek -r ~/8c4-incident.pcap ../detect-modbus.zeek</code> et
+<code>sudo suricata -r ~/8c4-incident.pcap -S ot-local.rules -l suri</code>) :</p>
+<pre><code class="language-text"># notice.log (rejeu réel de la capture ; une seule notice)
+1791767647.319400  CfRhdL2tJd0VCTnF5  10.20.99.50  50239  10.20.80.10  502
+  note=OTWatch::Modbus_Ecriture_Non_Autorisee
+  msg=Ecriture Modbus (code 5) depuis 10.20.99.50 vers 10.20.80.10
+</code></pre>
+<pre><code class="language-text"># suri/fast.log
+10/12/2026-01:14:07.321800  [**] [1:9008001:1] OT - ecriture Modbus hors station d'ingenierie [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 10.20.99.50:50239 -&gt; 10.20.80.10:502
+</code></pre>
+<p>Le dépouillement de la capture (391 paquets) confirme le scénario : 10.20.81.10 interroge
+l'automate toutes les 30 s (codes 1 et 3) sans jamais écrire ; 10.20.99.50 fait deux lectures à
+01:13:40 et 01:13:41 UTC, puis une écriture unique à 01:14:07.319 UTC (code 5, bobine 1 = 0xFF00).
+Rejeu Zeek : 86 PDU (42 READ_COILS, 42 READ_HOLDING_REGISTERS, 2 WRITE_SINGLE_COIL requête et
+réponse) et une seule notice, celle de l'écriture. Rejeu Suricata : une seule alerte, la même
+écriture (01:14:07.321800). Aucune des deux sorties ne signale le trafic légitime : une détection
+qui alerterait sur la station d'ingénierie serait désactivée par l'exploitant. L'adresse source,
+le code fonction et l'heure sont relevés pour la fiche d'alerte.</p>
+<h3>Fiche d'alerte</h3>
+<table>
+<thead>
+<tr>
+<th>Rubrique</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heure (UTC)</td>
+<td>2026-10-12 01:14:07 (02:14:07 à Douala)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>10.20.99.50 (POSTE-ADMIN)</td>
+</tr>
+<tr>
+<td>Destination</td>
+<td>10.20.80.10:502 (PLC-GE)</td>
+</tr>
+<tr>
+<td>Code fonction</td>
+<td>5 - écriture bobine 1 (demande de démarrage d'essai) = ON</td>
+</tr>
+<tr>
+<td>Contexte</td>
+<td>Deux lectures de la même source une trentaine de secondes avant</td>
+</tr>
+<tr>
+<td>Que s'est-il passé ?</td>
+<td>Écriture Modbus vers l'automate du groupe électrogène depuis une source autre que la station d'ingénierie.</td>
+</tr>
+<tr>
+<td>Quel risque ?</td>
+<td>Modification de l'état du groupe ou fausse mesure de carburant ; l'exploitant peut être trompé.</td>
+</tr>
+<tr>
+<td>Que faire ?</td>
+<td>Prévenir l'exploitant, isoler la source, comparer l'état de l'automate avec l'attendu, conserver capture et journaux, puis bloquer la source.</td>
+</tr>
+</tbody>
+</table>
+<p>La version complète est dans <code>configs/ot/fiche-alerte.md</code>.</p>
+<h3>Captures</h3>
+<p>[C15] <code>tcpdump</code> des requêtes Modbus sur la sonde - [C16] <code>notice.log</code> et <code>fast.log</code> sur la
+capture d'incident - [C17] Lectures mbpoll depuis ENG-ST et refus depuis POSTE-ADMIN.</p></body></html>

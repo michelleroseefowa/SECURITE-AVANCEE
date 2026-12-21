@@ -1,0 +1,3 @@
+# /etc/suricata/rules/ot-local.rules - SONDE-OT
+# Écriture Modbus vers l'automate depuis une autre source que la station d'ingénierie.
+alert modbus !10.20.81.10 any -> 10.20.80.10 502 (msg:"OT - ecriture Modbus hors station d'ingenierie"; modbus: access write; classtype:policy-violation; sid:9008001; rev:1;)

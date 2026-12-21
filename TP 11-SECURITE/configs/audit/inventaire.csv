@@ -1,0 +1,12 @@
+adresse,port,protocole,service,version_annoncee,utilite_metier
+10.20.70.20,22,tcp,SSH,<version relevée>,non - administration de l'objet depuis la zone IoT
+10.20.70.20,23,tcp,Telnet,telnetd / VT-FW 2.3.1,non - support technique du fabricant
+10.20.70.20,80,tcp,HTTP nginx,nginx / VT-FW 2.3.1 (build 20190614),oui - page d'administration
+10.20.70.20,8554,tcp,RTSP MediaMTX,VT-FW 2.3.1,oui - flux de la caméra
+10.20.70.20,1935,tcp,RTMP MediaMTX,MediaMTX,non - diffusion en ligne
+10.20.70.20,8888,tcp,HLS MediaMTX,MediaMTX,non - diffusion en ligne
+10.20.70.20,8889,tcp,WebRTC MediaMTX,MediaMTX,non - diffusion en ligne
+10.20.70.20,8000,udp,MediaMTX,MediaMTX,non - diffusion en ligne
+10.20.70.20,8001,udp,MediaMTX,MediaMTX,non - diffusion en ligne
+10.20.70.20,8189,udp,MediaMTX,MediaMTX,non - diffusion en ligne
+10.20.70.20,8890,udp,SRT MediaMTX,MediaMTX,non - diffusion en ligne

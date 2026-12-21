@@ -1,0 +1,128 @@
+[
+    {
+        "id": "tab_douala",
+        "type": "tab",
+        "label": "Alertes IoT Douala",
+        "disabled": false,
+        "info": "Temperature > 28 C, porte ouverte hors horaires, sonde muette 60 s -> syslog 10.20.99.50:514"
+    },
+    {
+        "id": "mqtt_in_douala",
+        "type": "mqtt in",
+        "z": "tab_douala",
+        "name": "camtrust/douala/# (nodered)",
+        "topic": "camtrust/douala/#",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 140,
+        "wires": [
+            [
+                "fn_seuils",
+                "sw_temperature"
+            ]
+        ]
+    },
+    {
+        "id": "broker_local",
+        "type": "mqtt-broker",
+        "name": "Mosquitto SRV-IOT",
+        "broker": "127.0.0.1",
+        "port": "1883",
+        "clientid": "nodered",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "fn_seuils",
+        "type": "function",
+        "z": "tab_douala",
+        "name": "Seuils (28 C, porte hors horaires)",
+        "func": "const v = String(msg.payload).trim();\nconst ts = new Date().toISOString();\nlet texte = null;\n\nif (msg.topic.endsWith('/temperature') && parseFloat(v) > 28) {\n    texte = `Temperature salle serveurs Douala ${v} C (seuil 28)`;\n}\nif (msg.topic.endsWith('/porte') && v === 'ouverte') {\n    const h = new Date().getHours();\n    if (h < 7 || h >= 19) texte = 'Porte salle serveurs Douala ouverte hors horaires';\n}\nif (texte === null) return null;\n\nmsg.payload = `<12>1 ${ts} srv-iot nodered - IOT-ALERTE - ${texte}`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 120,
+        "wires": [
+            [
+                "udp_out"
+            ]
+        ]
+    },
+    {
+        "id": "sw_temperature",
+        "type": "switch",
+        "z": "tab_douala",
+        "name": "Seulement /temperature",
+        "property": "topic",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "endsWith",
+                "v": "/temperature",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 430,
+        "y": 240,
+        "wires": [
+            [
+                "trg_muet"
+            ]
+        ]
+    },
+    {
+        "id": "trg_muet",
+        "type": "trigger",
+        "z": "tab_douala",
+        "name": "Sonde muette 60 s",
+        "op1": "",
+        "op2": "<12>1 - srv-iot nodered - IOT-ALERTE - Sonde temperature Douala muette depuis 60 s",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "60",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "",
+        "outputs": 1,
+        "x": 680,
+        "y": 240,
+        "wires": [
+            [
+                "udp_out"
+            ]
+        ]
+    },
+    {
+        "id": "udp_out",
+        "type": "udp out",
+        "z": "tab_douala",
+        "name": "Collecteur syslog POSTE-ADMIN",
+        "addr": "10.20.99.50",
+        "port": "514",
+        "ipv": "udp4",
+        "outport": "",
+        "base64": false,
+        "x": 950,
+        "y": 180,
+        "wires": []
+    }
+]
