@@ -1,0 +1,195 @@
+<!--
+  CamTrust Bank - TP 12 : catalogue de cas d'usage SIEM
+  Regles locales Wazuh 4.12 - a copier dans /var/ossec/etc/rules/local_rules.xml
+
+  VERSION "APRES" (regles reglees, avec exclusions) : produit les resultats
+  configs/tests/resultats/apres-*.csv et la version livree.
+  Les regles naives de reference sont dans configs/wazuh/local_rules.xml.
+
+  Reglages apportes apres la mesure des faux positifs (TP9.3) :
+    - C12-01 : exclusion de l'IP du saut de sauvegarde 10.0.137.10.
+    - C12-02 : exception (niveau 0) pour les scripts du compte svc-backup.
+    - C12-05 : ne retenir que les modifications sans validation (validation=aucune).
+    - C12-06 : ne retenir que les virements hors plafond sans validation (validation=aucune).
+    - C12-10 : exclusion de l'IP NAT du helpdesk interne 10.0.137.77.
+    - C12-07 : exclusion de la sonde de supervision 10.0.137.50.
+    - C12-08 : filtre UID >= 1000 (UID=\d\d\d\d), les comptes systeme sont ignores.
+    - C12-09 : exception (niveau 0) pour le miroir interne mirror.camtrust.local.
+  Aucun faux negatif ajoute : le corpus d'attaque declenche les 10 cas d'usage.
+
+  Notes techniques (verifiees avec wazuh-logtest) :
+    - <regex> est utilise pour tous les criteres de contenu.
+    - OS_Regex n'accepte ni les groupes (a|b) ni .* : alternance au premier niveau.
+    - Les champs statiques ne se filtrent pas avec <field> : <srcip negate="yes">
+      dans la regle, et regle d'exception niveau 0 rattachee a la regle d'alerte.
+-->
+
+<group name="camtrust,">
+
+  <!-- ====== TP9.2 - six cas d'usage ====== -->
+
+  <!-- C12-01 : connexion SSH reussie du compte root (T1078.003) -->
+  <rule id="100101" level="8">
+    <if_sid>5715</if_sid>
+    <user>^root$</user>
+    <srcip negate="yes">10.0.137.10</srcip>
+    <description>CamTrust - Connexion SSH reussie du compte root depuis $(srcip).</description>
+    <mitre>
+      <id>T1078.003</id>
+    </mitre>
+    <group>camtrust_ssh,</group>
+  </rule>
+
+  <!-- C12-02 : elevation de privileges sudo vers un shell (T1548.003) -->
+  <rule id="100102" level="9">
+    <if_sid>5402,5403,5407</if_sid>
+    <regex>COMMAND=/bin/bash|COMMAND=/bin/sh|COMMAND=/usr/bin/su|COMMAND=/bin/su</regex>
+    <description>CamTrust - Elevation sudo vers un shell par $(srcuser).</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>camtrust_sudo,</group>
+  </rule>
+
+  <!-- Exception C12-02 : scripts de sauvegarde lances par svc-backup (niveau 0 = pas d'alerte) -->
+  <rule id="100199" level="0">
+    <if_sid>100102</if_sid>
+    <regex>svc-backup :</regex>
+    <description>CamTrust - Exception : script de sauvegarde svc-backup.</description>
+  </rule>
+
+  <!-- C12-03 : ajout d'un compte au groupe sudo (T1098) -->
+  <rule id="100103" level="10">
+    <decoded_as>camtrust-usermod</decoded_as>
+    <description>CamTrust - Ajout du compte $(srcuser) au groupe sudo.</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>camtrust_comptes,</group>
+  </rule>
+
+  <!-- C12-04 : arret des services de journalisation (T1562.001) -->
+  <rule id="100104" level="12">
+    <if_sid>40700</if_sid>
+    <regex>Stopping rsyslog\.service|Stopped rsyslog\.service|Stopping auditd\.service|Stopping systemd-journald\.service</regex>
+    <description>CamTrust - Arret du service de journalisation systeme.</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>camtrust_journalisation,</group>
+  </rule>
+
+  <!-- C12-05 : modification d'un beneficiaire par API sans validation (T1657) -->
+  <rule id="100105" level="8">
+    <decoded_as>camtrust-cbs</decoded_as>
+    <field name="cbs_action">^MODIF_BENEFICIAIRE$</field>
+    <field name="cbs_canal">^api$</field>
+    <field name="cbs_validation">^aucune$</field>
+    <description>CamTrust - Modification du beneficiaire du compte $(cbs_compte) via l'API par $(cbs_user).</description>
+    <mitre>
+      <id>T1657</id>
+    </mitre>
+    <group>camtrust_cbs,</group>
+  </rule>
+
+  <!-- C12-06 : virement hors plafond sans validation superviseur (T1657) -->
+  <rule id="100106" level="12">
+    <decoded_as>camtrust-cbs</decoded_as>
+    <field name="cbs_action">^VIREMENT$</field>
+    <field name="cbs_hors_plafond">^true$</field>
+    <field name="cbs_validation">^aucune$</field>
+    <description>CamTrust - Virement hors plafond de $(cbs_montant) FCFA du compte $(cbs_compte) sans validation superviseur.</description>
+    <mitre>
+      <id>T1657</id>
+    </mitre>
+    <group>camtrust_cbs,</group>
+  </rule>
+
+  <!-- ====== Exercice individuel - regle VPN ====== -->
+
+  <!-- 100107 : echec d'authentification VPN (brique de correlation) -->
+  <rule id="100107" level="4">
+    <decoded_as>camtrust-vpn</decoded_as>
+    <field name="vpn_action">^FAIL$</field>
+    <description>CamTrust - Echec d'authentification VPN pour $(vpn_user) depuis $(srcip).</description>
+    <group>camtrust_vpn,</group>
+  </rule>
+
+  <!-- 100108 : authentification VPN reussie (brique de correlation) -->
+  <rule id="100108" level="3">
+    <decoded_as>camtrust-vpn</decoded_as>
+    <field name="vpn_action">^OK$</field>
+    <description>CamTrust - Authentification VPN reussie pour $(vpn_user) depuis $(srcip).</description>
+    <group>camtrust_vpn,</group>
+  </rule>
+
+  <!-- C12-10 : echecs d'authentification VPN repetes depuis la meme IP.
+       Exclusion de l'IP NAT du helpdesk interne (10.0.137.77). -->
+  <rule id="100109" level="8" frequency="5" timeframe="120">
+    <if_matched_sid>100107</if_matched_sid>
+    <same_source_ip />
+    <srcip negate="yes">10.0.137.77</srcip>
+    <description>CamTrust - Echecs d'authentification VPN repetes depuis $(srcip).</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>camtrust_vpn,</group>
+  </rule>
+
+  <!-- C12-10 : authentification VPN reussie apres echecs repetes (T1078) -->
+  <rule id="100110" level="12" frequency="5" timeframe="300">
+    <if_sid>100108</if_sid>
+    <if_matched_sid>100107</if_matched_sid>
+    <same_source_ip />
+    <srcip negate="yes">10.0.137.77</srcip>
+    <description>CamTrust - Authentification VPN reussie pour $(vpn_user) apres plusieurs echecs depuis $(srcip) : compte probablement compromis.</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>camtrust_vpn,</group>
+  </rule>
+
+  <!-- ====== TP9.4 - equivalents Wazuh des trois regles Sigma ====== -->
+
+  <!-- C12-07 (SIG-01) : force brute SSH - 8 echecs en 120 s pour une meme IP (T1110.001).
+       Exclusion de la sonde de supervision 10.0.137.50. -->
+  <rule id="100201" level="10">
+    <if_sid>5763</if_sid>
+    <srcip negate="yes">10.0.137.50</srcip>
+    <description>CamTrust (Sigma SIG-01) - Force brute SSH depuis $(srcip).</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>camtrust_ssh,</group>
+  </rule>
+
+  <!-- C12-08 (SIG-02) : creation d'un compte local UID >= 1000 (T1136.001) -->
+  <rule id="100202" level="10">
+    <if_sid>5902</if_sid>
+    <regex>UID=\d\d\d\d</regex>
+    <description>CamTrust (Sigma SIG-02) - Creation du compte local $(dstuser).</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+    <group>camtrust_comptes,</group>
+  </rule>
+
+  <!-- C12-09 (SIG-03) : telechargement d'un outil avec wget ou curl (T1105) -->
+  <rule id="100203" level="8">
+    <if_sid>80700</if_sid>
+    <regex>a0="wget"|a0="curl"</regex>
+    <description>CamTrust (Sigma SIG-03) - Telechargement d'un outil via wget ou curl.</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+    <group>camtrust_outils,</group>
+  </rule>
+
+  <!-- Exception C12-09 : mises a jour depuis le miroir interne (niveau 0 = pas d'alerte) -->
+  <rule id="100299" level="0">
+    <if_sid>100203</if_sid>
+    <regex>mirror\.camtrust\.local</regex>
+    <description>CamTrust - Exception : telechargement depuis le miroir interne.</description>
+  </rule>
+
+</group>

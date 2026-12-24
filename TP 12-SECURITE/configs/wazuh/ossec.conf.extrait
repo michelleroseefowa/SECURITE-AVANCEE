@@ -1,0 +1,51 @@
+<!--
+  CamTrust Bank - TP 12 : extrait de /var/ossec/etc/ossec.conf (manager Wazuh 4.12)
+  A fusionner dans le bloc <ossec_config> du manager.
+  Collecte locale des journaux du serveur (pas d'agent : le manager lit les fichiers).
+-->
+<ossec_config>
+  <global>
+    <jsonout_output>yes</jsonout_output>
+    <alerts_log>yes</alerts_log>
+    <logall>no</logall>
+    <logall_json>no</logall_json>
+    <email_notification>no</email_notification>
+  </global>
+
+  <!-- Journaux systeme (sshd, sudo, usermod, useradd) -->
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/auth.log</location>
+  </localfile>
+
+  <!-- Journal systemd (arret des services de journalisation) -->
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/syslog</location>
+  </localfile>
+
+  <!-- Journal du portail VPN CamTrust -->
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/camtrust/vpn.log</location>
+  </localfile>
+
+  <!-- Journal applicatif du core banking (CBS) -->
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/camtrust/cbs.log</location>
+  </localfile>
+
+  <!-- Journal auditd (commandes executees) -->
+  <localfile>
+    <log_format>audit</log_format>
+    <location>/var/log/audit/audit.log</location>
+  </localfile>
+
+  <!-- API du manager (utilisee par le dashboard) -->
+  <ossec_config>
+    <remote>
+      <connection>secure</connection>
+    </remote>
+  </ossec_config>
+</ossec_config>

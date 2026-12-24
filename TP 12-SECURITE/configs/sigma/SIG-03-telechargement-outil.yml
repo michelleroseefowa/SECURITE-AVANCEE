@@ -1,0 +1,31 @@
+title: CamTrust - Telechargement d'un outil avec wget ou curl
+id: 4d7c1a10-1201-4c12-9e01-000000000003
+status: experimental
+description: >
+  Execution de wget ou curl avec une URL HTTP(S) pour telecharger un fichier,
+  hors miroir interne CamTrust. Traduction Wazuh : regle 100203.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: FOWA NJAMI MICHELLE ROSEE - CamTrust Bank
+date: 2026/12/24
+tags:
+  - attack.command_and_control
+  - attack.t1105
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_exec:
+    type: EXECVE
+    a0:
+      - wget
+      - curl
+  selection_url:
+    a2|contains: 'http'
+  filtre_miroir:
+    a2|contains: 'mirror.camtrust.local'
+  condition: selection_exec and selection_url and not filtre_miroir
+falsepositives:
+  - Script d'installation ou de mise a jour utilisant le miroir interne (exclu)
+  - Outil de diagnostic telechargeant un fichier public
+level: medium

@@ -1,0 +1,25 @@
+title: CamTrust - Force brute SSH
+id: 4d7c1a10-1201-4c12-9e01-000000000001
+status: experimental
+description: >
+  Plus de 8 echecs d'authentification SSH en 5 minutes pour une meme adresse IP source.
+  Traduction Wazuh : regle 100201 (configs/wazuh/local_rules.xml).
+references:
+  - https://attack.mitre.org/techniques/T1110/001/
+author: FOWA NJAMI MICHELLE ROSEE - CamTrust Bank
+date: 2026/12/24
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    message|contains: 'Failed password'
+  timeframe: 5m
+  condition: selection | count() by src_ip > 8
+falsepositives:
+  - Compte de sauvegarde ou de supervision mal configure
+  - Sonde de test de comptes
+level: high

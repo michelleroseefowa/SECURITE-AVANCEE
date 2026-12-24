@@ -1,0 +1,174 @@
+<!--
+  CamTrust Bank - TP 12 : catalogue de cas d'usage SIEM
+  Regles locales Wazuh 4.12 - a copier dans /var/ossec/etc/rules/local_rules.xml
+
+  VERSION "AVANT" (regles naives, sans exclusions) : sert de reference pour la
+  mesure des faux positifs (configs/tests/resultats/avant-*.csv).
+  La version reglee se trouve dans configs/wazuh/local_rules.regle.xml.
+
+  Chaque identifiant 1001xx correspond a une ligne du catalogue
+  (livrable/production/01-catalogue-cas-usage.md). Les identifiants 1002xx sont
+  les equivalents Wazuh des trois regles Sigma du TP9.4 (configs/sigma/).
+
+  Regles natives Wazuh 4.12 utilisees comme briques :
+    40700 groupe systemd    5402/5403/5407 sudo reussi    5715 sshd succes
+    5760 sshd echec         5763 force brute sshd         5902 useradd
+    80700 groupe auditd
+
+  Notes techniques (verifiees avec wazuh-logtest) :
+    - <regex> est utilise pour tous les criteres de contenu ; <match> ne s'applique
+      pas de facon fiable aux evenements deja decodes par une regle parente.
+    - OS_Regex n'accepte ni les groupes (a|b) ni .* : alternance au premier niveau
+      (a|b), classes [0-9] remplacees par \d.
+    - Les champs statiques (srcuser, srcip) ne se filtrent pas avec <field> :
+      on utilise <srcip negate="yes">... dans la regle, ou une regle d'exception
+      de niveau 0 rattachee a la regle d'alerte.
+-->
+
+<group name="camtrust,">
+
+  <!-- ====== TP9.2 - six cas d'usage ====== -->
+
+  <!-- C12-01 : connexion SSH reussie du compte root (T1078.003) -->
+  <rule id="100101" level="8">
+    <if_sid>5715</if_sid>
+    <user>^root$</user>
+    <description>CamTrust - Connexion SSH reussie du compte root depuis $(srcip).</description>
+    <mitre>
+      <id>T1078.003</id>
+    </mitre>
+    <group>camtrust_ssh,</group>
+  </rule>
+
+  <!-- C12-02 : elevation de privileges sudo vers un shell (T1548.003) -->
+  <rule id="100102" level="9">
+    <if_sid>5402,5403,5407</if_sid>
+    <regex>COMMAND=/bin/bash|COMMAND=/bin/sh|COMMAND=/usr/bin/su|COMMAND=/bin/su</regex>
+    <description>CamTrust - Elevation sudo vers un shell par $(srcuser).</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>camtrust_sudo,</group>
+  </rule>
+
+  <!-- C12-03 : ajout d'un compte au groupe sudo (T1098) -->
+  <rule id="100103" level="10">
+    <decoded_as>camtrust-usermod</decoded_as>
+    <description>CamTrust - Ajout du compte $(srcuser) au groupe sudo.</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>camtrust_comptes,</group>
+  </rule>
+
+  <!-- C12-04 : arret des services de journalisation (T1562.001) -->
+  <rule id="100104" level="12">
+    <if_sid>40700</if_sid>
+    <regex>Stopping rsyslog\.service|Stopped rsyslog\.service|Stopping auditd\.service|Stopping systemd-journald\.service</regex>
+    <description>CamTrust - Arret du service de journalisation systeme.</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>camtrust_journalisation,</group>
+  </rule>
+
+  <!-- C12-05 : modification d'un beneficiaire par API (T1657) -->
+  <rule id="100105" level="8">
+    <decoded_as>camtrust-cbs</decoded_as>
+    <field name="cbs_action">^MODIF_BENEFICIAIRE$</field>
+    <field name="cbs_canal">^api$</field>
+    <description>CamTrust - Modification du beneficiaire du compte $(cbs_compte) via l'API par $(cbs_user).</description>
+    <mitre>
+      <id>T1657</id>
+    </mitre>
+    <group>camtrust_cbs,</group>
+  </rule>
+
+  <!-- C12-06 : virement hors plafond (T1657) -->
+  <rule id="100106" level="12">
+    <decoded_as>camtrust-cbs</decoded_as>
+    <field name="cbs_action">^VIREMENT$</field>
+    <field name="cbs_hors_plafond">^true$</field>
+    <description>CamTrust - Virement hors plafond de $(cbs_montant) FCFA du compte $(cbs_compte).</description>
+    <mitre>
+      <id>T1657</id>
+    </mitre>
+    <group>camtrust_cbs,</group>
+  </rule>
+
+  <!-- ====== Exercice individuel - regle VPN ====== -->
+
+  <!-- 100107 : echec d'authentification VPN (brique de correlation) -->
+  <rule id="100107" level="4">
+    <decoded_as>camtrust-vpn</decoded_as>
+    <field name="vpn_action">^FAIL$</field>
+    <description>CamTrust - Echec d'authentification VPN pour $(vpn_user) depuis $(srcip).</description>
+    <group>camtrust_vpn,</group>
+  </rule>
+
+  <!-- 100108 : authentification VPN reussie (brique de correlation) -->
+  <rule id="100108" level="3">
+    <decoded_as>camtrust-vpn</decoded_as>
+    <field name="vpn_action">^OK$</field>
+    <description>CamTrust - Authentification VPN reussie pour $(vpn_user) depuis $(srcip).</description>
+    <group>camtrust_vpn,</group>
+  </rule>
+
+  <!-- C12-10 : echecs d'authentification VPN repetes depuis la meme IP -->
+  <rule id="100109" level="8" frequency="5" timeframe="120">
+    <if_matched_sid>100107</if_matched_sid>
+    <same_source_ip />
+    <description>CamTrust - Echecs d'authentification VPN repetes depuis $(srcip).</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>camtrust_vpn,</group>
+  </rule>
+
+  <!-- C12-10 : authentification VPN reussie apres echecs repetes (T1078) -->
+  <rule id="100110" level="12" frequency="5" timeframe="300">
+    <if_sid>100108</if_sid>
+    <if_matched_sid>100107</if_matched_sid>
+    <same_source_ip />
+    <description>CamTrust - Authentification VPN reussie pour $(vpn_user) apres plusieurs echecs depuis $(srcip) : compte probablement compromis.</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>camtrust_vpn,</group>
+  </rule>
+
+  <!-- ====== TP9.4 - equivalents Wazuh des trois regles Sigma ====== -->
+
+  <!-- C12-07 (SIG-01) : force brute SSH - 8 echecs en 120 s pour une meme IP (T1110.001).
+       Rattachee a la regle native 5763 (force brute sshd) pour ne pas etre masquee par celle-ci. -->
+  <rule id="100201" level="10">
+    <if_sid>5763</if_sid>
+    <description>CamTrust (Sigma SIG-01) - Force brute SSH depuis $(srcip).</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>camtrust_ssh,</group>
+  </rule>
+
+  <!-- C12-08 (SIG-02) : creation d'un compte local (T1136.001) -->
+  <rule id="100202" level="10">
+    <if_sid>5902</if_sid>
+    <description>CamTrust (Sigma SIG-02) - Creation du compte local $(dstuser).</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+    <group>camtrust_comptes,</group>
+  </rule>
+
+  <!-- C12-09 (SIG-03) : telechargement d'un outil avec wget ou curl (T1105) -->
+  <rule id="100203" level="8">
+    <if_sid>80700</if_sid>
+    <regex>a0="wget"|a0="curl"</regex>
+    <description>CamTrust (Sigma SIG-03) - Telechargement d'un outil via wget ou curl.</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+    <group>camtrust_outils,</group>
+  </rule>
+
+</group>

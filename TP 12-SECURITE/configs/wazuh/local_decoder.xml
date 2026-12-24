@@ -1,0 +1,46 @@
+<!--
+  CamTrust Bank - TP 12 : journalisation centralisee et SIEM
+  Decodeurs locaux Wazuh 4.12 - a copier dans /var/ossec/etc/decoders/local_decoder.xml
+
+  Sources couvertes par ces decodeurs :
+    - /var/log/camtrust/vpn.log   journal du portail VPN (vpn-gw01)
+    - /var/log/camtrust/cbs.log   journal applicatif du core banking (cbs-app01)
+    - /var/log/auth.log           usermod (ajout au groupe sudo)
+
+  Les autres sources (sshd, sudo, useradd, systemd, auditd) sont decodees par le
+  jeu de regles natif de Wazuh ; les regles locales s'y rattachent par if_sid.
+
+  Note : le moteur de regex Wazuh (OS_Regex) n'accepte pas les groupes (a|b)
+  dans un prematch ; on capture le mot d'action avec (\S+) puis on filtre dans la regle.
+-->
+
+<!-- Journal du portail VPN.
+     Exemple : 2026-12-24T08:12:45Z vpn-gw01 AUTH_FAIL user=mkouam src=198.51.100.23 method=password reason=bad_password -->
+<decoder name="camtrust-vpn">
+  <prematch>^\S+ vpn-gw0\d AUTH_</prematch>
+</decoder>
+
+<decoder name="camtrust-vpn">
+  <parent>camtrust-vpn</parent>
+  <regex offset="after_parent">^(\S+) user=(\S+) src=(\S+) method=(\S+)</regex>
+  <order>vpn_action, vpn_user, srcip, vpn_method</order>
+</decoder>
+
+<!-- Journal applicatif du core banking (CBS).
+     Exemple : 2026-12-24T09:14:02Z cbs-app01 VIREMENT ref=TX887104 user=jkouam src=10.0.137.60 compte=CM21-0042 montant=8500000 canal=web beneficiaire=CM21-7781 hors_plafond=true validation=aucune -->
+<decoder name="camtrust-cbs">
+  <prematch>^\S+ cbs-app0\d </prematch>
+</decoder>
+
+<decoder name="camtrust-cbs">
+  <parent>camtrust-cbs</parent>
+  <regex offset="after_parent">^(\S+) ref=(\S+) user=(\S+) src=(\S+) compte=(\S+) montant=(\d+) canal=(\S+) beneficiaire=(\S+) hors_plafond=(\S+) validation=(\S+)$</regex>
+  <order>cbs_action, cbs_ref, cbs_user, srcip, cbs_compte, cbs_montant, cbs_canal, cbs_beneficiaire, cbs_hors_plafond, cbs_validation</order>
+</decoder>
+
+<!-- Ajout d'un compte au groupe sudo (auth.log : usermod[pid]: add 'x' to group 'sudo') -->
+<decoder name="camtrust-usermod">
+  <program_name>^usermod$</program_name>
+  <regex>^add '(\S+)' to group 'sudo'</regex>
+  <order>srcuser</order>
+</decoder>

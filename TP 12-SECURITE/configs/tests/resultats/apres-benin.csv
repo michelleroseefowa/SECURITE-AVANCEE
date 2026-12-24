@@ -1,0 +1,41 @@
+n;rule_id;cas_usage;niveau;description;evenement
+1;100108;;3;CamTrust - Authentification VPN reussie pour jkouam depuis 10.0.137.60.;2026-12-24T07:45:12Z vpn-gw01 AUTH_OK user=jkouam src=10.0.137.60 method=otp session=72b1c0
+2;100108;;3;CamTrust - Authentification VPN reussie pour mndongo depuis 10.0.137.61.;2026-12-24T07:46:03Z vpn-gw01 AUTH_OK user=mndongo src=10.0.137.61 method=otp session=72b1c1
+3;100108;;3;CamTrust - Authentification VPN reussie pour alerte depuis 10.0.137.62.;2026-12-24T07:50:44Z vpn-gw01 AUTH_OK user=alerte src=10.0.137.62 method=password session=72b1c2
+4;100108;;3;CamTrust - Authentification VPN reussie pour tngono depuis 10.0.137.63.;2026-12-24T08:01:10Z vpn-gw01 AUTH_OK user=tngono src=10.0.137.63 method=otp session=72b1c3
+5;100108;;3;CamTrust - Authentification VPN reussie pour jkouam depuis 10.0.137.60.;2026-12-24T08:15:22Z vpn-gw01 AUTH_OK user=jkouam src=10.0.137.60 method=otp session=72b1c4
+6;100108;;3;CamTrust - Authentification VPN reussie pour mndongo depuis 10.0.137.61.;2026-12-24T08:30:05Z vpn-gw01 AUTH_OK user=mndongo src=10.0.137.61 method=otp session=72b1c5
+7;100108;;3;CamTrust - Authentification VPN reussie pour alerte depuis 10.0.137.62.;2026-12-24T09:02:31Z vpn-gw01 AUTH_OK user=alerte src=10.0.137.62 method=password session=72b1c6
+8;100108;;3;CamTrust - Authentification VPN reussie pour tngono depuis 10.0.137.63.;2026-12-24T09:20:18Z vpn-gw01 AUTH_OK user=tngono src=10.0.137.63 method=otp session=72b1c7
+9;100108;;3;CamTrust - Authentification VPN reussie pour jkouam depuis 10.0.137.60.;2026-12-24T09:41:02Z vpn-gw01 AUTH_OK user=jkouam src=10.0.137.60 method=otp session=72b1c8
+10;100108;;3;CamTrust - Authentification VPN reussie pour mndongo depuis 10.0.137.61.;2026-12-24T10:05:47Z vpn-gw01 AUTH_OK user=mndongo src=10.0.137.61 method=otp session=72b1c9
+11;100108;;3;CamTrust - Authentification VPN reussie pour alerte depuis 10.0.137.62.;2026-12-24T10:22:15Z vpn-gw01 AUTH_OK user=alerte src=10.0.137.62 method=password session=72b1ca
+12;100108;;3;CamTrust - Authentification VPN reussie pour tngono depuis 10.0.137.63.;2026-12-24T10:40:36Z vpn-gw01 AUTH_OK user=tngono src=10.0.137.63 method=otp session=72b1cb
+13;100107;;4;CamTrust - Echec d;2026-12-24T08:02:01Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+14;100107;;4;CamTrust - Echec d;2026-12-24T08:02:04Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+15;100107;;4;CamTrust - Echec d;2026-12-24T08:02:08Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+16;100107;;4;CamTrust - Echec d;2026-12-24T08:02:12Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+17;100107;;4;CamTrust - Echec d;2026-12-24T08:02:15Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+18;100107;;4;CamTrust - Echec d;2026-12-24T08:02:20Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+19;5715;;3;sshd: authentication success.;Dec 24 06:30:02 ubuntu-server sshd[2210]: Accepted publickey for root from 10.0.137.10 port 51022 ssh2: RSA SHA256:backupkey
+20;5715;;3;sshd: authentication success.;Dec 24 06:31:44 ubuntu-server sshd[2211]: Accepted publickey for root from 10.0.137.10 port 51030 ssh2: RSA SHA256:backupkey
+21;5715;;3;sshd: authentication success.;Dec 24 07:55:10 ubuntu-server sshd[2310]: Accepted publickey for jkouam from 10.0.137.60 port 50022 ssh2: RSA SHA256:userkey
+22;5715;;3;sshd: authentication success.;Dec 24 08:00:12 ubuntu-server sshd[2311]: Accepted publickey for mndongo from 10.0.137.61 port 50023 ssh2: RSA SHA256:userkey
+23;5715;;3;sshd: authentication success.;Dec 24 08:05:30 ubuntu-server sshd[2312]: Accepted publickey for alerte from 10.0.137.62 port 50024 ssh2: RSA SHA256:userkey
+24;100102;C12-02;9;CamTrust - Elevation sudo vers un shell par svc-backup.;"Dec 24 06:31:05 ubuntu-server sudo: svc-backup : TTY=pts/0 ; PWD=/opt/backup ; USER=root ; COMMAND=/bin/bash /opt/backup/run.sh"
+25;100102;C12-02;9;CamTrust - Elevation sudo vers un shell par svc-backup.;"Dec 24 06:45:10 ubuntu-server sudo: svc-backup : TTY=pts/0 ; PWD=/opt/backup ; USER=root ; COMMAND=/bin/bash /opt/backup/run.sh"
+26;5403;;4;First time user executed sudo.;"Dec 24 08:10:00 ubuntu-server sudo: jkouam : TTY=pts/1 ; PWD=/home/jkouam ; USER=root ; COMMAND=/usr/bin/apt update"
+27;5403;;4;First time user executed sudo.;"Dec 24 08:11:00 ubuntu-server sudo: mndongo : TTY=pts/2 ; PWD=/home/mndongo ; USER=root ; COMMAND=/usr/bin/systemctl status wazuh-manager"
+28;5403;;4;First time user executed sudo.;"Dec 24 08:12:00 ubuntu-server sudo: alerte : TTY=pts/3 ; PWD=/home/alerte ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh"
+29;5902;;8;New user added to the system.;Dec 24 05:12:33 ubuntu-server useradd[1180]: new user: name=opendkim, UID=998, GID=998, home=/run/opendkim, shell=/usr/sbin/nologin, from=none
+30;5902;;8;New user added to the system.;Dec 24 05:12:34 ubuntu-server useradd[1181]: new user: name=systemd-network, UID=999, GID=999, home=/run/systemd/netif, shell=/usr/sbin/nologin, from=none
+31;100299;;0;CamTrust - Exception : telechargement depuis le miroir interne.;"type=EXECVE msg=audit(1766546100.101:2201): argc=3 a0=""curl"" a1=""-fsSL"" a2=""http://mirror.camtrust.local/updates/pkg-1.tgz"""
+32;100299;;0;CamTrust - Exception : telechargement depuis le miroir interne.;"type=EXECVE msg=audit(1766546160.202:2202): argc=3 a0=""wget"" a1=""-qO"" a2=""http://mirror.camtrust.local/updates/agent.deb"""
+33;5760;;5;sshd: authentication failed.;Dec 24 07:00:01 ubuntu-server sshd[3301]: Failed password for svc-monitor from 10.0.137.50 port 40001 ssh2
+34;5760;;5;sshd: authentication failed.;Dec 24 07:00:05 ubuntu-server sshd[3302]: Failed password for svc-monitor from 10.0.137.50 port 40002 ssh2
+35;5760;;5;sshd: authentication failed.;Dec 24 07:00:10 ubuntu-server sshd[3303]: Failed password for svc-monitor from 10.0.137.50 port 40003 ssh2
+36;5760;;5;sshd: authentication failed.;Dec 24 07:00:15 ubuntu-server sshd[3304]: Failed password for svc-monitor from 10.0.137.50 port 40004 ssh2
+37;5760;;5;sshd: authentication failed.;Dec 24 07:00:20 ubuntu-server sshd[3305]: Failed password for svc-monitor from 10.0.137.50 port 40005 ssh2
+38;5760;;5;sshd: authentication failed.;Dec 24 07:00:25 ubuntu-server sshd[3306]: Failed password for svc-monitor from 10.0.137.50 port 40006 ssh2
+39;5760;;5;sshd: authentication failed.;Dec 24 07:00:30 ubuntu-server sshd[3307]: Failed password for svc-monitor from 10.0.137.50 port 40007 ssh2
+40;5763;;10;sshd: brute force trying to get access to the system. Authentication failed.;Dec 24 07:00:35 ubuntu-server sshd[3308]: Failed password for svc-monitor from 10.0.137.50 port 40008 ssh2

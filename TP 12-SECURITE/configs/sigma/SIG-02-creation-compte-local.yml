@@ -1,0 +1,28 @@
+title: CamTrust - Creation d'un compte local
+id: 4d7c1a10-1201-4c12-9e01-000000000002
+status: experimental
+description: >
+  Creation d'un compte utilisateur local par useradd (UID >= 1000).
+  Traduction Wazuh : regle 100202 (configs/wazuh/local_rules.xml).
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+author: FOWA NJAMI MICHELLE ROSEE - CamTrust Bank
+date: 2026/12/24
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    message|contains|all:
+      - 'useradd'
+      - 'new user: name='
+  filtre_uid:
+    message|re: 'UID=[1-9][0-9]{3,}'
+  condition: selection and filtre_uid
+falsepositives:
+  - Procedure d'arrivee RH planifiee
+  - Installation d'un paquet creant un compte systeme (UID < 1000, exclu)
+level: high

@@ -1,0 +1,62 @@
+# CamTrust Bank - TP 12 / TP9.3 : corpus d'activite legitime (une ligne = un evenement)
+# Activite VPN normale
+2026-12-24T07:45:12Z vpn-gw01 AUTH_OK user=jkouam src=10.0.137.60 method=otp session=72b1c0
+2026-12-24T07:46:03Z vpn-gw01 AUTH_OK user=mndongo src=10.0.137.61 method=otp session=72b1c1
+2026-12-24T07:50:44Z vpn-gw01 AUTH_OK user=alerte src=10.0.137.62 method=password session=72b1c2
+2026-12-24T08:01:10Z vpn-gw01 AUTH_OK user=tngono src=10.0.137.63 method=otp session=72b1c3
+2026-12-24T08:15:22Z vpn-gw01 AUTH_OK user=jkouam src=10.0.137.60 method=otp session=72b1c4
+2026-12-24T08:30:05Z vpn-gw01 AUTH_OK user=mndongo src=10.0.137.61 method=otp session=72b1c5
+2026-12-24T09:02:31Z vpn-gw01 AUTH_OK user=alerte src=10.0.137.62 method=password session=72b1c6
+2026-12-24T09:20:18Z vpn-gw01 AUTH_OK user=tngono src=10.0.137.63 method=otp session=72b1c7
+2026-12-24T09:41:02Z vpn-gw01 AUTH_OK user=jkouam src=10.0.137.60 method=otp session=72b1c8
+2026-12-24T10:05:47Z vpn-gw01 AUTH_OK user=mndongo src=10.0.137.61 method=otp session=72b1c9
+2026-12-24T10:22:15Z vpn-gw01 AUTH_OK user=alerte src=10.0.137.62 method=password session=72b1ca
+2026-12-24T10:40:36Z vpn-gw01 AUTH_OK user=tngono src=10.0.137.63 method=otp session=72b1cb
+# Fautes de frappe du compte support interne 10.0.137.77 (faux positif du seuil VPN)
+2026-12-24T08:02:01Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+2026-12-24T08:02:04Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+2026-12-24T08:02:08Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+2026-12-24T08:02:12Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+2026-12-24T08:02:15Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+2026-12-24T08:02:20Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password
+# Activite bancaire normale
+2026-12-24T09:00:05Z cbs-app01 VIREMENT ref=TX771001 user=jkouam src=10.0.137.60 compte=CM21-0042 montant=250000 canal=guichet beneficiaire=CM21-7781 hors_plafond=false validation=aucune
+2026-12-24T09:01:15Z cbs-app01 VIREMENT ref=TX771002 user=mndongo src=10.0.137.61 compte=CM21-0043 montant=120000 canal=web beneficiaire=CM21-7782 hors_plafond=false validation=aucune
+2026-12-24T09:02:40Z cbs-app01 VIREMENT ref=TX771003 user=alerte src=10.0.137.62 compte=CM21-0044 montant=4800000 canal=guichet beneficiaire=CM21-7783 hors_plafond=false validation=aucune
+2026-12-24T09:03:10Z cbs-app01 VIREMENT ref=TX771004 user=tngono src=10.0.137.63 compte=CM21-0045 montant=75000 canal=mobile beneficiaire=CM21-7784 hors_plafond=false validation=aucune
+# Virements hors plafond valides par un superviseur (faux positif avant exclusion)
+2026-12-24T09:10:00Z cbs-app01 VIREMENT ref=TX771010 user=superviseur src=10.0.137.65 compte=CM21-0100 montant=9000000 canal=guichet beneficiaire=CM21-0022 hors_plafond=true validation=superviseur
+2026-12-24T09:12:30Z cbs-app01 VIREMENT ref=TX771011 user=superviseur src=10.0.137.65 compte=CM21-0101 montant=12000000 canal=guichet beneficiaire=CM21-0023 hors_plafond=true validation=superviseur
+2026-12-24T09:15:00Z cbs-app01 VIREMENT ref=TX771012 user=superviseur src=10.0.137.65 compte=CM21-0102 montant=6500000 canal=guichet beneficiaire=CM21-0024 hors_plafond=true validation=superviseur
+# Modifications de beneficiaire du partenaire via API, validees (faux positif avant exclusion)
+2026-12-24T09:20:00Z cbs-app01 MODIF_BENEFICIAIRE ref=MB771020 user=svc-partenaire src=10.0.137.45 compte=CM21-0200 montant=0 canal=api beneficiaire=CM21-4455 hors_plafond=false validation=superviseur
+2026-12-24T09:21:10Z cbs-app01 MODIF_BENEFICIAIRE ref=MB771021 user=svc-partenaire src=10.0.137.45 compte=CM21-0201 montant=0 canal=api beneficiaire=CM21-4456 hors_plafond=false validation=superviseur
+# Sauvegarde nocturne : SSH root depuis le saut de sauvegarde 10.0.137.10 (faux positif avant exclusion)
+Dec 24 06:30:02 ubuntu-server sshd[2210]: Accepted publickey for root from 10.0.137.10 port 51022 ssh2: RSA SHA256:backupkey
+Dec 24 06:31:44 ubuntu-server sshd[2211]: Accepted publickey for root from 10.0.137.10 port 51030 ssh2: RSA SHA256:backupkey
+# Connexions SSH normales des administrateurs
+Dec 24 07:55:10 ubuntu-server sshd[2310]: Accepted publickey for jkouam from 10.0.137.60 port 50022 ssh2: RSA SHA256:userkey
+Dec 24 08:00:12 ubuntu-server sshd[2311]: Accepted publickey for mndongo from 10.0.137.61 port 50023 ssh2: RSA SHA256:userkey
+Dec 24 08:05:30 ubuntu-server sshd[2312]: Accepted publickey for alerte from 10.0.137.62 port 50024 ssh2: RSA SHA256:userkey
+# Script de sauvegarde lance par sudo (faux positif avant exception svc-backup)
+Dec 24 06:31:05 ubuntu-server sudo: svc-backup : TTY=pts/0 ; PWD=/opt/backup ; USER=root ; COMMAND=/bin/bash /opt/backup/run.sh
+Dec 24 06:45:10 ubuntu-server sudo: svc-backup : TTY=pts/0 ; PWD=/opt/backup ; USER=root ; COMMAND=/bin/bash /opt/backup/run.sh
+# Commandes sudo normales
+Dec 24 08:10:00 ubuntu-server sudo: jkouam : TTY=pts/1 ; PWD=/home/jkouam ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 24 08:11:00 ubuntu-server sudo: mndongo : TTY=pts/2 ; PWD=/home/mndongo ; USER=root ; COMMAND=/usr/bin/systemctl status wazuh-manager
+Dec 24 08:12:00 ubuntu-server sudo: alerte : TTY=pts/3 ; PWD=/home/alerte ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+# Comptes systeme crees par une installation de paquet (UID < 1000, faux positif avant filtre)
+Dec 24 05:12:33 ubuntu-server useradd[1180]: new user: name=opendkim, UID=998, GID=998, home=/run/opendkim, shell=/usr/sbin/nologin, from=none
+Dec 24 05:12:34 ubuntu-server useradd[1181]: new user: name=systemd-network, UID=999, GID=999, home=/run/systemd/netif, shell=/usr/sbin/nologin, from=none
+# Mises a jour depuis le miroir interne (faux positif avant exclusion du miroir)
+type=EXECVE msg=audit(1766546100.101:2201): argc=3 a0="curl" a1="-fsSL" a2="http://mirror.camtrust.local/updates/pkg-1.tgz"
+type=EXECVE msg=audit(1766546160.202:2202): argc=3 a0="wget" a1="-qO" a2="http://mirror.camtrust.local/updates/agent.deb"
+# Sonde de supervision : 8 echecs SSH depuis 10.0.137.50 (faux positif avant exclusion)
+Dec 24 07:00:01 ubuntu-server sshd[3301]: Failed password for svc-monitor from 10.0.137.50 port 40001 ssh2
+Dec 24 07:00:05 ubuntu-server sshd[3302]: Failed password for svc-monitor from 10.0.137.50 port 40002 ssh2
+Dec 24 07:00:10 ubuntu-server sshd[3303]: Failed password for svc-monitor from 10.0.137.50 port 40003 ssh2
+Dec 24 07:00:15 ubuntu-server sshd[3304]: Failed password for svc-monitor from 10.0.137.50 port 40004 ssh2
+Dec 24 07:00:20 ubuntu-server sshd[3305]: Failed password for svc-monitor from 10.0.137.50 port 40005 ssh2
+Dec 24 07:00:25 ubuntu-server sshd[3306]: Failed password for svc-monitor from 10.0.137.50 port 40006 ssh2
+Dec 24 07:00:30 ubuntu-server sshd[3307]: Failed password for svc-monitor from 10.0.137.50 port 40007 ssh2
+Dec 24 07:00:35 ubuntu-server sshd[3308]: Failed password for svc-monitor from 10.0.137.50 port 40008 ssh2
