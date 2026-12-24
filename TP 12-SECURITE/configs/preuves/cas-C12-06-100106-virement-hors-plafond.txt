@@ -1,0 +1,24 @@
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T02:16:20Z cbs-app01 VIREMENT ref=TX990002 user=jkouam src=198.51.100.23 compte=CM21-0042 montant=8500000 canal=web beneficiaire=CM21-7781 hors_plafond=true validation=aucune'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-cbs'
+	cbs_action: 'VIREMENT'
+	cbs_beneficiaire: 'CM21-7781'
+	cbs_canal: 'web'
+	cbs_compte: 'CM21-0042'
+	cbs_hors_plafond: 'true'
+	cbs_montant: '8500000'
+	cbs_ref: 'TX990002'
+	cbs_user: 'jkouam'
+	cbs_validation: 'aucune'
+	srcip: '198.51.100.23'
+
+**Phase 3: Completed filtering (rules).
+	id: '100106'
+	level: '12'
+	description: 'CamTrust - Virement hors plafond de 8500000 FCFA du compte CM21-0042 sans validation superviseur.'
+	groups: '['camtrust', 'camtrust_cbs']'
+	firedtimes: '1'
+	mail: 'True'
+**Alert to be generated.

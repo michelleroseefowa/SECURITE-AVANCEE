@@ -57,8 +57,12 @@ l'interface PNETLab, puis à la VM par la console ou par SSH.
    systemctl restart wazuh-manager
    systemctl is-active wazuh-manager
    ```
-6. Configurer la collecte des journaux (`configs/wazuh/ossec.conf.extrait`), puis
-   indexer, Filebeat et Dashboard (voir `configs/dashboards/`).
+6. Ajouter le bloc de collecte `configs/wazuh/ossec.conf.extrait` à la fin de
+   `/var/ossec/etc/ossec.conf`, créer `/var/log/camtrust/vpn.log` et
+   `/var/log/camtrust/cbs.log`, puis `/var/ossec/bin/wazuh-analysisd -t` et
+   `systemctl restart wazuh-manager`. L'indexeur, Filebeat et le Dashboard ne sont
+   pas démarrés (4 Go de mémoire sur la VM) : les alertes sont lues dans
+   `/var/ossec/logs/alerts/alerts.json`.
 
 ## 4. Journaux collectés
 
@@ -79,4 +83,4 @@ Les journaux `camtrust` sont créés dans `/var/log/camtrust/` avant le démarra
 | Règles Sigma | `configs/sigma/` |
 | Tests `wazuh-logtest` | `configs/preuves/` |
 | Corpus et résultats de mesure | `configs/tests/` et `configs/tests/resultats/` |
-| Tableaux de bord | `configs/dashboards/` |
+| Tableaux de bord | `configs/dashboards/` et `livrable/captures/` |

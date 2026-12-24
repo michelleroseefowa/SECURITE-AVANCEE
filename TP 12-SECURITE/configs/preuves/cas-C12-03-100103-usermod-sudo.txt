@@ -1,0 +1,21 @@
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 02:13:00 ubuntu-server usermod[4500]: add 'jkouam' to group 'sudo''
+	timestamp: 'Dec 24 02:13:00'
+	hostname: 'ubuntu-server'
+	program_name: 'usermod'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-usermod'
+	srcuser: 'jkouam'
+
+**Phase 3: Completed filtering (rules).
+	id: '100103'
+	level: '10'
+	description: 'CamTrust - Ajout du compte jkouam au groupe sudo.'
+	groups: '['camtrust', 'camtrust_comptes']'
+	firedtimes: '1'
+	mail: 'False'
+	mitre.id: '['T1098']'
+	mitre.tactic: '['Persistence']'
+	mitre.technique: '['Account Manipulation']'
+**Alert to be generated.

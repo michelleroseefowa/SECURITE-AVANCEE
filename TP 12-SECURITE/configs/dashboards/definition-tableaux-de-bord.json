@@ -1,0 +1,33 @@
+{
+  "auteur": "FOWA NJAMI MICHELLE ROSEE",
+  "date": "2026-12-24",
+  "source": "alertes du manager Wazuh (configs/preuves/alertes-manager-camtrust.json)",
+  "catalogue": ["100101", "100102", "100103", "100104", "100105", "100106", "100109", "100110", "100201", "100202", "100203"],
+  "tableaux_de_bord": [
+    {
+      "nom": "CamTrust - Vue analyste N1",
+      "image": "livrable/captures/tableau-de-bord-1-analyste-n1.png",
+      "panneaux": [
+        {"titre": "Alertes par regle", "type": "histogramme", "requete": "rule.groups:camtrust AND rule.id:(100101 OR 100102 OR 100103 OR 100104 OR 100105 OR 100106 OR 100109 OR 100110 OR 100201 OR 100202 OR 100203)", "agregation": "rule.id"},
+        {"titre": "Repartition par gravite", "type": "anneau", "requete": "rule.groups:camtrust AND rule.id:(100101 OR 100102 OR 100103 OR 100104 OR 100105 OR 100106 OR 100109 OR 100110 OR 100201 OR 100202 OR 100203)", "agregation": "rule.level (12 = critique, 9-10 = elevee, 8 = moyenne)"},
+        {"titre": "Top IP sources", "type": "barres", "requete": "rule.groups:camtrust", "agregation": "data.srcip"},
+        {"titre": "Dernieres alertes", "type": "table", "requete": "rule.groups:camtrust", "colonnes": ["timestamp", "rule.id", "rule.description", "data.srcip"]},
+        {"titre": "Alertes par emplacement", "type": "barres", "requete": "rule.groups:camtrust", "agregation": "location"}
+      ]
+    },
+    {
+      "nom": "CamTrust - Faux positifs et sante des sources",
+      "image": "livrable/captures/tableau-de-bord-2-fp-sante-sources.png",
+      "panneaux": [
+        {"titre": "Faux positifs restants", "type": "compteur", "valeur": 0, "requete": "alertes du catalogue sur configs/tests/corpus-benin.log"},
+        {"titre": "Alertes catalogue (manager)", "type": "compteur", "valeur": 13, "requete": "rule.id:(100101 OR ... OR 100203)"},
+        {"titre": "Cas d'usage detectes", "type": "compteur", "valeur": "10 / 10", "requete": "configs/tests/resultats/apres-attaque.csv"},
+        {"titre": "Exceptions niveau 0", "type": "compteur", "valeur": "2 / 2", "requete": "rule.id:(100199 OR 100299)"},
+        {"titre": "Mesure avant / apres", "type": "barres", "valeurs": {"avant": 15, "apres": 0}, "requete": "configs/tests/resultats/avant-benin.csv, apres-benin.csv"},
+        {"titre": "Alertes par emplacement", "type": "barres", "requete": "rule.groups:camtrust", "agregation": "location"},
+        {"titre": "Evenements collectes par source", "type": "barres", "valeurs": {"auth.log": 34, "vpn.log": 25, "cbs.log": 11, "audit.log": 3, "syslog": 1}},
+        {"titre": "Sante des sources", "type": "table", "requete": "comptage par location sur 24 h", "colonnes": ["source", "etat", "evenements", "silence"]}
+      ]
+    }
+  ]
+}

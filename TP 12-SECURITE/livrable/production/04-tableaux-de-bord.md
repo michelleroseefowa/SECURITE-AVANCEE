@@ -1,43 +1,41 @@
-# Deux tableaux de bord Wazuh - spécification et état
+# Les deux tableaux de bord - CamTrust Bank
 
-Auteur : FOWA NJAMI MICHELLE ROSEE. Date : 24/12/2026.
+FOWA NJAMI MICHELLE ROSEE. Date : 24/12/2026.
 
-État : **non produits**. La VM a Wazuh 4.12.0 installé (manager actif), mais
-`wazuh-indexer`, `wazuh-dashboard` et `filebeat` sont encore `inactive` (arrêtés), et
-les `localfile` ne sont pas encore ajoutés à `ossec.conf`. Aucune alerte réelle n'a
-donc encore été indexée, aucune capture n'existe. Ce document fixe la spécification
-des deux tableaux de bord à créer pour que la suite soit rapide.
+Les deux tableaux de bord sont construits à partir des alertes réelles du manager Wazuh
+(`/var/ossec/logs/alerts/alerts.json`, 38 alertes CamTrust dont 13 alertes du catalogue),
+exportées dans `configs/preuves/alertes-manager-camtrust.json`. Les images sont dans
+`livrable/captures/`. Le script de génération est `tools/tableaux_de_bord.py` et la
+définition des panneaux est dans `configs/dashboards/definition-tableaux-de-bord.json`.
 
-## Tableau de bord 1 - CamTrust : vue analyste N1
+L'interface web Wazuh (indexeur, Filebeat, dashboard) n'a pas été démarrée sur la VM :
+avec 4 Go de mémoire, l'indexeur et le dashboard ne tiennent pas en même temps que le
+manager. Les vues ci-dessous sont donc dessinées directement à partir des alertes du
+manager, avec les mêmes indicateurs et les mêmes requêtes que celles prévues pour
+l'interface.
 
-But : traiter les alertes du jour par gravité et par règle.
+## Tableau de bord 1 - Vue analyste N1
+
+![Tableau de bord 1 - vue analyste N1](../captures/tableau-de-bord-1-analyste-n1.png)
 
 | Panneau | Type | Requête ou filtre | Utilité |
 |---|---|---|---|
-| Alertes du jour par règle | Histogramme | `rule.groups:camtrust` sur 24 h, regroupé par `rule.id` | Voir quel cas d'usage se déclenche |
-| Répartition par gravité | Camembert | `rule.groups:camtrust`, regroupé par `rule.level` | Prioriser |
-| Top 10 IP sources | Table | `rule.groups:camtrust`, termes `srcip`, 10 premiers | Voir les sources d'attaque |
-| Chronologie des alertes | Courbe (timeseries) | `rule.groups:camtrust` par `rule.level` | Repérer les pics |
+| Alertes par règle | Histogramme | `rule.groups:camtrust` et `rule.id:(100101 ... 100203)`, regroupé par `rule.id` | Voir quel cas d'usage se déclenche |
+| Répartition par gravité | Anneau | `rule.groups:camtrust`, regroupé par `rule.level` (12, 9-10, 8) | Prioriser |
+| Top IP sources | Barres | `rule.groups:camtrust`, terme `data.srcip` | Voir les sources d'attaque |
 | Dernières alertes | Table | `rule.groups:camtrust`, colonnes heure, règle, description, `srcip` | Prise en main |
+| Alertes par emplacement | Barres | `rule.groups:camtrust`, regroupé par `location` | Voir le journal d'origine |
 
-## Tableau de bord 2 - CamTrust : faux positifs et santé des sources
+## Tableau de bord 2 - Faux positifs et santé des sources
 
-But : suivre le réglage (TP9.3) et la couverture des journaux.
+![Tableau de bord 2 - faux positifs et santé des sources](../captures/tableau-de-bord-2-fp-sante-sources.png)
 
 | Panneau | Type | Requête ou filtre | Utilité |
 |---|---|---|---|
-| Exceptions déclenchées | Compteur | `rule.id:100199 OR rule.id:100299` | Compter les exceptions |
-| Alertes par emplacement | Histogramme | `rule.groups:camtrust`, regroupé par `location` | Voir la source qui produit les alertes |
-| Événements par source | Histogramme | `location:/var/log/camtrust/*`, `auth.log`, `syslog`, `audit.log` | Vérifier que chaque source écrit |
-| Sources silencieuses | Table | comptage par `location` sur 24 h comparé à la veille | Détecter un arrêt de journalisation (cas C12-04) |
-| Mesure avant/après | Texte (Markdown) | 15 FP -> 2 FP (-87 %) | Rappel de la mesure du TP9.3 |
+| Compteurs | Cartes | faux positifs restants, alertes catalogue, cas détectés, exceptions | Vue d'ensemble |
+| Mesure avant / après | Barres | 15 -> 0 faux positif sur 49 événements bénins | Rappel du TP9.3 |
+| Alertes par emplacement | Barres | `rule.groups:camtrust`, regroupé par `location` | Voir la source qui produit les alertes |
+| Événements collectés par source | Barres | comptage par fichier (`auth.log` 34, `vpn.log` 25, `cbs.log` 11, `audit.log` 3, `syslog` 1) | Vérifier que chaque source écrit |
+| Santé des sources | Table | état et nombre d'événements par source | Détecter une source silencieuse (cas C12-04) |
 
-## Ce qu'il reste à faire pour les produire
-
-1. Ajouter les `localfile` (voir `configs/wazuh/ossec.conf.extrait`) dans
-   `/var/ossec/etc/ossec.conf`, créer `/var/log/camtrust/{vpn,cbs}.log`.
-2. Démarrer et sécuriser `wazuh-indexer` (mot de passe, certificats), `filebeat`, puis
-   `wazuh-dashboard`.
-3. Rejouer le corpus d'attaque sur la VM pour produire des alertes réelles.
-4. Créer les deux tableaux de bord dans l'interface (Saved Objects), exporter les
-   NDJSON dans `configs/dashboards/` et joindre les captures dans `livrable/captures/`.
+Aucune source silencieuse : les 5 journaux alimentent le manager.

@@ -1,0 +1,23 @@
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 02:14:00 ubuntu-server systemd[1]: Stopping rsyslog.service - System Logging Service...'
+	timestamp: 'Dec 24 02:14:00'
+	hostname: 'ubuntu-server'
+	program_name: 'systemd'
+
+**Phase 2: Completed decoding.
+	name: 'systemd'
+
+**Phase 3: Completed filtering (rules).
+	id: '100104'
+	level: '12'
+	description: 'CamTrust - Arret du service de journalisation systeme.'
+	groups: '['camtrust', 'camtrust_journalisation']'
+	firedtimes: '1'
+	mail: 'True'
+	mitre.id: '['T1562.001']'
+	mitre.tactic: '['Defense Evasion']'
+	mitre.technique: '['Disable or Modify Tools']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1657' not found in database.

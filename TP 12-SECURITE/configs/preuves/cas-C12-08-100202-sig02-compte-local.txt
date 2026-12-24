@@ -1,0 +1,26 @@
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 02:35:00 ubuntu-server useradd[4700]: new user: name=maintenance, UID=1002, GID=1002, home=/home/maintenance, shell=/bin/bash, from=none'
+	timestamp: 'Dec 24 02:35:00'
+	hostname: 'ubuntu-server'
+	program_name: 'useradd'
+
+**Phase 2: Completed decoding.
+	name: 'useradd'
+	parent: 'useradd'
+	dstuser: 'maintenance'
+	gid: '1002'
+	home: '/home/maintenance'
+	shell: '/bin/bash,'
+	uid: '1002'
+
+**Phase 3: Completed filtering (rules).
+	id: '100202'
+	level: '10'
+	description: 'CamTrust (Sigma SIG-02) - Creation du compte local maintenance.'
+	groups: '['camtrust', 'camtrust_comptes']'
+	firedtimes: '1'
+	mail: 'False'
+	mitre.id: '['T1136.001']'
+	mitre.tactic: '['Persistence']'
+	mitre.technique: '['Local Account']'
+**Alert to be generated.

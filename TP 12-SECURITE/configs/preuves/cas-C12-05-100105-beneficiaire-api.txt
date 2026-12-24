@@ -1,0 +1,27 @@
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T02:15:10Z cbs-app01 MODIF_BENEFICIAIRE ref=MB990001 user=jkouam src=198.51.100.23 compte=CM21-0042 montant=0 canal=api beneficiaire=CM21-7781 hors_plafond=false validation=aucune'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-cbs'
+	cbs_action: 'MODIF_BENEFICIAIRE'
+	cbs_beneficiaire: 'CM21-7781'
+	cbs_canal: 'api'
+	cbs_compte: 'CM21-0042'
+	cbs_hors_plafond: 'false'
+	cbs_montant: '0'
+	cbs_ref: 'MB990001'
+	cbs_user: 'jkouam'
+	cbs_validation: 'aucune'
+	srcip: '198.51.100.23'
+
+**Phase 3: Completed filtering (rules).
+	id: '100105'
+	level: '8'
+	description: 'CamTrust - Modification du beneficiaire du compte CM21-0042 via l'API par jkouam.'
+	groups: '['camtrust', 'camtrust_cbs']'
+	firedtimes: '1'
+	mail: 'False'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1657' not found in database.

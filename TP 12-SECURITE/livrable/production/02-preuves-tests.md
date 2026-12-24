@@ -1,34 +1,33 @@
 # Preuves de test des règles - CamTrust Bank
 
-Auteur : FOWA NJAMI MICHELLE ROSEE. Date : 24/12/2026.
+FOWA NJAMI MICHELLE ROSEE. Date : 24/12/2026.
 
 Méthode : chaque événement du corpus est envoyé à `/var/ossec/bin/wazuh-logtest`
-(Wazuh 4.12.0, VM `10.0.137.233`) par `configs/tests/mesure_fp.py`. Le résultat
-est enregistré ligne par ligne en CSV (règle déclenchée, niveau, description,
-événement). Sorties de référence :
-
-- `configs/tests/resultats/apres-attaque.csv` (règles réglées, corpus d'attaque) ;
-- `configs/tests/resultats/apres-benin.csv` (règles réglées, corpus bénin).
+(Wazuh 4.12.0, VM `10.0.137.233`) par `configs/tests/mesure_fp.py`. Le résultat est
+enregistré ligne par ligne en CSV (règle déclenchée, niveau, description, événement).
+Les sorties brutes de `wazuh-logtest` sont archivées dans `configs/preuves/` :
+`logtest-corpus-benin.txt`, `logtest-corpus-attaque.txt`, et un extrait `cas-*.txt` par
+règle déclenchée.
 
 ## 1. Synthèse
 
-| Cas d'usage | Règle | Attendu | Obtenu sur le corpus d'attaque | Preuve (ligne du CSV) |
+| Cas d'usage | Règle | Attendu | Obtenu sur le corpus d'attaque | Fichier de preuve |
 |---|---|---|---|---|
-| C12-01 | 100101 | Alerte niveau 8 | 1 alerte sur 1 événement root | `apres-attaque.csv` ligne 1 |
-| C12-02 | 100102 | Alerte niveau 9 | 1 alerte | ligne 3 |
-| C12-03 | 100103 | Alerte niveau 10 | 1 alerte | ligne 5 |
-| C12-04 | 100104 | Alerte niveau 12 | 1 alerte | ligne 6 |
-| C12-05 | 100105 | Alerte niveau 8 | 1 alerte | ligne 7 |
-| C12-06 | 100106 | Alerte niveau 12 | 1 alerte | ligne 8 |
-| C12-10 (échecs) | 100109 | Alerte niveau 8 | 1 alerte | ligne 13 |
-| C12-10 (succès après échecs) | 100110 | Alerte niveau 12 | 1 alerte | ligne 15 |
-| C12-07 (SIG-01) | 100201 | Alerte niveau 10 | 1 alerte | ligne 23 |
-| C12-08 (SIG-02) | 100202 | Alerte niveau 10 | 1 alerte | ligne 24 |
-| C12-09 (SIG-03) | 100203 | Alerte niveau 8 | 1 alerte | ligne 25 |
+| C12-01 | 100101 | Alerte niveau 8 | 1 alerte sur 1 événement root | `configs/preuves/cas-C12-01-100101-ssh-root.txt` |
+| C12-02 | 100102 | Alerte niveau 9 | 1 alerte | `configs/preuves/cas-C12-02-100102-sudo-shell.txt` |
+| C12-03 | 100103 | Alerte niveau 10 | 1 alerte | `configs/preuves/cas-C12-03-100103-usermod-sudo.txt` |
+| C12-04 | 100104 | Alerte niveau 12 | 1 alerte | `configs/preuves/cas-C12-04-100104-arret-journalisation.txt` |
+| C12-05 | 100105 | Alerte niveau 8 | 1 alerte | `configs/preuves/cas-C12-05-100105-beneficiaire-api.txt` |
+| C12-06 | 100106 | Alerte niveau 12 | 1 alerte | `configs/preuves/cas-C12-06-100106-virement-hors-plafond.txt` |
+| C12-10 (échecs) | 100109 | Alerte niveau 8 | 1 alerte | `configs/preuves/cas-C12-10-100109-echecs-vpn.txt` |
+| C12-10 (succès) | 100110 | Alerte niveau 12 | 1 alerte | `configs/preuves/cas-C12-10-100110-vpn-apres-echecs.txt` |
+| C12-07 (SIG-01) | 100201 | Alerte niveau 10 | 1 alerte | `configs/preuves/cas-C12-07-100201-sig01-force-brute.txt` |
+| C12-08 (SIG-02) | 100202 | Alerte niveau 10 | 1 alerte | `configs/preuves/cas-C12-08-100202-sig02-compte-local.txt` |
+| C12-09 (SIG-03) | 100203 | Alerte niveau 8 | 1 alerte | `configs/preuves/cas-C12-09-100203-sig03-wget-curl.txt` |
 
-Total : 11 alertes du catalogue sur le corpus d'attaque (25 événements), qui couvrent
-les 10 cas d'usage. Aucun contrôle négatif du corpus d'attaque ne déclenche de règle
-du catalogue (connexion SSH de `jkouam`, sudo `apt update`).
+Total : 11 alertes du catalogue sur le corpus d'attaque (25 événements), qui couvrent les
+10 cas d'usage (C12-10 compte deux règles). Aucun contrôle négatif du corpus d'attaque ne
+déclenche de règle du catalogue (connexion SSH de `jkouam`, sudo `apt update`).
 
 ## 2. Preuves détaillées
 
@@ -108,12 +107,19 @@ type=EXECVE msg=audit(1766549720.552:5120): argc=3 a0="wget" a1="-qO" a2="http:/
 
 | Contrôle | Résultat attendu | Résultat obtenu |
 |---|---|---|
-| SSH de `jkouam` (utilisateur normal) | pas de 100101 | règle 5715 seulement (ligne 2) |
-| sudo `apt update` | pas de 100102 | règle 5402 seulement (ligne 4) |
-| 6 échecs VPN du helpdesk 10.0.137.77 | pas de 100109 | 100107 seul, pas de 100109 (lignes 13 à 18) |
-| 8 échecs SSH de la sonde 10.0.137.50 | pas de 100201 | règle 5763 seule (lignes 33 à 40) |
-| useradd UID 998 et 999 | pas de 100202 | règle 5902 seule (lignes 29 et 30) |
-| wget/curl du miroir interne | pas de 100203 | exception 100299, niveau 0 (lignes 31 et 32) |
+| SSH de `jkouam` (utilisateur normal) | pas de 100101 | règle 5715 seulement |
+| sudo `apt update` | pas de 100102 | règle 5402 seulement |
+| 6 échecs VPN du helpdesk 10.0.137.77 | pas de 100109 | 100107 seul, pas de 100109 |
+| 8 échecs SSH de la sonde 10.0.137.50 | pas de 100201 | règle 5763 seule |
+| useradd UID 998 et 999 | pas de 100202 | règle 5902 seule |
+| wget/curl du miroir interne | pas de 100203 | exception 100299, niveau 0 |
+| sudo du script svc-backup | pas de 100102 | exception 100199, niveau 0 |
 
-Limites connues : la sortie brute de `wazuh-logtest` n'est pas encore archivée dans
-`configs/preuves/` (dossier vide) ; seuls les CSV de mesure font foi à ce jour.
+## 4. Alertes réelles du manager
+
+Les journaux ont aussi été déposés dans les fichiers collectés par le manager
+(`/var/log/auth.log`, `/var/log/syslog`, `/var/log/camtrust/vpn.log`,
+`/var/log/camtrust/cbs.log`, `/var/log/audit/audit.log`). Le manager a écrit 38 alertes
+CamTrust dans `/var/ossec/logs/alerts/alerts.json`, dont 13 alertes du catalogue
+(certaines règles ont été déclenchées deux fois lors des rejeux). Export :
+`configs/preuves/alertes-manager-camtrust.json` et `.csv`.

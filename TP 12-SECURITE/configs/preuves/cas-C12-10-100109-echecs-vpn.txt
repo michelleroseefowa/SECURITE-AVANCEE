@@ -1,0 +1,22 @@
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T02:20:19Z vpn-gw01 AUTH_FAIL user=mkouam src=198.51.100.23 method=password reason=bad_password'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '198.51.100.23'
+	vpn_action: 'FAIL'
+	vpn_method: 'password'
+	vpn_user: 'mkouam'
+
+**Phase 3: Completed filtering (rules).
+	id: '100109'
+	level: '8'
+	description: 'CamTrust - Echecs d'authentification VPN repetes depuis 198.51.100.23.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '1'
+	frequency: '5'
+	mail: 'False'
+	mitre.id: '['T1078']'
+	mitre.tactic: '['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access']'
+	mitre.technique: '['Valid Accounts']'
+**Alert to be generated.

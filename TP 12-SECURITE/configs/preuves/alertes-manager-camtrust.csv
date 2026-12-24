@@ -1,0 +1,39 @@
+timestamp;rule_id;niveau;description;srcip;location
+2026-12-24T02:59:02.698+0000;100107;4;CamTrust - Echec d'authentification VPN pour test depuis 198.51.100.99.;198.51.100.99;/var/log/camtrust/vpn.log
+2026-12-24T02:59:02.698+0000;100106;12;CamTrust - Virement hors plafond de 8500000 FCFA du compte CM21-0042 sans validation superviseur.;10.0.137.60;/var/log/camtrust/cbs.log
+2026-12-24T02:59:56.756+0000;100101;8;CamTrust - Connexion SSH reussie du compte root depuis 198.51.100.23.;198.51.100.23;/var/log/auth.log
+2026-12-24T02:59:56.756+0000;100102;9;CamTrust - Elevation sudo vers un shell par jkouam.;;/var/log/auth.log
+2026-12-24T02:59:56.756+0000;100103;10;CamTrust - Ajout du compte jkouam au groupe sudo.;;/var/log/auth.log
+2026-12-24T02:59:56.756+0000;100202;10;CamTrust (Sigma SIG-02) - Creation du compte local maintenance.;;/var/log/auth.log
+2026-12-24T02:59:56.756+0000;100201;10;CamTrust (Sigma SIG-01) - Force brute SSH depuis 203.0.113.9.;203.0.113.9;/var/log/auth.log
+2026-12-24T02:59:56.759+0000;100104;12;CamTrust - Arret du service de journalisation systeme.;;/var/log/syslog
+2026-12-24T02:59:56.759+0000;100203;8;CamTrust (Sigma SIG-03) - Telechargement d'un outil via wget ou curl.;;/var/log/audit/audit.log
+2026-12-24T03:02:16.918+0000;100107;4;CamTrust - Echec d'authentification VPN pour zz depuis 198.51.100.55.;198.51.100.55;/var/log/camtrust/vpn.log
+2026-12-24T03:02:16.918+0000;100105;8;CamTrust - Modification du beneficiaire du compte CM21-0042 via l'API par zz.;10.0.137.60;/var/log/camtrust/cbs.log
+2026-12-24T03:05:32.038+0000;100108;3;CamTrust - Authentification VPN reussie pour jkouam depuis 10.0.137.60.;10.0.137.60;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.038+0000;100108;3;CamTrust - Authentification VPN reussie pour mndongo depuis 10.0.137.61.;10.0.137.61;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.039+0000;100108;3;CamTrust - Authentification VPN reussie pour alerte depuis 10.0.137.62.;10.0.137.62;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.039+0000;100108;3;CamTrust - Authentification VPN reussie pour tngono depuis 10.0.137.63.;10.0.137.63;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.039+0000;100108;3;CamTrust - Authentification VPN reussie pour jkouam depuis 10.0.137.60.;10.0.137.60;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.039+0000;100108;3;CamTrust - Authentification VPN reussie pour mndongo depuis 10.0.137.61.;10.0.137.61;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100108;3;CamTrust - Authentification VPN reussie pour alerte depuis 10.0.137.62.;10.0.137.62;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100108;3;CamTrust - Authentification VPN reussie pour tngono depuis 10.0.137.63.;10.0.137.63;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100108;3;CamTrust - Authentification VPN reussie pour jkouam depuis 10.0.137.60.;10.0.137.60;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100108;3;CamTrust - Authentification VPN reussie pour mndongo depuis 10.0.137.61.;10.0.137.61;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100108;3;CamTrust - Authentification VPN reussie pour alerte depuis 10.0.137.62.;10.0.137.62;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100108;3;CamTrust - Authentification VPN reussie pour tngono depuis 10.0.137.63.;10.0.137.63;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100107;4;CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.;10.0.137.77;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100107;4;CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.;10.0.137.77;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100107;4;CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.;10.0.137.77;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100107;4;CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.;10.0.137.77;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100107;4;CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.;10.0.137.77;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100107;4;CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.;10.0.137.77;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100107;4;CamTrust - Echec d'authentification VPN pour mkouam depuis 198.51.100.23.;198.51.100.23;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100107;4;CamTrust - Echec d'authentification VPN pour mkouam depuis 198.51.100.23.;198.51.100.23;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100107;4;CamTrust - Echec d'authentification VPN pour mkouam depuis 198.51.100.23.;198.51.100.23;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100107;4;CamTrust - Echec d'authentification VPN pour mkouam depuis 198.51.100.23.;198.51.100.23;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100109;8;CamTrust - Echecs d'authentification VPN repetes depuis 198.51.100.23.;198.51.100.23;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100107;4;CamTrust - Echec d'authentification VPN pour mkouam depuis 198.51.100.23.;198.51.100.23;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.040+0000;100110;12;CamTrust - Authentification VPN reussie pour mkouam apres plusieurs echecs depuis 198.51.100.23 : compte probablement compromis.;198.51.100.23;/var/log/camtrust/vpn.log
+2026-12-24T03:05:32.041+0000;100105;8;CamTrust - Modification du beneficiaire du compte CM21-0042 via l'API par jkouam.;198.51.100.23;/var/log/camtrust/cbs.log
+2026-12-24T03:05:32.041+0000;100106;12;CamTrust - Virement hors plafond de 8500000 FCFA du compte CM21-0042 sans validation superviseur.;198.51.100.23;/var/log/camtrust/cbs.log

@@ -1,0 +1,1171 @@
+Starting wazuh-logtest v4.12.0
+Type one log per line
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T07:45:12Z vpn-gw01 AUTH_OK user=jkouam src=10.0.137.60 method=otp session=72b1c0'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.60'
+	vpn_action: 'OK'
+	vpn_method: 'otp'
+	vpn_user: 'jkouam'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour jkouam depuis 10.0.137.60.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '1'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T07:46:03Z vpn-gw01 AUTH_OK user=mndongo src=10.0.137.61 method=otp session=72b1c1'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.61'
+	vpn_action: 'OK'
+	vpn_method: 'otp'
+	vpn_user: 'mndongo'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour mndongo depuis 10.0.137.61.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '2'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T07:50:44Z vpn-gw01 AUTH_OK user=alerte src=10.0.137.62 method=password session=72b1c2'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.62'
+	vpn_action: 'OK'
+	vpn_method: 'password'
+	vpn_user: 'alerte'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour alerte depuis 10.0.137.62.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '3'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T08:01:10Z vpn-gw01 AUTH_OK user=tngono src=10.0.137.63 method=otp session=72b1c3'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.63'
+	vpn_action: 'OK'
+	vpn_method: 'otp'
+	vpn_user: 'tngono'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour tngono depuis 10.0.137.63.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '4'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T08:15:22Z vpn-gw01 AUTH_OK user=jkouam src=10.0.137.60 method=otp session=72b1c4'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.60'
+	vpn_action: 'OK'
+	vpn_method: 'otp'
+	vpn_user: 'jkouam'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour jkouam depuis 10.0.137.60.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '5'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T08:30:05Z vpn-gw01 AUTH_OK user=mndongo src=10.0.137.61 method=otp session=72b1c5'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.61'
+	vpn_action: 'OK'
+	vpn_method: 'otp'
+	vpn_user: 'mndongo'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour mndongo depuis 10.0.137.61.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '6'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:02:31Z vpn-gw01 AUTH_OK user=alerte src=10.0.137.62 method=password session=72b1c6'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.62'
+	vpn_action: 'OK'
+	vpn_method: 'password'
+	vpn_user: 'alerte'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour alerte depuis 10.0.137.62.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '7'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:20:18Z vpn-gw01 AUTH_OK user=tngono src=10.0.137.63 method=otp session=72b1c7'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.63'
+	vpn_action: 'OK'
+	vpn_method: 'otp'
+	vpn_user: 'tngono'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour tngono depuis 10.0.137.63.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '8'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:41:02Z vpn-gw01 AUTH_OK user=jkouam src=10.0.137.60 method=otp session=72b1c8'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.60'
+	vpn_action: 'OK'
+	vpn_method: 'otp'
+	vpn_user: 'jkouam'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour jkouam depuis 10.0.137.60.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '9'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T10:05:47Z vpn-gw01 AUTH_OK user=mndongo src=10.0.137.61 method=otp session=72b1c9'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.61'
+	vpn_action: 'OK'
+	vpn_method: 'otp'
+	vpn_user: 'mndongo'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour mndongo depuis 10.0.137.61.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '10'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T10:22:15Z vpn-gw01 AUTH_OK user=alerte src=10.0.137.62 method=password session=72b1ca'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.62'
+	vpn_action: 'OK'
+	vpn_method: 'password'
+	vpn_user: 'alerte'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour alerte depuis 10.0.137.62.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '11'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T10:40:36Z vpn-gw01 AUTH_OK user=tngono src=10.0.137.63 method=otp session=72b1cb'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.63'
+	vpn_action: 'OK'
+	vpn_method: 'otp'
+	vpn_user: 'tngono'
+
+**Phase 3: Completed filtering (rules).
+	id: '100108'
+	level: '3'
+	description: 'CamTrust - Authentification VPN reussie pour tngono depuis 10.0.137.63.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '12'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T08:02:01Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.77'
+	vpn_action: 'FAIL'
+	vpn_method: 'password'
+	vpn_user: 'helpdesk1'
+
+**Phase 3: Completed filtering (rules).
+	id: '100107'
+	level: '4'
+	description: 'CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '1'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T08:02:04Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.77'
+	vpn_action: 'FAIL'
+	vpn_method: 'password'
+	vpn_user: 'helpdesk1'
+
+**Phase 3: Completed filtering (rules).
+	id: '100107'
+	level: '4'
+	description: 'CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '2'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T08:02:08Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.77'
+	vpn_action: 'FAIL'
+	vpn_method: 'password'
+	vpn_user: 'helpdesk1'
+
+**Phase 3: Completed filtering (rules).
+	id: '100107'
+	level: '4'
+	description: 'CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '3'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T08:02:12Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.77'
+	vpn_action: 'FAIL'
+	vpn_method: 'password'
+	vpn_user: 'helpdesk1'
+
+**Phase 3: Completed filtering (rules).
+	id: '100107'
+	level: '4'
+	description: 'CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '4'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T08:02:15Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.77'
+	vpn_action: 'FAIL'
+	vpn_method: 'password'
+	vpn_user: 'helpdesk1'
+
+**Phase 3: Completed filtering (rules).
+	id: '100107'
+	level: '4'
+	description: 'CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '5'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T08:02:20Z vpn-gw01 AUTH_FAIL user=helpdesk1 src=10.0.137.77 method=password reason=bad_password'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '10.0.137.77'
+	vpn_action: 'FAIL'
+	vpn_method: 'password'
+	vpn_user: 'helpdesk1'
+
+**Phase 3: Completed filtering (rules).
+	id: '100107'
+	level: '4'
+	description: 'CamTrust - Echec d'authentification VPN pour helpdesk1 depuis 10.0.137.77.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '6'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:00:05Z cbs-app01 VIREMENT ref=TX771001 user=jkouam src=10.0.137.60 compte=CM21-0042 montant=250000 canal=guichet beneficiaire=CM21-7781 hors_plafond=false validation=aucune'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-cbs'
+	cbs_action: 'VIREMENT'
+	cbs_beneficiaire: 'CM21-7781'
+	cbs_canal: 'guichet'
+	cbs_compte: 'CM21-0042'
+	cbs_hors_plafond: 'false'
+	cbs_montant: '250000'
+	cbs_ref: 'TX771001'
+	cbs_user: 'jkouam'
+	cbs_validation: 'aucune'
+	srcip: '10.0.137.60'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:01:15Z cbs-app01 VIREMENT ref=TX771002 user=mndongo src=10.0.137.61 compte=CM21-0043 montant=120000 canal=web beneficiaire=CM21-7782 hors_plafond=false validation=aucune'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-cbs'
+	cbs_action: 'VIREMENT'
+	cbs_beneficiaire: 'CM21-7782'
+	cbs_canal: 'web'
+	cbs_compte: 'CM21-0043'
+	cbs_hors_plafond: 'false'
+	cbs_montant: '120000'
+	cbs_ref: 'TX771002'
+	cbs_user: 'mndongo'
+	cbs_validation: 'aucune'
+	srcip: '10.0.137.61'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:02:40Z cbs-app01 VIREMENT ref=TX771003 user=alerte src=10.0.137.62 compte=CM21-0044 montant=4800000 canal=guichet beneficiaire=CM21-7783 hors_plafond=false validation=aucune'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-cbs'
+	cbs_action: 'VIREMENT'
+	cbs_beneficiaire: 'CM21-7783'
+	cbs_canal: 'guichet'
+	cbs_compte: 'CM21-0044'
+	cbs_hors_plafond: 'false'
+	cbs_montant: '4800000'
+	cbs_ref: 'TX771003'
+	cbs_user: 'alerte'
+	cbs_validation: 'aucune'
+	srcip: '10.0.137.62'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:03:10Z cbs-app01 VIREMENT ref=TX771004 user=tngono src=10.0.137.63 compte=CM21-0045 montant=75000 canal=mobile beneficiaire=CM21-7784 hors_plafond=false validation=aucune'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-cbs'
+	cbs_action: 'VIREMENT'
+	cbs_beneficiaire: 'CM21-7784'
+	cbs_canal: 'mobile'
+	cbs_compte: 'CM21-0045'
+	cbs_hors_plafond: 'false'
+	cbs_montant: '75000'
+	cbs_ref: 'TX771004'
+	cbs_user: 'tngono'
+	cbs_validation: 'aucune'
+	srcip: '10.0.137.63'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:10:00Z cbs-app01 VIREMENT ref=TX771010 user=superviseur src=10.0.137.65 compte=CM21-0100 montant=9000000 canal=guichet beneficiaire=CM21-0022 hors_plafond=true validation=superviseur'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-cbs'
+	cbs_action: 'VIREMENT'
+	cbs_beneficiaire: 'CM21-0022'
+	cbs_canal: 'guichet'
+	cbs_compte: 'CM21-0100'
+	cbs_hors_plafond: 'true'
+	cbs_montant: '9000000'
+	cbs_ref: 'TX771010'
+	cbs_user: 'superviseur'
+	cbs_validation: 'superviseur'
+	srcip: '10.0.137.65'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:12:30Z cbs-app01 VIREMENT ref=TX771011 user=superviseur src=10.0.137.65 compte=CM21-0101 montant=12000000 canal=guichet beneficiaire=CM21-0023 hors_plafond=true validation=superviseur'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-cbs'
+	cbs_action: 'VIREMENT'
+	cbs_beneficiaire: 'CM21-0023'
+	cbs_canal: 'guichet'
+	cbs_compte: 'CM21-0101'
+	cbs_hors_plafond: 'true'
+	cbs_montant: '12000000'
+	cbs_ref: 'TX771011'
+	cbs_user: 'superviseur'
+	cbs_validation: 'superviseur'
+	srcip: '10.0.137.65'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:15:00Z cbs-app01 VIREMENT ref=TX771012 user=superviseur src=10.0.137.65 compte=CM21-0102 montant=6500000 canal=guichet beneficiaire=CM21-0024 hors_plafond=true validation=superviseur'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-cbs'
+	cbs_action: 'VIREMENT'
+	cbs_beneficiaire: 'CM21-0024'
+	cbs_canal: 'guichet'
+	cbs_compte: 'CM21-0102'
+	cbs_hors_plafond: 'true'
+	cbs_montant: '6500000'
+	cbs_ref: 'TX771012'
+	cbs_user: 'superviseur'
+	cbs_validation: 'superviseur'
+	srcip: '10.0.137.65'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:20:00Z cbs-app01 MODIF_BENEFICIAIRE ref=MB771020 user=svc-partenaire src=10.0.137.45 compte=CM21-0200 montant=0 canal=api beneficiaire=CM21-4455 hors_plafond=false validation=superviseur'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-cbs'
+	cbs_action: 'MODIF_BENEFICIAIRE'
+	cbs_beneficiaire: 'CM21-4455'
+	cbs_canal: 'api'
+	cbs_compte: 'CM21-0200'
+	cbs_hors_plafond: 'false'
+	cbs_montant: '0'
+	cbs_ref: 'MB771020'
+	cbs_user: 'svc-partenaire'
+	cbs_validation: 'superviseur'
+	srcip: '10.0.137.45'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T09:21:10Z cbs-app01 MODIF_BENEFICIAIRE ref=MB771021 user=svc-partenaire src=10.0.137.45 compte=CM21-0201 montant=0 canal=api beneficiaire=CM21-4456 hors_plafond=false validation=superviseur'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-cbs'
+	cbs_action: 'MODIF_BENEFICIAIRE'
+	cbs_beneficiaire: 'CM21-4456'
+	cbs_canal: 'api'
+	cbs_compte: 'CM21-0201'
+	cbs_hors_plafond: 'false'
+	cbs_montant: '0'
+	cbs_ref: 'MB771021'
+	cbs_user: 'svc-partenaire'
+	cbs_validation: 'superviseur'
+	srcip: '10.0.137.45'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 06:30:02 ubuntu-server sshd[2210]: Accepted publickey for root from 10.0.137.10 port 51022 ssh2: RSA SHA256:backupkey'
+	timestamp: 'Dec 24 06:30:02'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '10.0.137.10'
+	srcport: '51022'
+
+**Phase 3: Completed filtering (rules).
+	id: '5715'
+	level: '3'
+	description: 'sshd: authentication success.'
+	groups: '['syslog', 'sshd', 'authentication_success']'
+	firedtimes: '1'
+	gdpr: '['IV_32.2']'
+	gpg13: '['7.1', '7.2']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1078', 'T1021']'
+	mitre.tactic: '['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']'
+	mitre.technique: '['Valid Accounts', 'Remote Services']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.5']'
+	tsc: '['CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 06:31:44 ubuntu-server sshd[2211]: Accepted publickey for root from 10.0.137.10 port 51030 ssh2: RSA SHA256:backupkey'
+	timestamp: 'Dec 24 06:31:44'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '10.0.137.10'
+	srcport: '51030'
+
+**Phase 3: Completed filtering (rules).
+	id: '5715'
+	level: '3'
+	description: 'sshd: authentication success.'
+	groups: '['syslog', 'sshd', 'authentication_success']'
+	firedtimes: '2'
+	gdpr: '['IV_32.2']'
+	gpg13: '['7.1', '7.2']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1078', 'T1021']'
+	mitre.tactic: '['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']'
+	mitre.technique: '['Valid Accounts', 'Remote Services']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.5']'
+	tsc: '['CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 07:55:10 ubuntu-server sshd[2310]: Accepted publickey for jkouam from 10.0.137.60 port 50022 ssh2: RSA SHA256:userkey'
+	timestamp: 'Dec 24 07:55:10'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'jkouam'
+	srcip: '10.0.137.60'
+	srcport: '50022'
+
+**Phase 3: Completed filtering (rules).
+	id: '5715'
+	level: '3'
+	description: 'sshd: authentication success.'
+	groups: '['syslog', 'sshd', 'authentication_success']'
+	firedtimes: '3'
+	gdpr: '['IV_32.2']'
+	gpg13: '['7.1', '7.2']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1078', 'T1021']'
+	mitre.tactic: '['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']'
+	mitre.technique: '['Valid Accounts', 'Remote Services']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.5']'
+	tsc: '['CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 08:00:12 ubuntu-server sshd[2311]: Accepted publickey for mndongo from 10.0.137.61 port 50023 ssh2: RSA SHA256:userkey'
+	timestamp: 'Dec 24 08:00:12'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'mndongo'
+	srcip: '10.0.137.61'
+	srcport: '50023'
+
+**Phase 3: Completed filtering (rules).
+	id: '5715'
+	level: '3'
+	description: 'sshd: authentication success.'
+	groups: '['syslog', 'sshd', 'authentication_success']'
+	firedtimes: '4'
+	gdpr: '['IV_32.2']'
+	gpg13: '['7.1', '7.2']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1078', 'T1021']'
+	mitre.tactic: '['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']'
+	mitre.technique: '['Valid Accounts', 'Remote Services']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.5']'
+	tsc: '['CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 08:05:30 ubuntu-server sshd[2312]: Accepted publickey for alerte from 10.0.137.62 port 50024 ssh2: RSA SHA256:userkey'
+	timestamp: 'Dec 24 08:05:30'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'alerte'
+	srcip: '10.0.137.62'
+	srcport: '50024'
+
+**Phase 3: Completed filtering (rules).
+	id: '5715'
+	level: '3'
+	description: 'sshd: authentication success.'
+	groups: '['syslog', 'sshd', 'authentication_success']'
+	firedtimes: '5'
+	gdpr: '['IV_32.2']'
+	gpg13: '['7.1', '7.2']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1078', 'T1021']'
+	mitre.tactic: '['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']'
+	mitre.technique: '['Valid Accounts', 'Remote Services']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.5']'
+	tsc: '['CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 06:31:05 ubuntu-server sudo: svc-backup : TTY=pts/0 ; PWD=/opt/backup ; USER=root ; COMMAND=/bin/bash /opt/backup/run.sh'
+	timestamp: 'Dec 24 06:31:05'
+	hostname: 'ubuntu-server'
+	program_name: 'sudo'
+
+**Phase 2: Completed decoding.
+	name: 'sudo'
+	parent: 'sudo'
+	ftscomment: 'First time user executed the sudo command'
+	command: '/bin/bash /opt/backup/run.sh'
+	dstuser: 'root'
+	pwd: '/opt/backup'
+	srcuser: 'svc-backup'
+	tty: 'pts/0'
+
+**Phase 3: Completed filtering (rules).
+	id: '100199'
+	level: '0'
+	description: 'CamTrust - Exception : script de sauvegarde svc-backup.'
+	groups: '['camtrust']'
+	firedtimes: '1'
+	mail: 'False'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 06:45:10 ubuntu-server sudo: svc-backup : TTY=pts/0 ; PWD=/opt/backup ; USER=root ; COMMAND=/bin/bash /opt/backup/run.sh'
+	timestamp: 'Dec 24 06:45:10'
+	hostname: 'ubuntu-server'
+	program_name: 'sudo'
+
+**Phase 2: Completed decoding.
+	name: 'sudo'
+	parent: 'sudo'
+	ftscomment: 'First time user executed the sudo command'
+	command: '/bin/bash /opt/backup/run.sh'
+	dstuser: 'root'
+	pwd: '/opt/backup'
+	srcuser: 'svc-backup'
+	tty: 'pts/0'
+
+**Phase 3: Completed filtering (rules).
+	id: '100199'
+	level: '0'
+	description: 'CamTrust - Exception : script de sauvegarde svc-backup.'
+	groups: '['camtrust']'
+	firedtimes: '2'
+	mail: 'False'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 08:10:00 ubuntu-server sudo: jkouam : TTY=pts/1 ; PWD=/home/jkouam ; USER=root ; COMMAND=/usr/bin/apt update'
+	timestamp: 'Dec 24 08:10:00'
+	hostname: 'ubuntu-server'
+	program_name: 'sudo'
+
+**Phase 2: Completed decoding.
+	name: 'sudo'
+	parent: 'sudo'
+	ftscomment: 'First time user executed the sudo command'
+	command: '/usr/bin/apt update'
+	dstuser: 'root'
+	pwd: '/home/jkouam'
+	srcuser: 'jkouam'
+	tty: 'pts/1'
+
+**Phase 3: Completed filtering (rules).
+	id: '5403'
+	level: '4'
+	description: 'First time user executed sudo.'
+	groups: '['syslog', 'sudo']'
+	firedtimes: '1'
+	mail: 'False'
+	mitre.id: '['T1548.003']'
+	mitre.tactic: '['Privilege Escalation', 'Defense Evasion']'
+	mitre.technique: '['Sudo and Sudo Caching']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 08:11:00 ubuntu-server sudo: mndongo : TTY=pts/2 ; PWD=/home/mndongo ; USER=root ; COMMAND=/usr/bin/systemctl status wazuh-manager'
+	timestamp: 'Dec 24 08:11:00'
+	hostname: 'ubuntu-server'
+	program_name: 'sudo'
+
+**Phase 2: Completed decoding.
+	name: 'sudo'
+	parent: 'sudo'
+	ftscomment: 'First time user executed the sudo command'
+	command: '/usr/bin/systemctl status wazuh-manager'
+	dstuser: 'root'
+	pwd: '/home/mndongo'
+	srcuser: 'mndongo'
+	tty: 'pts/2'
+
+**Phase 3: Completed filtering (rules).
+	id: '5403'
+	level: '4'
+	description: 'First time user executed sudo.'
+	groups: '['syslog', 'sudo']'
+	firedtimes: '2'
+	mail: 'False'
+	mitre.id: '['T1548.003']'
+	mitre.tactic: '['Privilege Escalation', 'Defense Evasion']'
+	mitre.technique: '['Sudo and Sudo Caching']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 08:12:00 ubuntu-server sudo: alerte : TTY=pts/3 ; PWD=/home/alerte ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh'
+	timestamp: 'Dec 24 08:12:00'
+	hostname: 'ubuntu-server'
+	program_name: 'sudo'
+
+**Phase 2: Completed decoding.
+	name: 'sudo'
+	parent: 'sudo'
+	ftscomment: 'First time user executed the sudo command'
+	command: '/usr/bin/journalctl -u ssh'
+	dstuser: 'root'
+	pwd: '/home/alerte'
+	srcuser: 'alerte'
+	tty: 'pts/3'
+
+**Phase 3: Completed filtering (rules).
+	id: '5403'
+	level: '4'
+	description: 'First time user executed sudo.'
+	groups: '['syslog', 'sudo']'
+	firedtimes: '3'
+	mail: 'False'
+	mitre.id: '['T1548.003']'
+	mitre.tactic: '['Privilege Escalation', 'Defense Evasion']'
+	mitre.technique: '['Sudo and Sudo Caching']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 05:12:33 ubuntu-server useradd[1180]: new user: name=opendkim, UID=998, GID=998, home=/run/opendkim, shell=/usr/sbin/nologin, from=none'
+	timestamp: 'Dec 24 05:12:33'
+	hostname: 'ubuntu-server'
+	program_name: 'useradd'
+
+**Phase 2: Completed decoding.
+	name: 'useradd'
+	parent: 'useradd'
+	dstuser: 'opendkim'
+	gid: '998'
+	home: '/run/opendkim'
+	shell: '/usr/sbin/nologin,'
+	uid: '998'
+
+**Phase 3: Completed filtering (rules).
+	id: '5902'
+	level: '8'
+	description: 'New user added to the system.'
+	groups: '['syslog', 'adduser']'
+	firedtimes: '1'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['4.13']'
+	hipaa: '['164.312.b', '164.312.a.2.I', '164.312.a.2.II']'
+	mail: 'False'
+	mitre.id: '['T1136']'
+	mitre.tactic: '['Persistence']'
+	mitre.technique: '['Create Account']'
+	nist_800_53: '['AU.14', 'AC.7', 'AC.2', 'IA.4']'
+	pci_dss: '['10.2.7', '10.2.5', '8.1.2']'
+	tsc: '['CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 05:12:34 ubuntu-server useradd[1181]: new user: name=systemd-network, UID=999, GID=999, home=/run/systemd/netif, shell=/usr/sbin/nologin, from=none'
+	timestamp: 'Dec 24 05:12:34'
+	hostname: 'ubuntu-server'
+	program_name: 'useradd'
+
+**Phase 2: Completed decoding.
+	name: 'useradd'
+	parent: 'useradd'
+	dstuser: 'systemd-network'
+	gid: '999'
+	home: '/run/systemd/netif'
+	shell: '/usr/sbin/nologin,'
+	uid: '999'
+
+**Phase 3: Completed filtering (rules).
+	id: '5902'
+	level: '8'
+	description: 'New user added to the system.'
+	groups: '['syslog', 'adduser']'
+	firedtimes: '2'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['4.13']'
+	hipaa: '['164.312.b', '164.312.a.2.I', '164.312.a.2.II']'
+	mail: 'False'
+	mitre.id: '['T1136']'
+	mitre.tactic: '['Persistence']'
+	mitre.technique: '['Create Account']'
+	nist_800_53: '['AU.14', 'AC.7', 'AC.2', 'IA.4']'
+	pci_dss: '['10.2.7', '10.2.5', '8.1.2']'
+	tsc: '['CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=EXECVE msg=audit(1766546100.101:2201): argc=3 a0="curl" a1="-fsSL" a2="http://mirror.camtrust.local/updates/pkg-1.tgz"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	audit.id: '2201'
+	audit.type: 'EXECVE'
+
+**Phase 3: Completed filtering (rules).
+	id: '100299'
+	level: '0'
+	description: 'CamTrust - Exception : telechargement depuis le miroir interne.'
+	groups: '['camtrust']'
+	firedtimes: '1'
+	mail: 'False'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=EXECVE msg=audit(1766546160.202:2202): argc=3 a0="wget" a1="-qO" a2="http://mirror.camtrust.local/updates/agent.deb"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	audit.id: '2202'
+	audit.type: 'EXECVE'
+
+**Phase 3: Completed filtering (rules).
+	id: '100299'
+	level: '0'
+	description: 'CamTrust - Exception : telechargement depuis le miroir interne.'
+	groups: '['camtrust']'
+	firedtimes: '2'
+	mail: 'False'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 07:00:01 ubuntu-server sshd[3301]: Failed password for svc-monitor from 10.0.137.50 port 40001 ssh2'
+	timestamp: 'Dec 24 07:00:01'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'svc-monitor'
+	srcip: '10.0.137.50'
+	srcport: '40001'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '1'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1110.001', 'T1021.004']'
+	mitre.tactic: '['Credential Access', 'Lateral Movement']'
+	mitre.technique: '['Password Guessing', 'SSH']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 07:00:05 ubuntu-server sshd[3302]: Failed password for svc-monitor from 10.0.137.50 port 40002 ssh2'
+	timestamp: 'Dec 24 07:00:05'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'svc-monitor'
+	srcip: '10.0.137.50'
+	srcport: '40002'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '2'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1110.001', 'T1021.004']'
+	mitre.tactic: '['Credential Access', 'Lateral Movement']'
+	mitre.technique: '['Password Guessing', 'SSH']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 07:00:10 ubuntu-server sshd[3303]: Failed password for svc-monitor from 10.0.137.50 port 40003 ssh2'
+	timestamp: 'Dec 24 07:00:10'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'svc-monitor'
+	srcip: '10.0.137.50'
+	srcport: '40003'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '3'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1110.001', 'T1021.004']'
+	mitre.tactic: '['Credential Access', 'Lateral Movement']'
+	mitre.technique: '['Password Guessing', 'SSH']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 07:00:15 ubuntu-server sshd[3304]: Failed password for svc-monitor from 10.0.137.50 port 40004 ssh2'
+	timestamp: 'Dec 24 07:00:15'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'svc-monitor'
+	srcip: '10.0.137.50'
+	srcport: '40004'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '4'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1110.001', 'T1021.004']'
+	mitre.tactic: '['Credential Access', 'Lateral Movement']'
+	mitre.technique: '['Password Guessing', 'SSH']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 07:00:20 ubuntu-server sshd[3305]: Failed password for svc-monitor from 10.0.137.50 port 40005 ssh2'
+	timestamp: 'Dec 24 07:00:20'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'svc-monitor'
+	srcip: '10.0.137.50'
+	srcport: '40005'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '5'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1110.001', 'T1021.004']'
+	mitre.tactic: '['Credential Access', 'Lateral Movement']'
+	mitre.technique: '['Password Guessing', 'SSH']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 07:00:25 ubuntu-server sshd[3306]: Failed password for svc-monitor from 10.0.137.50 port 40006 ssh2'
+	timestamp: 'Dec 24 07:00:25'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'svc-monitor'
+	srcip: '10.0.137.50'
+	srcport: '40006'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '6'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1110.001', 'T1021.004']'
+	mitre.tactic: '['Credential Access', 'Lateral Movement']'
+	mitre.technique: '['Password Guessing', 'SSH']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 07:00:30 ubuntu-server sshd[3307]: Failed password for svc-monitor from 10.0.137.50 port 40007 ssh2'
+	timestamp: 'Dec 24 07:00:30'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'svc-monitor'
+	srcip: '10.0.137.50'
+	srcport: '40007'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '7'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1110.001', 'T1021.004']'
+	mitre.tactic: '['Credential Access', 'Lateral Movement']'
+	mitre.technique: '['Password Guessing', 'SSH']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 07:00:35 ubuntu-server sshd[3308]: Failed password for svc-monitor from 10.0.137.50 port 40008 ssh2'
+	timestamp: 'Dec 24 07:00:35'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'svc-monitor'
+	srcip: '10.0.137.50'
+	srcport: '40008'
+
+**Phase 3: Completed filtering (rules).
+	id: '5763'
+	level: '10'
+	description: 'sshd: brute force trying to get access to the system. Authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failures']'
+	firedtimes: '1'
+	frequency: '8'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1110']'
+	mitre.tactic: '['Credential Access']'
+	mitre.technique: '['Brute Force']'
+	nist_800_53: '['SI.4', 'AU.14', 'AC.7']'
+	pci_dss: '['11.4', '10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+

@@ -1,0 +1,22 @@
+**Phase 1: Completed pre-decoding.
+	full event: '2026-12-24T02:20:40Z vpn-gw01 AUTH_OK user=mkouam src=198.51.100.23 method=otp session=9c41d2'
+
+**Phase 2: Completed decoding.
+	name: 'camtrust-vpn'
+	srcip: '198.51.100.23'
+	vpn_action: 'OK'
+	vpn_method: 'otp'
+	vpn_user: 'mkouam'
+
+**Phase 3: Completed filtering (rules).
+	id: '100110'
+	level: '12'
+	description: 'CamTrust - Authentification VPN reussie pour mkouam apres plusieurs echecs depuis 198.51.100.23 : compte probablement compromis.'
+	groups: '['camtrust', 'camtrust_vpn']'
+	firedtimes: '1'
+	frequency: '5'
+	mail: 'True'
+	mitre.id: '['T1078']'
+	mitre.tactic: '['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access']'
+	mitre.technique: '['Valid Accounts']'
+**Alert to be generated.

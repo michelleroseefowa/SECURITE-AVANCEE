@@ -1,0 +1,27 @@
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 02:12:00 ubuntu-server sudo: jkouam : TTY=pts/1 ; PWD=/home/jkouam ; USER=root ; COMMAND=/bin/bash -i'
+	timestamp: 'Dec 24 02:12:00'
+	hostname: 'ubuntu-server'
+	program_name: 'sudo'
+
+**Phase 2: Completed decoding.
+	name: 'sudo'
+	parent: 'sudo'
+	ftscomment: 'First time user executed the sudo command'
+	command: '/bin/bash -i'
+	dstuser: 'root'
+	pwd: '/home/jkouam'
+	srcuser: 'jkouam'
+	tty: 'pts/1'
+
+**Phase 3: Completed filtering (rules).
+	id: '100102'
+	level: '9'
+	description: 'CamTrust - Elevation sudo vers un shell par jkouam.'
+	groups: '['camtrust', 'camtrust_sudo']'
+	firedtimes: '1'
+	mail: 'False'
+	mitre.id: '['T1548.003']'
+	mitre.tactic: '['Privilege Escalation', 'Defense Evasion']'
+	mitre.technique: '['Sudo and Sudo Caching']'
+**Alert to be generated.

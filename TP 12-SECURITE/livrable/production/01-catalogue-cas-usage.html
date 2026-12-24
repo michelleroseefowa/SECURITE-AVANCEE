@@ -14,11 +14,12 @@ img { max-width: 100%; border: 0.75pt solid #999; margin-top: 6pt; }
 em { color: #333; }
 blockquote { border-left: 2pt solid #999; margin-left: 0; padding-left: 8pt; color: #333; }
 </style></head><body><h1>Catalogue des cas d'usage SIEM - CamTrust Bank</h1>
-<p>Auteur : FOWA NJAMI MICHELLE ROSEE - Chapitre 12 : Journalisation centralisée et SIEM.
-Date : 24/12/2026. Version : 1.0.
-Règles livrées : <code>configs/wazuh/local_rules.regle.xml</code> (Wazuh 4.12.0), décodeurs :
-<code>configs/wazuh/local_decoder.xml</code>. Une ligne par cas d'usage. Les règles 100107 et 100108
-sont des briques de corrélation du cas C12-10 ; elles ne figurent pas au catalogue.</p>
+<p>FOWA NJAMI MICHELLE ROSEE - Chapitre 12 : Journalisation centralisée et SIEM.
+Date : 24/12/2026. Version : 1.0.</p>
+<p>Règles livrées : <code>configs/wazuh/local_rules.regle.xml</code> (Wazuh 4.12.0).
+Décodeurs : <code>configs/wazuh/local_decoder.xml</code>.
+Une ligne par cas d'usage. Les règles 100107 et 100108 sont des briques de corrélation du
+cas VPN (C12-10) et ne figurent pas au catalogue.</p>
 <table>
 <thead>
 <tr>
@@ -49,7 +50,7 @@ sont des briques de corrélation du cas C12-10 ; elles ne figurent pas au catalo
 <td>30 min (heures ouvrées), 1 h (nuit)</td>
 <td>Vérifier l'IP source et le ticket ; si non autorisé, retirer la clé, isoler l'hôte, couper la session.</td>
 <td>Sauvegarde nocturne depuis 10.0.137.10 (exclue).</td>
-<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin après exclusion.</td>
+<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin.</td>
 <td>RSSI CamTrust (SOC N1)</td>
 <td>24/06/2027</td>
 </tr>
@@ -64,7 +65,7 @@ sont des briques de corrélation du cas C12-10 ; elles ne figurent pas au catalo
 <td>30 min</td>
 <td>Vérifier le demandeur et la commande ; bloquer le compte ; revoir les droits sudoers.</td>
 <td>Scripts de sauvegarde de svc-backup (exception 100199).</td>
-<td>Attaque détectée (1/1). Bénin : 2 alertes svc-backup restantes ; exception corrigée, re-test VM à faire.</td>
+<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin après exception.</td>
 <td>RSSI CamTrust (SOC N1)</td>
 <td>24/06/2027</td>
 </tr>
@@ -109,7 +110,7 @@ sont des briques de corrélation du cas C12-10 ; elles ne figurent pas au catalo
 <td>1 h</td>
 <td>Vérifier avec le guichet et le client ; annuler la modification ; geler le compte.</td>
 <td>Modifications validées par un superviseur (exclues).</td>
-<td>OK : 1 attaque détectée ; 0 sur le corpus bénin après exclusion.</td>
+<td>OK : 1 attaque détectée ; 0 sur le corpus bénin.</td>
 <td>RSSI CamTrust (SOC N1)</td>
 <td>24/06/2027</td>
 </tr>
@@ -124,7 +125,7 @@ sont des briques de corrélation du cas C12-10 ; elles ne figurent pas au catalo
 <td>15 min</td>
 <td>Appeler le superviseur ; bloquer le virement ; geler le compte et alerter le service conformité.</td>
 <td>Virements hors plafond validés par un superviseur (exclus).</td>
-<td>OK : 1 attaque détectée ; 0 sur le corpus bénin après exclusion.</td>
+<td>OK : 1 attaque détectée ; 0 sur le corpus bénin.</td>
 <td>RSSI CamTrust (SOC N1)</td>
 <td>24/06/2027</td>
 </tr>
@@ -139,7 +140,7 @@ sont des briques de corrélation du cas C12-10 ; elles ne figurent pas au catalo
 <td>1 h pour 100109, 15 min pour 100110</td>
 <td>Bloquer l'IP ; révoquer les sessions VPN du compte ; changer le mot de passe et vérifier l'usage.</td>
 <td>Fautes de frappe du helpdesk depuis 10.0.137.77 (exclues).</td>
-<td>OK : 1 échec répété (100109) et 1 succès après échecs (100110) détectés ; 0 sur le corpus bénin après exclusion.</td>
+<td>OK : 1 échec répété (100109) et 1 succès après échecs (100110) détectés ; 0 sur le corpus bénin.</td>
 <td>RSSI CamTrust (SOC N1)</td>
 <td>24/06/2027</td>
 </tr>
@@ -154,7 +155,7 @@ sont des briques de corrélation du cas C12-10 ; elles ne figurent pas au catalo
 <td>30 min</td>
 <td>Bloquer l'IP au pare-feu ; vérifier si un compte a réussi ; réinitialiser le mot de passe.</td>
 <td>Sonde de supervision 10.0.137.50 (exclue) ; compte de service mal configuré.</td>
-<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin après exclusion.</td>
+<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin.</td>
 <td>RSSI CamTrust (SOC N1)</td>
 <td>24/06/2027</td>
 </tr>
@@ -169,7 +170,7 @@ sont des briques de corrélation du cas C12-10 ; elles ne figurent pas au catalo
 <td>1 h</td>
 <td>Vérifier avec les RH ; supprimer le compte s'il n'est pas autorisé ; chercher l'auteur.</td>
 <td>Procédure d'arrivée RH planifiée ; installation d'un paquet (UID &lt; 1000, exclu).</td>
-<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin après filtre.</td>
+<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin.</td>
 <td>RSSI CamTrust (SOC N1)</td>
 <td>24/06/2027</td>
 </tr>
@@ -184,12 +185,11 @@ sont des briques de corrélation du cas C12-10 ; elles ne figurent pas au catalo
 <td>1 h</td>
 <td>Identifier l'hôte et le fichier ; analyser le fichier ; isoler l'hôte si besoin.</td>
 <td>Mises à jour depuis le miroir interne (exclues) ; outil de diagnostic.</td>
-<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin après exclusion.</td>
+<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin.</td>
 <td>RSSI CamTrust (SOC N1)</td>
 <td>24/06/2027</td>
 </tr>
 </tbody>
 </table>
-<p>Légende : gravité = niveau de la règle Wazuh (0 à 15). Date de revue = date de la
-prochaine revue, tous les six mois. Propriétaire = responsable de la règle et de sa
-prise en charge.</p></body></html>
+<p>Légende : gravité = niveau de la règle Wazuh (0 à 15). Date de revue = date de la prochaine
+revue, tous les six mois. Propriétaire = responsable de la règle et de sa prise en charge.</p></body></html>

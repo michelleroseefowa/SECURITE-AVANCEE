@@ -1,0 +1,24 @@
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 02:10:01 ubuntu-server sshd[4401]: Accepted password for root from 198.51.100.23 port 51234 ssh2'
+	timestamp: 'Dec 24 02:10:01'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '198.51.100.23'
+	srcport: '51234'
+
+**Phase 3: Completed filtering (rules).
+	id: '100101'
+	level: '8'
+	description: 'CamTrust - Connexion SSH reussie du compte root depuis 198.51.100.23.'
+	groups: '['camtrust', 'camtrust_ssh']'
+	firedtimes: '1'
+	mail: 'False'
+	mitre.id: '['T1078.003']'
+	mitre.tactic: '['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access']'
+	mitre.technique: '['Local Accounts']'
+**Alert to be generated.

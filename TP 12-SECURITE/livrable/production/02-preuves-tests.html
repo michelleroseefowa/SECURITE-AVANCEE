@@ -14,15 +14,13 @@ img { max-width: 100%; border: 0.75pt solid #999; margin-top: 6pt; }
 em { color: #333; }
 blockquote { border-left: 2pt solid #999; margin-left: 0; padding-left: 8pt; color: #333; }
 </style></head><body><h1>Preuves de test des règles - CamTrust Bank</h1>
-<p>Auteur : FOWA NJAMI MICHELLE ROSEE. Date : 24/12/2026.</p>
+<p>FOWA NJAMI MICHELLE ROSEE. Date : 24/12/2026.</p>
 <p>Méthode : chaque événement du corpus est envoyé à <code>/var/ossec/bin/wazuh-logtest</code>
-(Wazuh 4.12.0, VM <code>10.0.137.233</code>) par <code>configs/tests/mesure_fp.py</code>. Le résultat
-est enregistré ligne par ligne en CSV (règle déclenchée, niveau, description,
-événement). Sorties de référence :</p>
-<ul>
-<li><code>configs/tests/resultats/apres-attaque.csv</code> (règles réglées, corpus d'attaque) ;</li>
-<li><code>configs/tests/resultats/apres-benin.csv</code> (règles réglées, corpus bénin).</li>
-</ul>
+(Wazuh 4.12.0, VM <code>10.0.137.233</code>) par <code>configs/tests/mesure_fp.py</code>. Le résultat est
+enregistré ligne par ligne en CSV (règle déclenchée, niveau, description, événement).
+Les sorties brutes de <code>wazuh-logtest</code> sont archivées dans <code>configs/preuves/</code> :
+<code>logtest-corpus-benin.txt</code>, <code>logtest-corpus-attaque.txt</code>, et un extrait <code>cas-*.txt</code> par
+règle déclenchée.</p>
 <h2>1. Synthèse</h2>
 <table>
 <thead>
@@ -31,7 +29,7 @@ est enregistré ligne par ligne en CSV (règle déclenchée, niveau, description
 <th>Règle</th>
 <th>Attendu</th>
 <th>Obtenu sur le corpus d'attaque</th>
-<th>Preuve (ligne du CSV)</th>
+<th>Fichier de preuve</th>
 </tr>
 </thead>
 <tbody>
@@ -40,83 +38,83 @@ est enregistré ligne par ligne en CSV (règle déclenchée, niveau, description
 <td>100101</td>
 <td>Alerte niveau 8</td>
 <td>1 alerte sur 1 événement root</td>
-<td><code>apres-attaque.csv</code> ligne 1</td>
+<td><code>configs/preuves/cas-C12-01-100101-ssh-root.txt</code></td>
 </tr>
 <tr>
 <td>C12-02</td>
 <td>100102</td>
 <td>Alerte niveau 9</td>
 <td>1 alerte</td>
-<td>ligne 3</td>
+<td><code>configs/preuves/cas-C12-02-100102-sudo-shell.txt</code></td>
 </tr>
 <tr>
 <td>C12-03</td>
 <td>100103</td>
 <td>Alerte niveau 10</td>
 <td>1 alerte</td>
-<td>ligne 5</td>
+<td><code>configs/preuves/cas-C12-03-100103-usermod-sudo.txt</code></td>
 </tr>
 <tr>
 <td>C12-04</td>
 <td>100104</td>
 <td>Alerte niveau 12</td>
 <td>1 alerte</td>
-<td>ligne 6</td>
+<td><code>configs/preuves/cas-C12-04-100104-arret-journalisation.txt</code></td>
 </tr>
 <tr>
 <td>C12-05</td>
 <td>100105</td>
 <td>Alerte niveau 8</td>
 <td>1 alerte</td>
-<td>ligne 7</td>
+<td><code>configs/preuves/cas-C12-05-100105-beneficiaire-api.txt</code></td>
 </tr>
 <tr>
 <td>C12-06</td>
 <td>100106</td>
 <td>Alerte niveau 12</td>
 <td>1 alerte</td>
-<td>ligne 8</td>
+<td><code>configs/preuves/cas-C12-06-100106-virement-hors-plafond.txt</code></td>
 </tr>
 <tr>
 <td>C12-10 (échecs)</td>
 <td>100109</td>
 <td>Alerte niveau 8</td>
 <td>1 alerte</td>
-<td>ligne 13</td>
+<td><code>configs/preuves/cas-C12-10-100109-echecs-vpn.txt</code></td>
 </tr>
 <tr>
-<td>C12-10 (succès après échecs)</td>
+<td>C12-10 (succès)</td>
 <td>100110</td>
 <td>Alerte niveau 12</td>
 <td>1 alerte</td>
-<td>ligne 15</td>
+<td><code>configs/preuves/cas-C12-10-100110-vpn-apres-echecs.txt</code></td>
 </tr>
 <tr>
 <td>C12-07 (SIG-01)</td>
 <td>100201</td>
 <td>Alerte niveau 10</td>
 <td>1 alerte</td>
-<td>ligne 23</td>
+<td><code>configs/preuves/cas-C12-07-100201-sig01-force-brute.txt</code></td>
 </tr>
 <tr>
 <td>C12-08 (SIG-02)</td>
 <td>100202</td>
 <td>Alerte niveau 10</td>
 <td>1 alerte</td>
-<td>ligne 24</td>
+<td><code>configs/preuves/cas-C12-08-100202-sig02-compte-local.txt</code></td>
 </tr>
 <tr>
 <td>C12-09 (SIG-03)</td>
 <td>100203</td>
 <td>Alerte niveau 8</td>
 <td>1 alerte</td>
-<td>ligne 25</td>
+<td><code>configs/preuves/cas-C12-09-100203-sig03-wget-curl.txt</code></td>
 </tr>
 </tbody>
 </table>
-<p>Total : 11 alertes du catalogue sur le corpus d'attaque (25 événements), qui couvrent
-les 10 cas d'usage. Aucun contrôle négatif du corpus d'attaque ne déclenche de règle
-du catalogue (connexion SSH de <code>jkouam</code>, sudo <code>apt update</code>).</p>
+<p>Total : 11 alertes du catalogue sur le corpus d'attaque (25 événements), qui couvrent les
+10 cas d'usage (C12-10 compte deux règles). Aucun contrôle négatif du corpus d'attaque ne
+déclenche de règle du catalogue (connexion SSH de <code>jkouam</code>, sudo <code>apt update</code>).</p>
 <h2>2. Preuves détaillées</h2>
 <h3>C12-01 - 100101 (SSH root)</h3>
 <pre><code>Dec 24 02:10:01 ubuntu-server sshd[4401]: Accepted password for root from 198.51.100.23 port 51234 ssh2
@@ -173,34 +171,44 @@ du catalogue (connexion SSH de <code>jkouam</code>, sudo <code>apt update</code>
 <tr>
 <td>SSH de <code>jkouam</code> (utilisateur normal)</td>
 <td>pas de 100101</td>
-<td>règle 5715 seulement (ligne 2)</td>
+<td>règle 5715 seulement</td>
 </tr>
 <tr>
 <td>sudo <code>apt update</code></td>
 <td>pas de 100102</td>
-<td>règle 5402 seulement (ligne 4)</td>
+<td>règle 5402 seulement</td>
 </tr>
 <tr>
 <td>6 échecs VPN du helpdesk 10.0.137.77</td>
 <td>pas de 100109</td>
-<td>100107 seul, pas de 100109 (lignes 13 à 18)</td>
+<td>100107 seul, pas de 100109</td>
 </tr>
 <tr>
 <td>8 échecs SSH de la sonde 10.0.137.50</td>
 <td>pas de 100201</td>
-<td>règle 5763 seule (lignes 33 à 40)</td>
+<td>règle 5763 seule</td>
 </tr>
 <tr>
 <td>useradd UID 998 et 999</td>
 <td>pas de 100202</td>
-<td>règle 5902 seule (lignes 29 et 30)</td>
+<td>règle 5902 seule</td>
 </tr>
 <tr>
 <td>wget/curl du miroir interne</td>
 <td>pas de 100203</td>
-<td>exception 100299, niveau 0 (lignes 31 et 32)</td>
+<td>exception 100299, niveau 0</td>
+</tr>
+<tr>
+<td>sudo du script svc-backup</td>
+<td>pas de 100102</td>
+<td>exception 100199, niveau 0</td>
 </tr>
 </tbody>
 </table>
-<p>Limites connues : la sortie brute de <code>wazuh-logtest</code> n'est pas encore archivée dans
-<code>configs/preuves/</code> (dossier vide) ; seuls les CSV de mesure font foi à ce jour.</p></body></html>
+<h2>4. Alertes réelles du manager</h2>
+<p>Les journaux ont aussi été déposés dans les fichiers collectés par le manager
+(<code>/var/log/auth.log</code>, <code>/var/log/syslog</code>, <code>/var/log/camtrust/vpn.log</code>,
+<code>/var/log/camtrust/cbs.log</code>, <code>/var/log/audit/audit.log</code>). Le manager a écrit 38 alertes
+CamTrust dans <code>/var/ossec/logs/alerts/alerts.json</code>, dont 13 alertes du catalogue
+(certaines règles ont été déclenchées deux fois lors des rejeux). Export :
+<code>configs/preuves/alertes-manager-camtrust.json</code> et <code>.csv</code>.</p></body></html>

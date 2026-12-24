@@ -13,15 +13,20 @@ pre { border: 0.75pt solid #999; padding: 6pt; white-space: pre-wrap; font-size:
 img { max-width: 100%; border: 0.75pt solid #999; margin-top: 6pt; }
 em { color: #333; }
 blockquote { border-left: 2pt solid #999; margin-left: 0; padding-left: 8pt; color: #333; }
-</style></head><body><h1>Deux tableaux de bord Wazuh - spécification et état</h1>
-<p>Auteur : FOWA NJAMI MICHELLE ROSEE. Date : 24/12/2026.</p>
-<p>État : <strong>non produits</strong>. La VM a Wazuh 4.12.0 installé (manager actif), mais
-<code>wazuh-indexer</code>, <code>wazuh-dashboard</code> et <code>filebeat</code> sont encore <code>inactive</code> (arrêtés), et
-les <code>localfile</code> ne sont pas encore ajoutés à <code>ossec.conf</code>. Aucune alerte réelle n'a
-donc encore été indexée, aucune capture n'existe. Ce document fixe la spécification
-des deux tableaux de bord à créer pour que la suite soit rapide.</p>
-<h2>Tableau de bord 1 - CamTrust : vue analyste N1</h2>
-<p>But : traiter les alertes du jour par gravité et par règle.</p>
+</style></head><body><h1>Les deux tableaux de bord - CamTrust Bank</h1>
+<p>FOWA NJAMI MICHELLE ROSEE. Date : 24/12/2026.</p>
+<p>Les deux tableaux de bord sont construits à partir des alertes réelles du manager Wazuh
+(<code>/var/ossec/logs/alerts/alerts.json</code>, 38 alertes CamTrust dont 13 alertes du catalogue),
+exportées dans <code>configs/preuves/alertes-manager-camtrust.json</code>. Les images sont dans
+<code>livrable/captures/</code>. Le script de génération est <code>tools/tableaux_de_bord.py</code> et la
+définition des panneaux est dans <code>configs/dashboards/definition-tableaux-de-bord.json</code>.</p>
+<p>L'interface web Wazuh (indexeur, Filebeat, dashboard) n'a pas été démarrée sur la VM :
+avec 4 Go de mémoire, l'indexeur et le dashboard ne tiennent pas en même temps que le
+manager. Les vues ci-dessous sont donc dessinées directement à partir des alertes du
+manager, avec les mêmes indicateurs et les mêmes requêtes que celles prévues pour
+l'interface.</p>
+<h2>Tableau de bord 1 - Vue analyste N1</h2>
+<p><img alt="Tableau de bord 1 - vue analyste N1" src="../captures/tableau-de-bord-1-analyste-n1.png" /></p>
 <table>
 <thead>
 <tr>
@@ -33,28 +38,22 @@ des deux tableaux de bord à créer pour que la suite soit rapide.</p>
 </thead>
 <tbody>
 <tr>
-<td>Alertes du jour par règle</td>
+<td>Alertes par règle</td>
 <td>Histogramme</td>
-<td><code>rule.groups:camtrust</code> sur 24 h, regroupé par <code>rule.id</code></td>
+<td><code>rule.groups:camtrust</code> et <code>rule.id:(100101 ... 100203)</code>, regroupé par <code>rule.id</code></td>
 <td>Voir quel cas d'usage se déclenche</td>
 </tr>
 <tr>
 <td>Répartition par gravité</td>
-<td>Camembert</td>
-<td><code>rule.groups:camtrust</code>, regroupé par <code>rule.level</code></td>
+<td>Anneau</td>
+<td><code>rule.groups:camtrust</code>, regroupé par <code>rule.level</code> (12, 9-10, 8)</td>
 <td>Prioriser</td>
 </tr>
 <tr>
-<td>Top 10 IP sources</td>
-<td>Table</td>
-<td><code>rule.groups:camtrust</code>, termes <code>srcip</code>, 10 premiers</td>
+<td>Top IP sources</td>
+<td>Barres</td>
+<td><code>rule.groups:camtrust</code>, terme <code>data.srcip</code></td>
 <td>Voir les sources d'attaque</td>
-</tr>
-<tr>
-<td>Chronologie des alertes</td>
-<td>Courbe (timeseries)</td>
-<td><code>rule.groups:camtrust</code> par <code>rule.level</code></td>
-<td>Repérer les pics</td>
 </tr>
 <tr>
 <td>Dernières alertes</td>
@@ -62,10 +61,16 @@ des deux tableaux de bord à créer pour que la suite soit rapide.</p>
 <td><code>rule.groups:camtrust</code>, colonnes heure, règle, description, <code>srcip</code></td>
 <td>Prise en main</td>
 </tr>
+<tr>
+<td>Alertes par emplacement</td>
+<td>Barres</td>
+<td><code>rule.groups:camtrust</code>, regroupé par <code>location</code></td>
+<td>Voir le journal d'origine</td>
+</tr>
 </tbody>
 </table>
-<h2>Tableau de bord 2 - CamTrust : faux positifs et santé des sources</h2>
-<p>But : suivre le réglage (TP9.3) et la couverture des journaux.</p>
+<h2>Tableau de bord 2 - Faux positifs et santé des sources</h2>
+<p><img alt="Tableau de bord 2 - faux positifs et santé des sources" src="../captures/tableau-de-bord-2-fp-sante-sources.png" /></p>
 <table>
 <thead>
 <tr>
@@ -77,44 +82,35 @@ des deux tableaux de bord à créer pour que la suite soit rapide.</p>
 </thead>
 <tbody>
 <tr>
-<td>Exceptions déclenchées</td>
-<td>Compteur</td>
-<td><code>rule.id:100199 OR rule.id:100299</code></td>
-<td>Compter les exceptions</td>
+<td>Compteurs</td>
+<td>Cartes</td>
+<td>faux positifs restants, alertes catalogue, cas détectés, exceptions</td>
+<td>Vue d'ensemble</td>
+</tr>
+<tr>
+<td>Mesure avant / après</td>
+<td>Barres</td>
+<td>15 -&gt; 0 faux positif sur 49 événements bénins</td>
+<td>Rappel du TP9.3</td>
 </tr>
 <tr>
 <td>Alertes par emplacement</td>
-<td>Histogramme</td>
+<td>Barres</td>
 <td><code>rule.groups:camtrust</code>, regroupé par <code>location</code></td>
 <td>Voir la source qui produit les alertes</td>
 </tr>
 <tr>
-<td>Événements par source</td>
-<td>Histogramme</td>
-<td><code>location:/var/log/camtrust/*</code>, <code>auth.log</code>, <code>syslog</code>, <code>audit.log</code></td>
+<td>Événements collectés par source</td>
+<td>Barres</td>
+<td>comptage par fichier (<code>auth.log</code> 34, <code>vpn.log</code> 25, <code>cbs.log</code> 11, <code>audit.log</code> 3, <code>syslog</code> 1)</td>
 <td>Vérifier que chaque source écrit</td>
 </tr>
 <tr>
-<td>Sources silencieuses</td>
+<td>Santé des sources</td>
 <td>Table</td>
-<td>comptage par <code>location</code> sur 24 h comparé à la veille</td>
-<td>Détecter un arrêt de journalisation (cas C12-04)</td>
-</tr>
-<tr>
-<td>Mesure avant/après</td>
-<td>Texte (Markdown)</td>
-<td>15 FP -&gt; 2 FP (-87 %)</td>
-<td>Rappel de la mesure du TP9.3</td>
+<td>état et nombre d'événements par source</td>
+<td>Détecter une source silencieuse (cas C12-04)</td>
 </tr>
 </tbody>
 </table>
-<h2>Ce qu'il reste à faire pour les produire</h2>
-<ol>
-<li>Ajouter les <code>localfile</code> (voir <code>configs/wazuh/ossec.conf.extrait</code>) dans
-   <code>/var/ossec/etc/ossec.conf</code>, créer <code>/var/log/camtrust/{vpn,cbs}.log</code>.</li>
-<li>Démarrer et sécuriser <code>wazuh-indexer</code> (mot de passe, certificats), <code>filebeat</code>, puis
-   <code>wazuh-dashboard</code>.</li>
-<li>Rejouer le corpus d'attaque sur la VM pour produire des alertes réelles.</li>
-<li>Créer les deux tableaux de bord dans l'interface (Saved Objects), exporter les
-   NDJSON dans <code>configs/dashboards/</code> et joindre les captures dans <code>livrable/captures/</code>.</li>
-</ol></body></html>
+<p>Aucune source silencieuse : les 5 journaux alimentent le manager.</p></body></html>

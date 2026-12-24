@@ -1,0 +1,24 @@
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 24 02:30:18 ubuntu-server sshd[4608]: Failed password for operateur from 203.0.113.9 port 42008 ssh2'
+	timestamp: 'Dec 24 02:30:18'
+	hostname: 'ubuntu-server'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'operateur'
+	srcip: '203.0.113.9'
+	srcport: '42008'
+
+**Phase 3: Completed filtering (rules).
+	id: '100201'
+	level: '10'
+	description: 'CamTrust (Sigma SIG-01) - Force brute SSH depuis 203.0.113.9.'
+	groups: '['camtrust', 'camtrust_ssh']'
+	firedtimes: '1'
+	mail: 'False'
+	mitre.id: '['T1110.001']'
+	mitre.tactic: '['Credential Access']'
+	mitre.technique: '['Password Guessing']'
+**Alert to be generated.

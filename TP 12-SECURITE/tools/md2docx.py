@@ -3,6 +3,7 @@ import re
 
 from docx import Document
 from docx.shared import Inches, Pt
+from docx.enum.section import WD_ORIENT
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVRABLE = os.path.join(ROOT, "livrable")
@@ -28,6 +29,11 @@ def convert(src):
     dst = src.replace(".md", ".docx")
     doc_dir = os.path.dirname(src)
     doc = Document()
+    for sec in doc.sections:
+        sec.left_margin = Inches(0.7)
+        sec.right_margin = Inches(0.7)
+        sec.top_margin = Inches(0.7)
+        sec.bottom_margin = Inches(0.7)
     normal = doc.styles["Normal"]
     normal.font.name = "Calibri"
     normal.font.size = Pt(11)
@@ -68,14 +74,16 @@ def convert(src):
             cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
             cells = [r for r in cells if not all(re.fullmatch(r":?-+:?", c) for c in r)]
             if cells:
-                table = doc.add_table(rows=len(cells), cols=len(cells[0]))
+                ncols = len(cells[0])
+                table = doc.add_table(rows=len(cells), cols=ncols)
                 table.style = "Table Grid"
+                table.autofit = True
                 for ri, row in enumerate(cells):
-                    for ci, val in enumerate(row[: len(cells[0])]):
+                    for ci, val in enumerate(row[:ncols]):
                         cell_par = table.cell(ri, ci).paragraphs[0]
                         add_inline(cell_par, val)
                         for run in cell_par.runs:
-                            run.font.size = Pt(9)
+                            run.font.size = Pt(8.5 if ncols <= 5 else (7.5 if ncols <= 9 else 6.5))
                             if ri == 0:
                                 run.bold = True
             continue
