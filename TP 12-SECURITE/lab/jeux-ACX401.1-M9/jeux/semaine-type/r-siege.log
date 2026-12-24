@@ -1,0 +1,71 @@
+Oct 12 00:00:41 R-SIEGE 2165: Oct 12 00:00:41.943 WAT: %NTP-5-PEERSYNC: NTP synced to peer 10.10.99.20
+Oct 12 07:42:08 SW-CORE 2291: Oct 12 07:42:08.513 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/30, changed state to up
+Oct 12 07:42:09 SW-CORE 2292: Oct 12 07:42:09.164 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/30, changed state to up
+Oct 12 08:03:15 SW-CORE 2289: Oct 12 08:03:15.630 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/34, changed state to up
+Oct 12 08:03:16 SW-CORE 2290: Oct 12 08:03:16.354 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/34, changed state to up
+Oct 12 08:03:18 SW-CORE 2293: Oct 12 08:03:18.136 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/6, changed state to up
+Oct 12 08:03:19 SW-CORE 2294: Oct 12 08:03:19.355 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/6, changed state to up
+Oct 12 08:32:24 R-SIEGE 2166: Oct 12 08:32:24.287 WAT: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: herve.admin] [Source: 10.10.99.10] [localport: 22] at 08:32:24 WAT Mon Oct 12 2026
+Oct 12 08:33:37 SW-CORE 2287: Oct 12 08:33:37.310 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/18, changed state to up
+Oct 12 08:33:38 SW-CORE 2288: Oct 12 08:33:38.406 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/18, changed state to up
+Oct 12 08:53:39 R-SIEGE 2167: Oct 12 08:53:39.583 WAT: %SYS-6-LOGOUT: User herve.admin has exited tty session 4(10.10.99.10)
+Oct 13 07:56:02 SW-CORE 2297: Oct 13 07:56:02.187 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/38, changed state to up
+Oct 13 07:56:03 SW-CORE 2298: Oct 13 07:56:03.102 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/38, changed state to up
+Oct 13 08:03:52 SW-CORE 2295: Oct 13 08:03:52.207 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/16, changed state to up
+Oct 13 08:03:53 SW-CORE 2296: Oct 13 08:03:53.776 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/16, changed state to up
+Oct 13 10:04:17 R-SIEGE 2170: Oct 13 10:04:17.670 WAT: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: herve.admin] [Source: 10.10.99.10] [localport: 22] at 10:04:17 WAT Tue Oct 13 2026
+Oct 13 10:16:53 R-SIEGE 2171: Oct 13 10:16:53.404 WAT: %SYS-6-LOGOUT: User herve.admin has exited tty session 2(10.10.99.10)
+Oct 13 13:25:47 R-SIEGE 2168: Oct 13 13:25:47.927 WAT: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: herve.admin] [Source: 10.10.99.10] [localport: 22] at 13:25:47 WAT Tue Oct 13 2026
+Oct 13 13:31:02 R-SIEGE 2169: Oct 13 13:31:02.064 WAT: %SYS-6-LOGOUT: User herve.admin has exited tty session 3(10.10.99.10)
+Oct 13 21:04:31 R-SIEGE 2180: Oct 13 21:04:31.011 WAT: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: herve.admin] [Source: 10.10.99.10] [localport: 22] at 21:04:31 WAT Tue Oct 13 2026
+Oct 13 21:05:21 R-SIEGE 2181: Oct 13 21:05:21.018 WAT: %PARSER-5-CFGLOG_LOGGEDCMD: User:herve.admin  logged command:ip access-list standard ADMIN-SSH
+Oct 13 21:05:32 R-SIEGE 2182: Oct 13 21:05:32.480 WAT: %PARSER-5-CFGLOG_LOGGEDCMD: User:herve.admin  logged command:permit 10.10.99.10
+Oct 13 21:05:41 R-SIEGE 2183: Oct 13 21:05:41.841 WAT: %PARSER-5-CFGLOG_LOGGEDCMD: User:herve.admin  logged command:line vty 0 4
+Oct 13 21:05:47 R-SIEGE 2184: Oct 13 21:05:47.731 WAT: %PARSER-5-CFGLOG_LOGGEDCMD: User:herve.admin  logged command:access-class ADMIN-SSH in
+Oct 13 21:05:51 R-SIEGE 2185: Oct 13 21:05:51.858 WAT: %SYS-5-CONFIG_I: Configured from console by herve.admin on vty0 (10.10.99.10)
+Oct 13 21:08:56 R-SIEGE 2186: Oct 13 21:08:56.797 WAT: %SYS-6-LOGOUT: User herve.admin has exited tty session 2(10.10.99.10)
+Oct 13 21:26:02 R-SIEGE 2187: Oct 13 21:26:02.163 WAT: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: herve.admin] [Source: 10.10.99.10] [localport: 22] at 21:26:02 WAT Tue Oct 13 2026
+Oct 13 21:26:32 R-SIEGE 2188: Oct 13 21:26:32.477 WAT: %PARSER-5-CFGLOG_LOGGEDCMD: User:herve.admin  logged command:ip ssh time-out 60
+Oct 13 21:26:36 R-SIEGE 2189: Oct 13 21:26:36.142 WAT: %SYS-5-CONFIG_I: Configured from console by herve.admin on vty0 (10.10.99.10)
+Oct 13 21:28:34 R-SIEGE 2190: Oct 13 21:28:34.530 WAT: %SYS-6-LOGOUT: User herve.admin has exited tty session 3(10.10.99.10)
+Oct 14 03:10:05 R-SIEGE 2191: Oct 14 03:10:05.918 WAT: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] at 03:10:05 WAT Wed Oct 14 2026
+Oct 14 03:10:17 R-SIEGE 2192: Oct 14 03:10:17.381 WAT: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] at 03:10:17 WAT Wed Oct 14 2026
+Oct 14 03:10:30 R-SIEGE 2193: Oct 14 03:10:30.003 WAT: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] at 03:10:30 WAT Wed Oct 14 2026
+Oct 14 03:10:47 R-SIEGE 2194: Oct 14 03:10:47.397 WAT: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] at 03:10:47 WAT Wed Oct 14 2026
+Oct 14 03:11:06 R-SIEGE 2195: Oct 14 03:11:06.290 WAT: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] at 03:11:06 WAT Wed Oct 14 2026
+Oct 14 03:11:22 R-SIEGE 2196: Oct 14 03:11:22.673 WAT: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] at 03:11:22 WAT Wed Oct 14 2026
+Oct 14 03:11:34 R-SIEGE 2197: Oct 14 03:11:34.016 WAT: %SEC_LOGIN-1-QUIET_MODE_ON: Still timeleft for watching failures is 98 secs, [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] [ACL: sl_def_acl] at 03:11:34 WAT Wed Oct 14 2026
+Oct 14 03:11:37 R-SIEGE 2198: Oct 14 03:11:37.115 WAT: %SEC-6-IPACCESSLOGP: list sl_def_acl denied tcp 10.10.20.50(54236) -> 10.10.99.1(22), 1 packet
+Oct 14 03:13:37 R-SIEGE 2199: Oct 14 03:13:37.281 WAT: %SEC_LOGIN-5-QUIET_MODE_OFF: Quiet Mode is OFF, because block period timed out at 03:13:37 WAT Wed Oct 14 2026
+Oct 14 07:37:48 SW-CORE 2305: Oct 14 07:37:48.489 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/34, changed state to up
+Oct 14 07:37:49 SW-CORE 2306: Oct 14 07:37:49.830 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/34, changed state to up
+Oct 14 07:41:40 SW-CORE 2303: Oct 14 07:41:40.204 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/9, changed state to up
+Oct 14 07:41:41 SW-CORE 2304: Oct 14 07:41:41.090 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/9, changed state to up
+Oct 14 07:57:02 SW-CORE 2301: Oct 14 07:57:02.355 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/5, changed state to up
+Oct 14 07:57:03 SW-CORE 2302: Oct 14 07:57:03.994 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/5, changed state to up
+Oct 14 08:30:26 SW-CORE 2299: Oct 14 08:30:26.060 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/39, changed state to up
+Oct 14 08:30:27 SW-CORE 2300: Oct 14 08:30:27.329 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/39, changed state to up
+Oct 14 14:57:54 R-SIEGE 2172: Oct 14 14:57:54.352 WAT: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: herve.admin] [Source: 10.10.99.10] [localport: 22] at 14:57:54 WAT Wed Oct 14 2026
+Oct 14 15:22:27 R-SIEGE 2173: Oct 14 15:22:27.904 WAT: %SYS-6-LOGOUT: User herve.admin has exited tty session 2(10.10.99.10)
+Oct 15 07:25:42 SW-CORE 2313: Oct 15 07:25:42.878 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/8, changed state to up
+Oct 15 07:25:43 SW-CORE 2314: Oct 15 07:25:43.758 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/8, changed state to up
+Oct 15 07:27:46 SW-CORE 2309: Oct 15 07:27:46.338 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/18, changed state to up
+Oct 15 07:27:47 SW-CORE 2310: Oct 15 07:27:47.964 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/18, changed state to up
+Oct 15 07:31:53 SW-CORE 2307: Oct 15 07:31:53.574 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/20, changed state to up
+Oct 15 07:31:54 SW-CORE 2308: Oct 15 07:31:54.182 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/20, changed state to up
+Oct 15 07:36:11 SW-CORE 2311: Oct 15 07:36:11.904 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/26, changed state to up
+Oct 15 07:36:12 SW-CORE 2312: Oct 15 07:36:12.877 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/26, changed state to up
+Oct 15 14:34:28 R-SIEGE 2174: Oct 15 14:34:28.724 WAT: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: herve.admin] [Source: 10.10.99.10] [localport: 22] at 14:34:28 WAT Thu Oct 15 2026
+Oct 15 14:41:43 R-SIEGE 2175: Oct 15 14:41:43.035 WAT: %SYS-6-LOGOUT: User herve.admin has exited tty session 4(10.10.99.10)
+Oct 16 01:37:04 R-SIEGE 2178: Oct 16 01:37:04.349 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/3, changed state to down
+Oct 16 01:37:31 R-SIEGE 2179: Oct 16 01:37:31.225 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/3, changed state to up
+Oct 16 07:31:10 SW-CORE 2315: Oct 16 07:31:10.112 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/34, changed state to up
+Oct 16 07:31:11 SW-CORE 2316: Oct 16 07:31:11.394 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/34, changed state to up
+Oct 16 07:40:34 SW-CORE 2321: Oct 16 07:40:34.155 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/8, changed state to up
+Oct 16 07:40:35 SW-CORE 2322: Oct 16 07:40:35.844 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/8, changed state to up
+Oct 16 08:00:27 SW-CORE 2317: Oct 16 08:00:27.220 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/27, changed state to up
+Oct 16 08:00:28 SW-CORE 2318: Oct 16 08:00:28.852 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/27, changed state to up
+Oct 16 08:12:42 SW-CORE 2319: Oct 16 08:12:42.039 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/21, changed state to up
+Oct 16 08:12:43 SW-CORE 2320: Oct 16 08:12:43.692 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/21, changed state to up
+Oct 16 09:42:33 R-SIEGE 2176: Oct 16 09:42:33.860 WAT: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: herve.admin] [Source: 10.10.99.10] [localport: 22] at 09:42:33 WAT Fri Oct 16 2026
+Oct 16 10:05:37 R-SIEGE 2177: Oct 16 10:05:37.557 WAT: %SYS-6-LOGOUT: User herve.admin has exited tty session 4(10.10.99.10)

@@ -33,6 +33,8 @@ TP 12-SECURITE/
 ├── README.md                        <- ce fichier
 ├── lab/
 │   ├── GUIDE-MONTAGE.md             <- topologie PNETLab, installation Wazuh, adressage
+│   ├── JEUX-M9-NOTES.md             <- contenu du pack formateur M9 et son usage
+│   ├── jeux-ACX401.1-M9/            <- pack formateur (journaux TP9.1/9.3/9.4, rejeu)
 │   ├── topologie-pnetlab.png        <- schéma de la topologie du lab
 │   ├── architecture-wazuh.png       <- schéma de la chaîne SIEM
 │   └── diagrammes.py                <- génère les deux schémas
@@ -60,6 +62,20 @@ date de revue.
 Annexes : décodeurs et règles, les deux tableaux de bord, la mesure des faux positifs.
 Une règle livrée sans preuve de test compte comme absente.
 
+## Avancement global
+
+Environ **70 %** du TP 12 (pondéré). Détail :
+
+| Bloc | Poids | Fait |
+|---|---|---|
+| Lab PNETLab + Wazuh 4.12.0 installé | 10 % | 100 % |
+| Décodeurs, règles, tests `wazuh-logtest` | 20 % | 90 % (exception svc-backup à re-tester, sorties brutes à archiver) |
+| Mesure des faux positifs (corpus) | 15 % | 90 % |
+| Règles Sigma + équivalents Wazuh | 10 % | 80 % (test Windows non fait) |
+| Catalogue 13 colonnes + livrable | 20 % | 100 % |
+| Deux tableaux de bord | 15 % | 0 % |
+| Manager (localfiles), indexer, Filebeat, Dashboard | 10 % | 10 % |
+
 ## État d'avancement
 
 | Élément | Statut |
@@ -77,7 +93,10 @@ Une règle livrée sans preuve de test compte comme absente.
 | Configuration manager (localfiles), indexer, dashboard, filebeat | À faire |
 | Schémas topologie et architecture (PNG) | Faits (`lab/*.png`) |
 | Guide de montage | Fait (`lab/GUIDE-MONTAGE.md`) |
-| Deux tableaux de bord | À faire |
+| Pack formateur M9 (`ACX401.1-M9-lab`) | Reçu le 24/12/2026, ajouté dans `lab/jeux-ACX401.1-M9/`, analysé dans `lab/JEUX-M9-NOTES.md` |
+| Catalogue 13 colonnes + preuves + mesure FP | Faits (`livrable/production/`, `livrable/LIVRABLE.md`, HTML et DOCX) |
+| Mesure des faux positifs sur la semaine type du pack (TP9.3) | À faire (9 sources, 3212 lignes, 16 étiquettes) |
+| Deux tableaux de bord | À faire (spécification dans `livrable/production/04-tableaux-de-bord.md`) |
 | Catalogue et livrable (MD, HTML, DOCX) | À faire |
 
 ## Comment voir le lab
@@ -96,3 +115,8 @@ Une règle livrée sans preuve de test compte comme absente.
   décodeurs et règles validés ; 10 cas d'usage détectés par `wazuh-logtest` ; mesure
   avant/après des faux positifs exportée en CSV ; règles réglées (5 exclusions).
 - v0.4 - Schémas de topologie et d'architecture ajoutés (`lab/`), guide de montage rédigé.
+- v0.5 - Pack formateur M9 (ACX401.1-M9-lab) reçu et décompressé dans `lab/jeux-ACX401.1-M9/` ;
+  contenu et écart avec le catalogue TP12 décrits dans `lab/JEUX-M9-NOTES.md`.
+- v0.6 - Livrable rédigé : catalogue 13 colonnes (MD + CSV), preuves de test,
+  mesure des faux positifs, spécification des tableaux de bord ; `LIVRABLE.md`
+  assemblé et converti en HTML et DOCX (`tools/md2html.py`, `tools/md2docx.py`).

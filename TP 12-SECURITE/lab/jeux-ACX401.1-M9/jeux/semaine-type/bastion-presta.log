@@ -1,0 +1,14 @@
+Oct 12 10:00:05 BASTION-PRESTA sshd[1728]: Accepted publickey for presta.monetique from 192.0.2.140 port 62521 ssh2: ED25519 SHA256:q3Vt0bX1mJ9cK2sR7wY4nP8eL5aD6fH0gT1uI2oZ3xQ
+Oct 12 10:39:05 BASTION-PRESTA sshd[1728]: Disconnected from user presta.monetique 192.0.2.140 port 62521
+Oct 13 09:39:51 BASTION-PRESTA sshd[1830]: Accepted publickey for presta.monetique from 192.0.2.140 port 57610 ssh2: ED25519 SHA256:q3Vt0bX1mJ9cK2sR7wY4nP8eL5aD6fH0gT1uI2oZ3xQ
+Oct 13 10:05:40 BASTION-PRESTA sshd[2210]: Accepted password for prestataire.temp from 192.0.2.77 port 60114 ssh2
+Oct 13 10:07:51 BASTION-PRESTA sshd[1830]: Disconnected from user presta.monetique 192.0.2.140 port 57610
+Oct 13 10:46:40 BASTION-PRESTA sshd[2210]: Disconnected from user prestataire.temp 192.0.2.77 port 60114
+Oct 14 09:59:55 BASTION-PRESTA sshd[2175]: Accepted publickey for presta.monetique from 192.0.2.140 port 56172 ssh2: ED25519 SHA256:q3Vt0bX1mJ9cK2sR7wY4nP8eL5aD6fH0gT1uI2oZ3xQ
+Oct 14 10:10:55 BASTION-PRESTA sshd[2175]: Disconnected from user presta.monetique 192.0.2.140 port 56172
+Oct 15 09:38:29 BASTION-PRESTA sshd[2454]: Accepted publickey for presta.monetique from 192.0.2.140 port 63923 ssh2: ED25519 SHA256:q3Vt0bX1mJ9cK2sR7wY4nP8eL5aD6fH0gT1uI2oZ3xQ
+Oct 15 10:00:29 BASTION-PRESTA sshd[2454]: Disconnected from user presta.monetique 192.0.2.140 port 63923
+Oct 16 09:56:12 BASTION-PRESTA sshd[2758]: Accepted publickey for presta.monetique from 192.0.2.140 port 61598 ssh2: ED25519 SHA256:q3Vt0bX1mJ9cK2sR7wY4nP8eL5aD6fH0gT1uI2oZ3xQ
+Oct 16 10:10:12 BASTION-PRESTA sshd[2758]: Disconnected from user presta.monetique 192.0.2.140 port 61598
+Oct 17 02:14:03 BASTION-PRESTA sshd[3518]: Accepted password for prestataire.temp from 192.0.2.77 port 61022 ssh2
+Oct 17 03:11:27 BASTION-PRESTA sshd[3518]: Disconnected from user prestataire.temp 192.0.2.77 port 61022

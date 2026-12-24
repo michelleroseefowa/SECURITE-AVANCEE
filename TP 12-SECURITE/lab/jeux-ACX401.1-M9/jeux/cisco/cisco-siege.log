@@ -1,0 +1,31 @@
+Oct  5 00:00:41 R-SIEGE 1076: Oct  5 00:00:41.259 WAT: %NTP-5-PEERSYNC: NTP synced to peer 10.10.99.20
+Oct  5 07:48:04 SW-CORE 1624: Oct  5 07:48:04.756 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/34, changed state to up
+Oct  5 07:48:05 SW-CORE 1625: Oct  5 07:48:05.910 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/34, changed state to up
+Oct  5 07:54:47 SW-CORE 1618: Oct  5 07:54:47.649 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/39, changed state to up
+Oct  5 07:54:48 SW-CORE 1619: Oct  5 07:54:48.776 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/39, changed state to up
+Oct  5 08:06:22 SW-CORE 1620: Oct  5 08:06:22.851 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/23, changed state to up
+Oct  5 08:06:23 SW-CORE 1621: Oct  5 08:06:23.602 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/23, changed state to up
+Oct  5 08:06:58 R-SIEGE 1079: Oct  5 08:06:58.253 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/3, changed state to down
+Oct  5 08:08:20 R-SIEGE 1080: Oct  5 08:08:20.902 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/3, changed state to up
+Oct  5 08:28:15 SW-CORE 1622: Oct  5 08:28:15.552 WAT: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/9, changed state to up
+Oct  5 08:28:16 SW-CORE 1623: Oct  5 08:28:16.454 WAT: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/9, changed state to up
+Oct  5 10:04:12 R-SIEGE 1081: Oct  5 10:04:12.128 WAT: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: herve.admin] [Source: 10.10.99.10] [localport: 22] at 10:04:12 WAT Mon Oct 5 2026
+Oct  5 10:04:52 R-SIEGE 1082: Oct  5 10:04:52.312 WAT: %PARSER-5-CFGLOG_LOGGEDCMD: User:herve.admin  logged command:interface GigabitEthernet0/2
+Oct  5 10:05:04 R-SIEGE 1083: Oct  5 10:05:04.226 WAT: %PARSER-5-CFGLOG_LOGGEDCMD: User:herve.admin  logged command:description Lien SD-WAN 4G (CHG-2026-0398)
+Oct  5 10:05:08 R-SIEGE 1084: Oct  5 10:05:08.167 WAT: %SYS-5-CONFIG_I: Configured from console by herve.admin on vty0 (10.10.99.10)
+Oct  5 10:07:44 R-SIEGE 1085: Oct  5 10:07:44.650 WAT: %SYS-6-LOGOUT: User herve.admin has exited tty session 2(10.10.99.10)
+Oct  5 13:08:01 R-SIEGE 1077: Oct  5 13:08:01.582 WAT: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: herve.admin] [Source: 10.10.99.10] [localport: 22] at 13:08:01 WAT Mon Oct 5 2026
+Oct  5 13:30:33 R-SIEGE 1078: Oct  5 13:30:33.055 WAT: %SYS-6-LOGOUT: User herve.admin has exited tty session 3(10.10.99.10)
+Oct  5 14:37:05 R-SIEGE 1086: Oct  5 14:37:05.384 WAT: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] at 14:37:05 WAT Mon Oct 5 2026
+Oct  5 14:37:25 R-SIEGE 1087: Oct  5 14:37:25.838 WAT: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] at 14:37:25 WAT Mon Oct 5 2026
+Oct  5 14:37:45 R-SIEGE 1088: Oct  5 14:37:45.284 WAT: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] at 14:37:45 WAT Mon Oct 5 2026
+Oct  5 14:37:59 R-SIEGE 1089: Oct  5 14:37:59.309 WAT: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] at 14:37:59 WAT Mon Oct 5 2026
+Oct  5 14:38:18 R-SIEGE 1090: Oct  5 14:38:18.871 WAT: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] at 14:38:18 WAT Mon Oct 5 2026
+Oct  5 14:38:31 R-SIEGE 1091: Oct  5 14:38:31.803 WAT: %SEC_LOGIN-1-QUIET_MODE_ON: Still timeleft for watching failures is 98 secs, [user: admin] [Source: 10.10.20.50] [localport: 22] [Reason: Login Authentication Failed] [ACL: sl_def_acl] at 14:38:31 WAT Mon Oct 5 2026
+Oct  5 14:38:34 R-SIEGE 1092: Oct  5 14:38:34.650 WAT: %SEC-6-IPACCESSLOGP: list sl_def_acl denied tcp 10.10.20.50(55643) -> 10.10.99.1(22), 1 packet
+Oct  5 14:40:34 R-SIEGE 1093: Oct  5 14:40:34.947 WAT: %SEC_LOGIN-5-QUIET_MODE_OFF: Quiet Mode is OFF, because block period timed out at 14:40:34 WAT Mon Oct 5 2026
+Oct  5 23:51:08 R-SIEGE 1094: Oct  5 23:51:08.526 WAT: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: herve.admin] [Source: 10.10.99.10] [localport: 22] at 23:51:08 WAT Mon Oct 5 2026
+Oct  5 23:51:43 R-SIEGE 1095: Oct  5 23:51:43.919 WAT: %PARSER-5-CFGLOG_LOGGEDCMD: User:herve.admin  logged command:no logging host 10.10.99.30
+Oct  5 23:51:44 R-SIEGE 1098: Oct  5 23:51:44.221 WAT: %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.10.99.30 port 514 stopped - CLI initiated
+Oct  5 23:51:47 R-SIEGE 1096: Oct  5 23:51:47.002 WAT: %SYS-5-CONFIG_I: Configured from console by herve.admin on vty0 (10.10.99.10)
+Oct  5 23:55:40 R-SIEGE 1097: Oct  5 23:55:40.942 WAT: %SYS-6-LOGOUT: User herve.admin has exited tty session 3(10.10.99.10)

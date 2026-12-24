@@ -1,0 +1,87 @@
+ECNSA · ACX401.1 · M9 — Lab d'entraînement : journaux d'exemple du SIEM
+=========================================================================
+
+Ces fichiers remplacent les équipements qui ne tiennent pas dans la mémoire du
+laboratoire. Ils sont lus sur le SIEM (VM Wazuh, 10.10.99.30) dans /srv/jeux/.
+Données 100 % fictives : adresses privées du plan d'adressage du cours, adresses
+publiques des plages de documentation (192.0.2.0/24, 198.51.100.0/24,
+203.0.113.0/24), domaine camtrust.lab, comptes inventés. Les pays des adresses
+publiques (champ dstcountry du FortiGate) sont fictifs eux aussi.
+
+1. Copier les fichiers sur le SIEM
+----------------------------------
+Depuis le PC hôte (dossier où l'archive a été décompressée) :
+    scp -r jeux rejeu <compte>@10.10.99.30:/tmp/
+Puis sur le SIEM :
+    sudo mkdir -p /srv/jeux
+    sudo cp -r /tmp/jeux/* /srv/jeux/
+    sudo chmod -R a+rX /srv/jeux
+    sudo mkdir -p /opt/rejeu && sudo cp /tmp/rejeu/* /opt/rejeu/
+
+2. Contenu
+----------
+TP9.1 — une ligne par source, journée du lundi 5 octobre 2026 (heure du Cameroun, UTC+1)
+  jeux/cisco/cisco-siege.log         R-SIEGE (routeur Cisco IOS) et SW-CORE (commutateur
+                                     Cisco), tels que reçus en syslog
+  jeux/fortigate/fgt-gar.log         FGT-GAR, pare-feu FortiGate de l'agence de Garoua (10.30.99.1)
+  jeux/freeradius/radius.log         SRV-RADIUS (10.20.99.10, Douala), fichier
+                                     /var/log/freeradius/radius.log lu par l'agent Wazuh
+  jeux/ad/dc01-security.json         DC01 (contrôleur du domaine camtrust.lab), journal
+                                     Security, une ligne JSON par événement, avec les
+                                     champs que l'agent Wazuh produit (win.system.*,
+                                     win.eventdata.*). systemTime est en UTC.
+  jeux/mqtt/srv-iot-mosquitto.log    SRV-IOT (10.20.71.10), broker Mosquitto, en syslog
+
+TP9.3 — la semaine type, du lundi 12 au dimanche 18 octobre 2026
+  jeux/semaine-type/*.log, *.json    neuf sources : r-siege, chr-dla, vyos-gar, fgt-gar,
+                                     srv-radius, dc01-security, srv-iot, bastion
+                                     (10.10.99.10), bastion-presta (10.10.210.20)
+  jeux/semaine-type/etiquettes.csv   la référence : pour chaque événement suspect,
+                                     heure (début, fin), source, fichier, nature, cas
+                                     d'usage concerné et un repère pour le retrouver
+  jeux/semaine-type/maintenances-declarees.csv   les fenêtres de maintenance déclarées
+                                     de la semaine (ce qui n'y figure pas n'est pas déclaré)
+  rejeu/localfile-semaine-type.conf  la section <localfile> à ajouter à ossec.conf
+  rejeu/rejouer.py                   le script de rejeu
+
+TP9.4
+  pc-soc/actions-test-sigma.ps1      les actions de test anodines et réversibles, à lancer
+                                     sur PC-SOC (PowerShell administrateur)
+
+3. TP9.1 — vérifier le décodage
+-------------------------------
+    sudo /var/ossec/bin/wazuh-logtest
+puis collez une ligne d'un fichier de /srv/jeux/ (ou, d'un coup :
+    head -20 /srv/jeux/cisco/cisco-siege.log | sudo /var/ossec/bin/wazuh-logtest ).
+Les lignes JSON de DC01 sont lues par le décodeur JSON générique : les champs
+(win.system.eventID, win.eventdata.targetUserName…) portent les mêmes noms que
+ceux d'un poste équipé de l'agent ; les règles Windows standard de Wazuh, elles,
+ne s'appliquent qu'aux événements reçus d'un agent (voir PC-SOC).
+Une ligne écrite à une heure donnée est traitée par Wazuh à l'heure de réception :
+les balises time et weekday d'une règle comparent l'heure du SIEM, pas celle de la ligne.
+
+4. TP9.3 — rejouer la semaine type (procédure du formateur)
+-----------------------------------------------------------
+  a) Préparer les fichiers surveillés :
+        sudo python3 /opt/rejeu/rejouer.py --preparer
+  b) Ajouter le contenu de /opt/rejeu/localfile-semaine-type.conf dans
+     /var/ossec/etc/ossec.conf, à l'intérieur de <ossec_config>, puis :
+        sudo systemctl restart wazuh-manager
+  c) Lancer le rejeu (environ 14 minutes ; 1 heure de journal = 5 secondes) :
+        sudo python3 /opt/rejeu/rejouer.py
+     Option pour un extrait moins accéléré :
+        sudo python3 /opt/rejeu/rejouer.py --depuis 2026-10-17T02:00 --jusqua 2026-10-17T04:00 --accel 60
+  d) Dans le tableau de bord, élargissez la période à « Last 1 hour » : les alertes
+     sont datées de leur réception, pas de la semaine du 12 octobre. Le fichier
+     d'origine est dans le champ « location » (/var/log/rejeu/<fichier>).
+
+  Bon à savoir pour la mesure : pendant le rejeu, une semaine passe en 14 minutes.
+  - Une fenêtre timeframe de 120 s couvre donc environ une journée de journal.
+  - Les balises time et weekday testent l'heure du rejeu, pas celle des lignes : pour
+    une règle horaire, testez l'heure écrite par la source quand elle existe (Cisco :
+    « at 02:14:03 WAT », FortiGate : time=, Windows : systemTime en UTC). Pour les
+    sources sans heure dans le message (sshd, MikroTik, VyOS), relevez à la main les
+    lignes concernées et signalez-le comme limite de votre mesure.
+  - Le routeur VYOS-GAR est resté en UTC : ses lignes sont en retard d'une heure
+    (etiquettes.csv donne l'heure réelle). rejouer.py en tient compte pour l'ordre.
+  Pour recommencer : sudo rm /var/log/rejeu/* puis reprendre en a).

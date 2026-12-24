@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><title>03-mesure-faux-positifs</title><style>
+@page { size: A4; margin: 18mm 20mm; }
+body { font-family: 'Cambria', 'Georgia', serif; font-size: 11pt; color: #1a1a1a; line-height: 1.45; }
+h1 { font-size: 17pt; font-weight: bold; border-bottom: 1pt solid #1a1a1a; padding-bottom: 3pt; margin-bottom: 10pt; }
+h2 { font-size: 13pt; font-weight: bold; margin-top: 16pt; }
+h3 { font-size: 11.5pt; font-weight: bold; font-style: italic; margin-top: 12pt; }
+p { text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-family: 'Calibri', sans-serif; font-size: 9pt; }
+th, td { border: 0.75pt solid #666; padding: 3pt 5pt; text-align: left; vertical-align: top; background: #fff; }
+th { font-weight: bold; }
+code { font-family: Consolas, monospace; font-size: 9pt; }
+pre { border: 0.75pt solid #999; padding: 6pt; white-space: pre-wrap; font-size: 9pt; font-family: Consolas, monospace; }
+img { max-width: 100%; border: 0.75pt solid #999; margin-top: 6pt; }
+em { color: #333; }
+blockquote { border-left: 2pt solid #999; margin-left: 0; padding-left: 8pt; color: #333; }
+</style></head><body><h1>Mesure des faux positifs - CamTrust Bank (TP9.3)</h1>
+<p>Auteur : FOWA NJAMI MICHELLE ROSEE. Date : 24/12/2026.
+Outil : <code>configs/tests/mesure_fp.py</code> (envoi de chaque événement à <code>wazuh-logtest</code>,
+Wazuh 4.12.0, VM <code>10.0.137.233</code>).</p>
+<h2>1. Méthode</h2>
+<ul>
+<li>Deux corpus écrits pour le TP : <code>configs/tests/corpus-benin.log</code> (49 événements
+  d'activité légitime) et <code>configs/tests/corpus-attaque.log</code> (25 événements d'attaque
+  simulée, avec contrôles négatifs).</li>
+<li>Chaque événement est passé une fois à <code>wazuh-logtest</code>. Le script compte les alertes
+  des règles du catalogue et les classe par cas d'usage.</li>
+<li>Deux séries de mesures : « avant » (règles naïves, sans exclusion,
+  <code>configs/wazuh/local_rules.xml</code>) et « après » (règles réglées,
+  <code>configs/wazuh/local_rules.regle.xml</code>).</li>
+<li>Un faux positif = alerte du catalogue sur un événement du corpus bénin.</li>
+</ul>
+<h2>2. Résultats</h2>
+<table>
+<thead>
+<tr>
+<th>Mesure</th>
+<th>Événements</th>
+<th>Alertes catalogue</th>
+<th>Faux positifs</th>
+<th>Cas d'usage détectés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avant, corpus bénin</td>
+<td>49</td>
+<td>15</td>
+<td>15</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Après, corpus bénin</td>
+<td>49</td>
+<td>2</td>
+<td>2 (à re-tester : attendu 0)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Après, corpus attaque</td>
+<td>25</td>
+<td>11</td>
+<td>-</td>
+<td>10 / 10</td>
+</tr>
+</tbody>
+</table>
+<p>Réduction mesurée : 15 -&gt; 2 faux positifs, soit <strong>-87 %</strong> (13 éliminés).</p>
+<p>Source : <code>configs/tests/resultats/avant-benin.csv</code>, <code>apres-benin.csv</code>,
+<code>apres-attaque.csv</code>, <code>avant-attaque.csv</code>.</p>
+<h2>3. Détail des faux positifs avant réglage</h2>
+<table>
+<thead>
+<tr>
+<th>Règle</th>
+<th>Nom</th>
+<th>Occurrences</th>
+<th>Cause</th>
+<th>Réglage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100101</td>
+<td>SSH root</td>
+<td>2</td>
+<td>Sauvegarde nocturne depuis 10.0.137.10</td>
+<td>Exclusion de l'IP <code>@srcip negate="yes"</code></td>
+</tr>
+<tr>
+<td>100102</td>
+<td>sudo vers shell</td>
+<td>2</td>
+<td>Scripts <code>/bin/bash /opt/backup/run.sh</code> de svc-backup</td>
+<td>Exception niveau 0 (100199)</td>
+</tr>
+<tr>
+<td>100105</td>
+<td>Bénéficiaire par API</td>
+<td>2</td>
+<td>Modifications validées par un superviseur</td>
+<td>Filtre <code>validation=aucune</code></td>
+</tr>
+<tr>
+<td>100106</td>
+<td>Virement hors plafond</td>
+<td>3</td>
+<td>Virements validés par un superviseur</td>
+<td>Filtre <code>validation=aucune</code></td>
+</tr>
+<tr>
+<td>100109</td>
+<td>Échecs VPN répétés</td>
+<td>1</td>
+<td>Fautes de frappe du helpdesk 10.0.137.77</td>
+<td>Exclusion de l'IP</td>
+</tr>
+<tr>
+<td>100201</td>
+<td>Force brute SSH</td>
+<td>1</td>
+<td>Sonde de supervision 10.0.137.50</td>
+<td>Exclusion de l'IP</td>
+</tr>
+<tr>
+<td>100202</td>
+<td>Création de compte local</td>
+<td>2</td>
+<td>Comptes système UID 998 et 999</td>
+<td>Filtre <code>UID=\d\d\d\d</code></td>
+</tr>
+<tr>
+<td>100203</td>
+<td>wget/curl</td>
+<td>2</td>
+<td>Miroir interne <code>mirror.camtrust.local</code></td>
+<td>Exception niveau 0 (100299)</td>
+</tr>
+</tbody>
+</table>
+<p>Les 15 faux positifs initiaux se répartissent sur 8 règles : 2 + 2 + 2 + 3 + 1 + 1 + 2 + 2 = 15.</p>
+<h2>4. Faux positifs après réglage</h2>
+<table>
+<thead>
+<tr>
+<th>Règle</th>
+<th>Cas</th>
+<th>Occurrences</th>
+<th>État</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100102</td>
+<td>C12-02</td>
+<td>2</td>
+<td>Exception 100199 en place dans les règles livrées ; la regex <code>svc-backup :</code> a été corrigée localement mais la mesure VM n'a pas été relancée. Attendu : 0.</td>
+</tr>
+</tbody>
+</table>
+<p>Toutes les autres règles du catalogue ne produisent aucune alerte sur le corpus bénin
+après réglage. Les exclusions ne créent pas de faux négatif : le corpus d'attaque
+déclenche toujours 11 alertes et 10 cas d'usage.</p>
+<h2>5. Limites</h2>
+<ul>
+<li>La mesure porte sur un corpus écrit pour le TP (49 + 25 événements) et non sur la
+  semaine type du pack formateur M9 (<code>lab/jeux-ACX401.1-M9/</code>, 3212 lignes, 9 sources,
+  16 événements étiquetés). Ce rejeu reste à faire (voir <code>lab/JEUX-M9-NOTES.md</code>).</li>
+<li>Les règles de corrélation (<code>frequency</code>, <code>timeframe</code>) dépendent de l'ordre et de
+  l'heure de réception : le script envoie les lignes dans un seul processus pour
+  conserver le contexte.</li>
+</ul></body></html>

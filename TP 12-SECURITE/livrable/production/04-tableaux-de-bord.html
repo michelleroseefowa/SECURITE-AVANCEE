@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><title>04-tableaux-de-bord</title><style>
+@page { size: A4; margin: 18mm 20mm; }
+body { font-family: 'Cambria', 'Georgia', serif; font-size: 11pt; color: #1a1a1a; line-height: 1.45; }
+h1 { font-size: 17pt; font-weight: bold; border-bottom: 1pt solid #1a1a1a; padding-bottom: 3pt; margin-bottom: 10pt; }
+h2 { font-size: 13pt; font-weight: bold; margin-top: 16pt; }
+h3 { font-size: 11.5pt; font-weight: bold; font-style: italic; margin-top: 12pt; }
+p { text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-family: 'Calibri', sans-serif; font-size: 9pt; }
+th, td { border: 0.75pt solid #666; padding: 3pt 5pt; text-align: left; vertical-align: top; background: #fff; }
+th { font-weight: bold; }
+code { font-family: Consolas, monospace; font-size: 9pt; }
+pre { border: 0.75pt solid #999; padding: 6pt; white-space: pre-wrap; font-size: 9pt; font-family: Consolas, monospace; }
+img { max-width: 100%; border: 0.75pt solid #999; margin-top: 6pt; }
+em { color: #333; }
+blockquote { border-left: 2pt solid #999; margin-left: 0; padding-left: 8pt; color: #333; }
+</style></head><body><h1>Deux tableaux de bord Wazuh - spécification et état</h1>
+<p>Auteur : FOWA NJAMI MICHELLE ROSEE. Date : 24/12/2026.</p>
+<p>État : <strong>non produits</strong>. La VM a Wazuh 4.12.0 installé (manager actif), mais
+<code>wazuh-indexer</code>, <code>wazuh-dashboard</code> et <code>filebeat</code> sont encore <code>inactive</code> (arrêtés), et
+les <code>localfile</code> ne sont pas encore ajoutés à <code>ossec.conf</code>. Aucune alerte réelle n'a
+donc encore été indexée, aucune capture n'existe. Ce document fixe la spécification
+des deux tableaux de bord à créer pour que la suite soit rapide.</p>
+<h2>Tableau de bord 1 - CamTrust : vue analyste N1</h2>
+<p>But : traiter les alertes du jour par gravité et par règle.</p>
+<table>
+<thead>
+<tr>
+<th>Panneau</th>
+<th>Type</th>
+<th>Requête ou filtre</th>
+<th>Utilité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alertes du jour par règle</td>
+<td>Histogramme</td>
+<td><code>rule.groups:camtrust</code> sur 24 h, regroupé par <code>rule.id</code></td>
+<td>Voir quel cas d'usage se déclenche</td>
+</tr>
+<tr>
+<td>Répartition par gravité</td>
+<td>Camembert</td>
+<td><code>rule.groups:camtrust</code>, regroupé par <code>rule.level</code></td>
+<td>Prioriser</td>
+</tr>
+<tr>
+<td>Top 10 IP sources</td>
+<td>Table</td>
+<td><code>rule.groups:camtrust</code>, termes <code>srcip</code>, 10 premiers</td>
+<td>Voir les sources d'attaque</td>
+</tr>
+<tr>
+<td>Chronologie des alertes</td>
+<td>Courbe (timeseries)</td>
+<td><code>rule.groups:camtrust</code> par <code>rule.level</code></td>
+<td>Repérer les pics</td>
+</tr>
+<tr>
+<td>Dernières alertes</td>
+<td>Table</td>
+<td><code>rule.groups:camtrust</code>, colonnes heure, règle, description, <code>srcip</code></td>
+<td>Prise en main</td>
+</tr>
+</tbody>
+</table>
+<h2>Tableau de bord 2 - CamTrust : faux positifs et santé des sources</h2>
+<p>But : suivre le réglage (TP9.3) et la couverture des journaux.</p>
+<table>
+<thead>
+<tr>
+<th>Panneau</th>
+<th>Type</th>
+<th>Requête ou filtre</th>
+<th>Utilité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exceptions déclenchées</td>
+<td>Compteur</td>
+<td><code>rule.id:100199 OR rule.id:100299</code></td>
+<td>Compter les exceptions</td>
+</tr>
+<tr>
+<td>Alertes par emplacement</td>
+<td>Histogramme</td>
+<td><code>rule.groups:camtrust</code>, regroupé par <code>location</code></td>
+<td>Voir la source qui produit les alertes</td>
+</tr>
+<tr>
+<td>Événements par source</td>
+<td>Histogramme</td>
+<td><code>location:/var/log/camtrust/*</code>, <code>auth.log</code>, <code>syslog</code>, <code>audit.log</code></td>
+<td>Vérifier que chaque source écrit</td>
+</tr>
+<tr>
+<td>Sources silencieuses</td>
+<td>Table</td>
+<td>comptage par <code>location</code> sur 24 h comparé à la veille</td>
+<td>Détecter un arrêt de journalisation (cas C12-04)</td>
+</tr>
+<tr>
+<td>Mesure avant/après</td>
+<td>Texte (Markdown)</td>
+<td>15 FP -&gt; 2 FP (-87 %)</td>
+<td>Rappel de la mesure du TP9.3</td>
+</tr>
+</tbody>
+</table>
+<h2>Ce qu'il reste à faire pour les produire</h2>
+<ol>
+<li>Ajouter les <code>localfile</code> (voir <code>configs/wazuh/ossec.conf.extrait</code>) dans
+   <code>/var/ossec/etc/ossec.conf</code>, créer <code>/var/log/camtrust/{vpn,cbs}.log</code>.</li>
+<li>Démarrer et sécuriser <code>wazuh-indexer</code> (mot de passe, certificats), <code>filebeat</code>, puis
+   <code>wazuh-dashboard</code>.</li>
+<li>Rejouer le corpus d'attaque sur la VM pour produire des alertes réelles.</li>
+<li>Créer les deux tableaux de bord dans l'interface (Saved Objects), exporter les
+   NDJSON dans <code>configs/dashboards/</code> et joindre les captures dans <code>livrable/captures/</code>.</li>
+</ol></body></html>

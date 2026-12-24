@@ -1,0 +1,24 @@
+Oct 12 04:12:33 CHR-DLA dhcp,info dhcp-agence assigned 10.20.10.76 for 3C:52:82:AA:25:88
+Oct 12 13:21:55 CHR-DLA system,info,account user admin logged in from 10.20.99.50 via ssh
+Oct 12 13:32:18 CHR-DLA system,info,account user admin logged out from 10.20.99.50 via ssh
+Oct 13 04:12:09 CHR-DLA dhcp,info dhcp-agence assigned 10.20.10.75 for 3C:52:82:AA:37:33
+Oct 13 08:14:28 CHR-DLA system,info,account user admin logged in from 10.20.99.50 via ssh
+Oct 13 08:19:14 CHR-DLA system,info,account user admin logged out from 10.20.99.50 via ssh
+Oct 13 23:42:10 CHR-DLA system,info,account user admin logged in from 10.20.99.50 via ssh
+Oct 13 23:55:32 CHR-DLA system,info,account user admin logged out from 10.20.99.50 via ssh
+Oct 14 04:12:49 CHR-DLA dhcp,info dhcp-agence assigned 10.20.10.79 for 3C:52:82:AA:17:37
+Oct 14 10:51:50 CHR-DLA system,info,account user admin logged in from 10.20.99.50 via winbox
+Oct 14 11:00:41 CHR-DLA system,info,account user admin logged out from 10.20.99.50 via winbox
+Oct 15 04:12:22 CHR-DLA dhcp,info dhcp-agence assigned 10.20.10.60 for 3C:52:82:AA:20:97
+Oct 15 15:14:23 CHR-DLA system,info,account user admin logged in from 10.20.99.50 via winbox
+Oct 15 15:26:13 CHR-DLA system,info,account user admin logged out from 10.20.99.50 via winbox
+Oct 15 16:03:40 CHR-DLA system,info,account user admin logged in from 10.20.99.50 via winbox
+Oct 15 16:05:53 CHR-DLA system,info filter rule added by admin
+Oct 15 16:09:30 CHR-DLA system,info filter rule moved by admin
+Oct 15 16:12:20 CHR-DLA system,info address list entry added by admin
+Oct 15 16:20:40 CHR-DLA system,info,account user admin logged out from 10.20.99.50 via winbox
+Oct 16 04:12:26 CHR-DLA dhcp,info dhcp-agence assigned 10.20.10.64 for 3C:52:82:AA:46:53
+Oct 16 13:42:16 CHR-DLA system,info,account user admin logged in from 10.20.99.50 via winbox
+Oct 16 13:46:21 CHR-DLA system,info,account user admin logged out from 10.20.99.50 via winbox
+Oct 17 04:12:33 CHR-DLA dhcp,info dhcp-agence assigned 10.20.10.78 for 3C:52:82:AA:21:50
+Oct 18 04:12:55 CHR-DLA dhcp,info dhcp-agence assigned 10.20.10.67 for 3C:52:82:AA:34:31

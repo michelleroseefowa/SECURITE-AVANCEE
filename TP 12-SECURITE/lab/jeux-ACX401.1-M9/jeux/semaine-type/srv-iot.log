@@ -1,0 +1,102 @@
+Oct 12 06:00:02 SRV-IOT mosquitto[812]: mosquitto version 2.0.18 starting
+Oct 12 06:00:02 SRV-IOT mosquitto[812]: Config loaded from /etc/mosquitto/mosquitto.conf.
+Oct 12 06:00:02 SRV-IOT mosquitto[812]: Opening ipv4 listen socket on port 8883.
+Oct 12 06:00:02 SRV-IOT mosquitto[812]: mosquitto version 2.0.18 running
+Oct 12 06:00:06 SRV-IOT mosquitto[812]: New connection from 127.0.0.1:41822 on port 8883.
+Oct 12 06:00:06 SRV-IOT mosquitto[812]: New client connected from 127.0.0.1:41822 as nodered_7f3a2c (p2, c1, k60, u'node-red').
+Oct 12 06:00:26 SRV-IOT mosquitto[812]: New connection from 10.20.70.22:48651 on port 8883.
+Oct 12 06:00:26 SRV-IOT mosquitto[812]: New client connected from 10.20.70.22:48651 as sonde-temp-02 (p2, c1, k60, u'sonde-dla').
+Oct 12 06:00:29 SRV-IOT mosquitto[812]: New connection from 10.20.70.21:60253 on port 8883.
+Oct 12 06:00:29 SRV-IOT mosquitto[812]: New client connected from 10.20.70.21:60253 as sonde-temp-01 (p2, c1, k60, u'sonde-dla').
+Oct 12 06:00:51 SRV-IOT mosquitto[812]: New connection from 10.20.70.23:37869 on port 8883.
+Oct 12 06:00:51 SRV-IOT mosquitto[812]: New client connected from 10.20.70.23:37869 as sonde-hum-01 (p2, c1, k60, u'sonde-dla').
+Oct 12 06:01:03 SRV-IOT mosquitto[812]: New connection from 10.20.70.24:46261 on port 8883.
+Oct 12 06:01:03 SRV-IOT mosquitto[812]: New client connected from 10.20.70.24:46261 as cuve-gasoil-01 (p2, c1, k60, u'sonde-dla').
+Oct 12 06:01:04 SRV-IOT mosquitto[812]: New connection from 10.20.70.20:53647 on port 8883.
+Oct 12 06:01:04 SRV-IOT mosquitto[812]: New client connected from 10.20.70.20:53647 as cam-hall-01 (p2, c1, k60, u'camera-dla').
+Oct 12 06:46:41 SRV-IOT mosquitto[812]: Client cuve-gasoil-01 has exceeded timeout, disconnecting.
+Oct 12 06:47:05 SRV-IOT mosquitto[812]: New connection from 10.20.70.24:60336 on port 8883.
+Oct 12 06:47:05 SRV-IOT mosquitto[812]: New client connected from 10.20.70.24:60336 as cuve-gasoil-01 (p2, c1, k60, u'sonde-dla').
+Oct 12 07:00:37 SRV-IOT mosquitto[812]: New connection from 10.20.81.10:57484 on port 8883.
+Oct 12 07:00:37 SRV-IOT mosquitto[812]: New client connected from 10.20.81.10:57484 as eng-st-carburant (p2, c1, k60, u'eng-st').
+Oct 12 10:29:56 SRV-IOT mosquitto[812]: Client cam-hall-01 has exceeded timeout, disconnecting.
+Oct 12 10:31:46 SRV-IOT mosquitto[812]: New connection from 10.20.70.20:58410 on port 8883.
+Oct 12 10:31:46 SRV-IOT mosquitto[812]: New client connected from 10.20.70.20:58410 as cam-hall-01 (p2, c1, k60, u'camera-dla').
+Oct 12 17:15:04 SRV-IOT mosquitto[812]: Client sonde-hum-01 has exceeded timeout, disconnecting.
+Oct 12 17:16:30 SRV-IOT mosquitto[812]: New connection from 10.20.70.23:55704 on port 8883.
+Oct 12 17:16:30 SRV-IOT mosquitto[812]: New client connected from 10.20.70.23:55704 as sonde-hum-01 (p2, c1, k60, u'sonde-dla').
+Oct 12 17:28:00 SRV-IOT mosquitto[812]: Client eng-st-carburant disconnected.
+Oct 13 02:51:55 SRV-IOT mosquitto[812]: Client sonde-temp-02 has exceeded timeout, disconnecting.
+Oct 13 02:52:39 SRV-IOT mosquitto[812]: New connection from 10.20.70.22:49445 on port 8883.
+Oct 13 02:52:39 SRV-IOT mosquitto[812]: New client connected from 10.20.70.22:49445 as sonde-temp-02 (p2, c1, k60, u'sonde-dla').
+Oct 13 07:00:42 SRV-IOT mosquitto[812]: New connection from 10.20.81.10:43576 on port 8883.
+Oct 13 07:00:42 SRV-IOT mosquitto[812]: New client connected from 10.20.81.10:43576 as eng-st-carburant (p2, c1, k60, u'eng-st').
+Oct 13 14:45:52 SRV-IOT mosquitto[812]: Client cam-hall-01 has exceeded timeout, disconnecting.
+Oct 13 14:47:09 SRV-IOT mosquitto[812]: New connection from 10.20.70.20:53307 on port 8883.
+Oct 13 14:47:09 SRV-IOT mosquitto[812]: New client connected from 10.20.70.20:53307 as cam-hall-01 (p2, c1, k60, u'camera-dla').
+Oct 13 17:22:00 SRV-IOT mosquitto[812]: Client eng-st-carburant disconnected.
+Oct 13 20:32:02 SRV-IOT mosquitto[812]: Client sonde-temp-02 has exceeded timeout, disconnecting.
+Oct 13 20:33:15 SRV-IOT mosquitto[812]: New connection from 10.20.70.22:52272 on port 8883.
+Oct 13 20:33:15 SRV-IOT mosquitto[812]: New client connected from 10.20.70.22:52272 as sonde-temp-02 (p2, c1, k60, u'sonde-dla').
+Oct 14 04:28:34 SRV-IOT mosquitto[812]: Client sonde-temp-01 has exceeded timeout, disconnecting.
+Oct 14 04:30:04 SRV-IOT mosquitto[812]: New connection from 10.20.70.21:55488 on port 8883.
+Oct 14 04:30:04 SRV-IOT mosquitto[812]: New client connected from 10.20.70.21:55488 as sonde-temp-01 (p2, c1, k60, u'sonde-dla').
+Oct 14 07:00:30 SRV-IOT mosquitto[812]: New connection from 10.20.81.10:35050 on port 8883.
+Oct 14 07:00:30 SRV-IOT mosquitto[812]: New client connected from 10.20.81.10:35050 as eng-st-carburant (p2, c1, k60, u'eng-st').
+Oct 14 13:37:12 SRV-IOT mosquitto[812]: Client cuve-gasoil-01 has exceeded timeout, disconnecting.
+Oct 14 13:38:52 SRV-IOT mosquitto[812]: New connection from 10.20.70.24:55918 on port 8883.
+Oct 14 13:38:52 SRV-IOT mosquitto[812]: New client connected from 10.20.70.24:55918 as cuve-gasoil-01 (p2, c1, k60, u'sonde-dla').
+Oct 14 17:27:00 SRV-IOT mosquitto[812]: Client eng-st-carburant disconnected.
+Oct 15 05:46:35 SRV-IOT mosquitto[812]: Client cuve-gasoil-01 has exceeded timeout, disconnecting.
+Oct 15 05:47:43 SRV-IOT mosquitto[812]: New connection from 10.20.70.24:47158 on port 8883.
+Oct 15 05:47:43 SRV-IOT mosquitto[812]: New client connected from 10.20.70.24:47158 as cuve-gasoil-01 (p2, c1, k60, u'sonde-dla').
+Oct 15 06:04:35 SRV-IOT mosquitto[812]: Client cuve-gasoil-01 has exceeded timeout, disconnecting.
+Oct 15 06:06:06 SRV-IOT mosquitto[812]: New connection from 10.20.70.24:40069 on port 8883.
+Oct 15 06:06:06 SRV-IOT mosquitto[812]: New client connected from 10.20.70.24:40069 as cuve-gasoil-01 (p2, c1, k60, u'sonde-dla').
+Oct 15 07:00:30 SRV-IOT mosquitto[812]: New connection from 10.20.81.10:54640 on port 8883.
+Oct 15 07:00:30 SRV-IOT mosquitto[812]: New client connected from 10.20.81.10:54640 as eng-st-carburant (p2, c1, k60, u'eng-st').
+Oct 15 11:00:05 SRV-IOT mosquitto[812]: mosquitto version 2.0.18 terminating
+Oct 15 11:00:06 SRV-IOT mosquitto[812]: Saving in-memory database to /var/lib/mosquitto/mosquitto.db.
+Oct 15 11:03:17 SRV-IOT mosquitto[1544]: mosquitto version 2.0.18 starting
+Oct 15 11:03:17 SRV-IOT mosquitto[1544]: Config loaded from /etc/mosquitto/mosquitto.conf.
+Oct 15 11:03:17 SRV-IOT mosquitto[1544]: Opening ipv4 listen socket on port 8883.
+Oct 15 11:03:17 SRV-IOT mosquitto[1544]: mosquitto version 2.0.18 running
+Oct 15 11:03:21 SRV-IOT mosquitto[1544]: New connection from 10.20.70.23:50585 on port 8883.
+Oct 15 11:03:21 SRV-IOT mosquitto[1544]: New client connected from 10.20.70.23:50585 as sonde-hum-01 (p2, c1, k60, u'sonde-dla').
+Oct 15 11:03:23 SRV-IOT mosquitto[1544]: New connection from 10.20.70.20:60878 on port 8883.
+Oct 15 11:03:23 SRV-IOT mosquitto[1544]: New client connected from 10.20.70.20:60878 as cam-hall-01 (p2, c1, k60, u'camera-dla').
+Oct 15 11:03:28 SRV-IOT mosquitto[1544]: New connection from 10.20.81.10:41623 on port 8883.
+Oct 15 11:03:28 SRV-IOT mosquitto[1544]: New client connected from 10.20.81.10:41623 as eng-st-carburant (p2, c1, k60, u'eng-st').
+Oct 15 11:03:41 SRV-IOT mosquitto[1544]: New connection from 10.20.70.21:35690 on port 8883.
+Oct 15 11:03:41 SRV-IOT mosquitto[1544]: New client connected from 10.20.70.21:35690 as sonde-temp-01 (p2, c1, k60, u'sonde-dla').
+Oct 15 11:03:45 SRV-IOT mosquitto[1544]: New connection from 10.20.70.24:36440 on port 8883.
+Oct 15 11:03:45 SRV-IOT mosquitto[1544]: New client connected from 10.20.70.24:36440 as cuve-gasoil-01 (p2, c1, k60, u'sonde-dla').
+Oct 15 11:03:50 SRV-IOT mosquitto[1544]: New connection from 10.20.70.22:33175 on port 8883.
+Oct 15 11:03:50 SRV-IOT mosquitto[1544]: New client connected from 10.20.70.22:33175 as sonde-temp-02 (p2, c1, k60, u'sonde-dla').
+Oct 15 11:03:54 SRV-IOT mosquitto[1544]: New connection from 127.0.0.1:52411 on port 8883.
+Oct 15 11:03:54 SRV-IOT mosquitto[1544]: New client connected from 127.0.0.1:52411 as nodered_7f3a2c (p2, c1, k60, u'node-red').
+Oct 15 14:20:03 SRV-IOT mosquitto[1544]: New connection from 10.20.10.57:42738 on port 8883.
+Oct 15 14:20:03 SRV-IOT mosquitto[1544]: Client <unknown> disconnected, not authorised.
+Oct 15 14:20:34 SRV-IOT mosquitto[1544]: New connection from 10.20.10.57:46309 on port 8883.
+Oct 15 14:20:34 SRV-IOT mosquitto[1544]: Client <unknown> disconnected, not authorised.
+Oct 15 14:21:04 SRV-IOT mosquitto[1544]: New connection from 10.20.10.57:54710 on port 8883.
+Oct 15 14:21:04 SRV-IOT mosquitto[1544]: Client <unknown> disconnected, not authorised.
+Oct 15 14:21:35 SRV-IOT mosquitto[1544]: New connection from 10.20.10.57:42319 on port 8883.
+Oct 15 14:21:35 SRV-IOT mosquitto[1544]: Client <unknown> disconnected, not authorised.
+Oct 15 14:22:06 SRV-IOT mosquitto[1544]: New connection from 10.20.10.57:35490 on port 8883.
+Oct 15 14:22:06 SRV-IOT mosquitto[1544]: Client <unknown> disconnected, not authorised.
+Oct 15 14:22:37 SRV-IOT mosquitto[1544]: New connection from 10.20.10.57:39618 on port 8883.
+Oct 15 14:22:37 SRV-IOT mosquitto[1544]: Client <unknown> disconnected, not authorised.
+Oct 15 17:30:00 SRV-IOT mosquitto[1544]: Client eng-st-carburant disconnected.
+Oct 16 04:13:45 SRV-IOT mosquitto[1544]: Client sonde-temp-02 has exceeded timeout, disconnecting.
+Oct 16 04:14:20 SRV-IOT mosquitto[1544]: New connection from 10.20.70.22:47495 on port 8883.
+Oct 16 04:14:20 SRV-IOT mosquitto[1544]: New client connected from 10.20.70.22:47495 as sonde-temp-02 (p2, c1, k60, u'sonde-dla').
+Oct 16 07:00:35 SRV-IOT mosquitto[1544]: New connection from 10.20.81.10:38706 on port 8883.
+Oct 16 07:00:35 SRV-IOT mosquitto[1544]: New client connected from 10.20.81.10:38706 as eng-st-carburant (p2, c1, k60, u'eng-st').
+Oct 16 17:38:00 SRV-IOT mosquitto[1544]: Client eng-st-carburant disconnected.
+Oct 17 11:57:17 SRV-IOT mosquitto[1544]: Client sonde-temp-01 has exceeded timeout, disconnecting.
+Oct 17 11:59:06 SRV-IOT mosquitto[1544]: New connection from 10.20.70.21:45664 on port 8883.
+Oct 17 11:59:06 SRV-IOT mosquitto[1544]: New client connected from 10.20.70.21:45664 as sonde-temp-01 (p2, c1, k60, u'sonde-dla').
+Oct 18 10:12:52 SRV-IOT mosquitto[1544]: Client cuve-gasoil-01 has exceeded timeout, disconnecting.
+Oct 18 10:13:54 SRV-IOT mosquitto[1544]: New connection from 10.20.70.24:51977 on port 8883.
+Oct 18 10:13:54 SRV-IOT mosquitto[1544]: New client connected from 10.20.70.24:51977 as cuve-gasoil-01 (p2, c1, k60, u'sonde-dla').

@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><title>01-catalogue-cas-usage</title><style>
+@page { size: A4; margin: 18mm 20mm; }
+body { font-family: 'Cambria', 'Georgia', serif; font-size: 11pt; color: #1a1a1a; line-height: 1.45; }
+h1 { font-size: 17pt; font-weight: bold; border-bottom: 1pt solid #1a1a1a; padding-bottom: 3pt; margin-bottom: 10pt; }
+h2 { font-size: 13pt; font-weight: bold; margin-top: 16pt; }
+h3 { font-size: 11.5pt; font-weight: bold; font-style: italic; margin-top: 12pt; }
+p { text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-family: 'Calibri', sans-serif; font-size: 9pt; }
+th, td { border: 0.75pt solid #666; padding: 3pt 5pt; text-align: left; vertical-align: top; background: #fff; }
+th { font-weight: bold; }
+code { font-family: Consolas, monospace; font-size: 9pt; }
+pre { border: 0.75pt solid #999; padding: 6pt; white-space: pre-wrap; font-size: 9pt; font-family: Consolas, monospace; }
+img { max-width: 100%; border: 0.75pt solid #999; margin-top: 6pt; }
+em { color: #333; }
+blockquote { border-left: 2pt solid #999; margin-left: 0; padding-left: 8pt; color: #333; }
+</style></head><body><h1>Catalogue des cas d'usage SIEM - CamTrust Bank</h1>
+<p>Auteur : FOWA NJAMI MICHELLE ROSEE - Chapitre 12 : Journalisation centralisée et SIEM.
+Date : 24/12/2026. Version : 1.0.
+Règles livrées : <code>configs/wazuh/local_rules.regle.xml</code> (Wazuh 4.12.0), décodeurs :
+<code>configs/wazuh/local_decoder.xml</code>. Une ligne par cas d'usage. Les règles 100107 et 100108
+sont des briques de corrélation du cas C12-10 ; elles ne figurent pas au catalogue.</p>
+<table>
+<thead>
+<tr>
+<th>Identifiant de règle</th>
+<th>Nom</th>
+<th>Risque couvert</th>
+<th>Technique ATT&amp;CK</th>
+<th>Sources nécessaires</th>
+<th>Logique en une phrase</th>
+<th>Gravité</th>
+<th>Délai de prise en charge</th>
+<th>Procédure de traitement</th>
+<th>Faux positifs connus</th>
+<th>Résultat du test</th>
+<th>Propriétaire</th>
+<th>Date de revue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100101 / C12-01</td>
+<td>Connexion SSH réussie du compte root</td>
+<td>Prise de contrôle par le compte root</td>
+<td>T1078.003</td>
+<td><code>/var/log/auth.log</code> (sshd, règle 5715)</td>
+<td>Alerte si une session SSH root réussit, sauf depuis le saut de sauvegarde 10.0.137.10.</td>
+<td>Élevée (8)</td>
+<td>30 min (heures ouvrées), 1 h (nuit)</td>
+<td>Vérifier l'IP source et le ticket ; si non autorisé, retirer la clé, isoler l'hôte, couper la session.</td>
+<td>Sauvegarde nocturne depuis 10.0.137.10 (exclue).</td>
+<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin après exclusion.</td>
+<td>RSSI CamTrust (SOC N1)</td>
+<td>24/06/2027</td>
+</tr>
+<tr>
+<td>100102 / C12-02</td>
+<td>Élévation sudo vers un shell</td>
+<td>Élévation de privilèges par shell</td>
+<td>T1548.003</td>
+<td><code>/var/log/auth.log</code> (sudo, règles 5402, 5403, 5407)</td>
+<td>Alerte si sudo lance <code>/bin/bash</code>, <code>/bin/sh</code> ou <code>su</code>, sauf les scripts du compte svc-backup.</td>
+<td>Élevée (9)</td>
+<td>30 min</td>
+<td>Vérifier le demandeur et la commande ; bloquer le compte ; revoir les droits sudoers.</td>
+<td>Scripts de sauvegarde de svc-backup (exception 100199).</td>
+<td>Attaque détectée (1/1). Bénin : 2 alertes svc-backup restantes ; exception corrigée, re-test VM à faire.</td>
+<td>RSSI CamTrust (SOC N1)</td>
+<td>24/06/2027</td>
+</tr>
+<tr>
+<td>100103 / C12-03</td>
+<td>Ajout d'un compte au groupe sudo</td>
+<td>Persistance par compte à privilèges</td>
+<td>T1098</td>
+<td><code>/var/log/auth.log</code> (<code>usermod</code>, décodeur <code>camtrust-usermod</code>)</td>
+<td>Alerte quand usermod ajoute un compte au groupe sudo.</td>
+<td>Élevée (10)</td>
+<td>30 min</td>
+<td>Vérifier le ticket ; retirer le compte du groupe ; changer son mot de passe.</td>
+<td>Ajout par un outil de gestion de configuration (à déclarer).</td>
+<td>OK : 1 attaque détectée ; 0 sur le corpus bénin.</td>
+<td>RSSI CamTrust (SOC N1)</td>
+<td>24/06/2027</td>
+</tr>
+<tr>
+<td>100104 / C12-04</td>
+<td>Arrêt d'un service de journalisation</td>
+<td>Dissimulation (arrêt des journaux)</td>
+<td>T1562.001</td>
+<td><code>/var/log/syslog</code> (systemd, règle 40700)</td>
+<td>Alerte si systemd arrête rsyslog, auditd ou journald.</td>
+<td>Critique (12)</td>
+<td>15 min</td>
+<td>Redémarrer le service ; identifier l'auteur et l'heure ; préserver les journaux restants.</td>
+<td>Redémarrage planifié lors d'une mise à jour (ticket).</td>
+<td>OK : 1 attaque détectée ; 0 sur le corpus bénin.</td>
+<td>RSSI CamTrust (SOC N1)</td>
+<td>24/06/2027</td>
+</tr>
+<tr>
+<td>100105 / C12-05</td>
+<td>Modification de bénéficiaire par API sans validation</td>
+<td>Fraude bancaire (détournement de fonds)</td>
+<td>T1657</td>
+<td><code>/var/log/camtrust/cbs.log</code> (décodeur <code>camtrust-cbs</code>)</td>
+<td>Alerte si <code>MODIF_BENEFICIAIRE</code> passe par l'API avec <code>validation=aucune</code>.</td>
+<td>Moyenne (8)</td>
+<td>1 h</td>
+<td>Vérifier avec le guichet et le client ; annuler la modification ; geler le compte.</td>
+<td>Modifications validées par un superviseur (exclues).</td>
+<td>OK : 1 attaque détectée ; 0 sur le corpus bénin après exclusion.</td>
+<td>RSSI CamTrust (SOC N1)</td>
+<td>24/06/2027</td>
+</tr>
+<tr>
+<td>100106 / C12-06</td>
+<td>Virement hors plafond sans validation</td>
+<td>Fraude bancaire (virement non autorisé)</td>
+<td>T1657</td>
+<td><code>/var/log/camtrust/cbs.log</code> (décodeur <code>camtrust-cbs</code>)</td>
+<td>Alerte si un <code>VIREMENT</code> est hors plafond (<code>hors_plafond=true</code>) sans validation superviseur.</td>
+<td>Critique (12)</td>
+<td>15 min</td>
+<td>Appeler le superviseur ; bloquer le virement ; geler le compte et alerter le service conformité.</td>
+<td>Virements hors plafond validés par un superviseur (exclus).</td>
+<td>OK : 1 attaque détectée ; 0 sur le corpus bénin après exclusion.</td>
+<td>RSSI CamTrust (SOC N1)</td>
+<td>24/06/2027</td>
+</tr>
+<tr>
+<td>100109 et 100110 / C12-10</td>
+<td>Échecs VPN répétés puis authentification réussie</td>
+<td>Accès distant par compte compromis</td>
+<td>T1078</td>
+<td><code>/var/log/camtrust/vpn.log</code> (décodeur <code>camtrust-vpn</code>)</td>
+<td>100109 : 5 échecs VPN en 120 s depuis la même IP ; 100110 : succès VPN après ces échecs dans 300 s, sauf depuis 10.0.137.77.</td>
+<td>Moyenne (8) puis Critique (12)</td>
+<td>1 h pour 100109, 15 min pour 100110</td>
+<td>Bloquer l'IP ; révoquer les sessions VPN du compte ; changer le mot de passe et vérifier l'usage.</td>
+<td>Fautes de frappe du helpdesk depuis 10.0.137.77 (exclues).</td>
+<td>OK : 1 échec répété (100109) et 1 succès après échecs (100110) détectés ; 0 sur le corpus bénin après exclusion.</td>
+<td>RSSI CamTrust (SOC N1)</td>
+<td>24/06/2027</td>
+</tr>
+<tr>
+<td>100201 / C12-07 (SIG-01)</td>
+<td>Force brute SSH</td>
+<td>Obtention d'identifiants par force brute</td>
+<td>T1110.001</td>
+<td><code>/var/log/auth.log</code> (sshd, règle 5763)</td>
+<td>Alerte quand Wazuh détecte une force brute SSH (8 échecs en 120 s), sauf depuis la sonde 10.0.137.50.</td>
+<td>Élevée (10)</td>
+<td>30 min</td>
+<td>Bloquer l'IP au pare-feu ; vérifier si un compte a réussi ; réinitialiser le mot de passe.</td>
+<td>Sonde de supervision 10.0.137.50 (exclue) ; compte de service mal configuré.</td>
+<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin après exclusion.</td>
+<td>RSSI CamTrust (SOC N1)</td>
+<td>24/06/2027</td>
+</tr>
+<tr>
+<td>100202 / C12-08 (SIG-02)</td>
+<td>Création d'un compte local</td>
+<td>Persistance par compte local</td>
+<td>T1136.001</td>
+<td><code>/var/log/auth.log</code> (useradd, règle 5902)</td>
+<td>Alerte si useradd crée un compte avec un UID &gt;= 1000 ; les comptes système sont ignorés.</td>
+<td>Élevée (10)</td>
+<td>1 h</td>
+<td>Vérifier avec les RH ; supprimer le compte s'il n'est pas autorisé ; chercher l'auteur.</td>
+<td>Procédure d'arrivée RH planifiée ; installation d'un paquet (UID &lt; 1000, exclu).</td>
+<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin après filtre.</td>
+<td>RSSI CamTrust (SOC N1)</td>
+<td>24/06/2027</td>
+</tr>
+<tr>
+<td>100203 / C12-09 (SIG-03)</td>
+<td>Téléchargement d'un outil avec wget ou curl</td>
+<td>Téléchargement d'outil (chaîne d'attaque)</td>
+<td>T1105</td>
+<td><code>/var/log/audit/audit.log</code> (EXECVE, règle 80700)</td>
+<td>Alerte si wget ou curl est exécuté, sauf depuis le miroir interne mirror.camtrust.local.</td>
+<td>Moyenne (8)</td>
+<td>1 h</td>
+<td>Identifier l'hôte et le fichier ; analyser le fichier ; isoler l'hôte si besoin.</td>
+<td>Mises à jour depuis le miroir interne (exclues) ; outil de diagnostic.</td>
+<td>OK : 1 attaque détectée ; 0 alerte sur le corpus bénin après exclusion.</td>
+<td>RSSI CamTrust (SOC N1)</td>
+<td>24/06/2027</td>
+</tr>
+</tbody>
+</table>
+<p>Légende : gravité = niveau de la règle Wazuh (0 à 15). Date de revue = date de la
+prochaine revue, tous les six mois. Propriétaire = responsable de la règle et de sa
+prise en charge.</p></body></html>
