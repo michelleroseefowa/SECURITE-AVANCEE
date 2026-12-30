@@ -63,10 +63,10 @@ Scénario : rançongiciel à l'agence CamTrust de Garoua, vendredi 25, jour de p
 
 Lab PNETLab `TP15` : FW-OPNSENSE, SIEM-WAZUH (10.30.10.10), THEHIVE (10.30.10.30), ARKIME (10.30.10.31), VELOCIRAPTOR (10.30.10.32), FILE-SRV (10.30.10.20), BACKUP-SRV (10.30.10.40), PC-GUICHET1/2 (10.30.10.50/51), PC-QUARANTAINE (10.30.250.50). Schéma et accès : `lab/TOPOLOGIE-TP15.md`.
 
-> Section à compléter avec les traces du formateur (TheHive, SIEM, Arkime, résultats Velociraptor).
+> Captures à produire : C06, C07, C13 à C18 (voir `lab/CAPTURES-A-FAIRE.md`). À compléter avec les traces du formateur (TheHive, SIEM, Arkime, résultats Velociraptor).
 
 # TP15.3 - Confiner et restaurer
 
 Procédures : `configs/tp12.3/regles-quarantaine-opnsense.md` (interface QUAR de FW-OPNSENSE, 10.30.250.1/24), `configs/tp12.3/rotation-secrets.md`, `configs/tp12.3/restauration-verification.md`. Commandes par machine : `configs/machines/CONFIGS-MACHINES.md`.
 
-> Section à compléter avec les preuves du lab (OPNsense, poste de test PC-QUARANTAINE, VM de restauration, agent FIM).
+> Captures à produire : C02 à C05, C08 à C12, C19 à C22 (voir `lab/CAPTURES-A-FAIRE.md`). À compléter avec les preuves du lab (OPNsense, poste de test PC-QUARANTAINE, VM de restauration, agent FIM).

@@ -24,6 +24,20 @@ Rapport : [`livrable/LIVRABLE.docx`](livrable/LIVRABLE.docx) (aussi en `.md`).
 | TP15.3 - Restauration, empreintes, FIM, RPO | `configs/tp12.3/restauration-verification.md` | procedure prete |
 | Outil de conversion Markdown vers Word | `tools/md2docx.py` | fait |
 
+## Avancement (30/12/2026) - environ 50 %
+
+| Partie | Poids | Fait | Reste |
+|---|---|---|---|
+| TP15.1 - Cellule de crise, messages, documents manquants | 25 % | fait | - |
+| Rapport de production (REX) | 15 % | fait | - |
+| Lab PNETLab TP15 - topologie, schema, plan d'adressage | 20 % | fait | - |
+| Configuration des machines (IP, services, agents) | 15 % | commandes pretes | executer et capturer |
+| TP15.2 - Enquete technique (traces formateur, captures) | 15 % | cadre pret | traces et captures C06, C07, C13 a C18 |
+| TP15.3 - Confinement et restauration (preuves) | 10 % | procedures pretes | executer et capturer C02 a C05, C08 a C12, C19 a C22 |
+
+Liste des captures a faire soi-meme : `lab/CAPTURES-A-FAIRE.md` (22 captures, une par
+verification, classees par partie, avec machine, action, ce que la capture doit montrer).
+
 ## Le lab PNETLab
 
 - Adresse : `http://172.23.102.138`, compte `admin` / `pnet`.
@@ -57,6 +71,7 @@ TP 15-SECURITE/
 ├── .gitignore                       <- bloque le lab et les secrets
 ├── lab/
 │   ├── TOPOLOGIE-TP15.md            <- topologie, plan d'adressage, acces
+│   ├── CAPTURES-A-FAIRE.md          <- liste des 22 captures a produire
 │   ├── topologie-tp15.png           <- schema physique
 │   └── diagrammes.py                <- genere le schema
 ├── configs/
@@ -80,5 +95,4 @@ TP 15-SECURITE/
 
 - v0.1 - Dossier cree, TP15.1 redige, procedures TP15.3 preparees.
 - v0.2 - Rapport de production ajoute, lien du depot GitHub dans le livrable et le README.
-- v0.3 - Lab PNETLab `TP15` cree (10 noeuds, 3 reseaux, liens), schema physique, plan
-  d'adressage, configuration des machines, confidentialite du lab.
+- v0.4 - Livrable renomme en TP15.1/15.2/15.3, liste des captures a faire, avancement.
