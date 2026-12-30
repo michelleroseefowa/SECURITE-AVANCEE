@@ -1,0 +1,9 @@
+# Le lab PNETLab reste local : ne jamais publier le fichier du lab.
+*.unl
+*.unl.bak
+*.pcap
+*.pcapng
+# Secrets et sauvegardes locales.
+*.key
+*.pem
+*.kdbx
