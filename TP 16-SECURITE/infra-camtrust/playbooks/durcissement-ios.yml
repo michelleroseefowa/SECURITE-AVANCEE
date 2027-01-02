@@ -1,0 +1,177 @@
+---
+- name: Durcissement des routeurs d'agence IOS (configuration de reference CamTrust)
+  hosts: agences_ios
+  gather_facts: false
+  vars:
+    # Filtre d'administration : SSH depuis le reseau d'administration du siege seulement.
+    acl_admin: ADMIN-SSH
+  tasks:
+    - name: Lire la configuration actuelle
+      cisco.ios.ios_command:
+        commands:
+          - show running-config
+      register: cfg_avant
+
+    - name: Creer le secret enable (une seule fois, hash dans le coffre)
+      cisco.ios.ios_config:
+        lines:
+          - "enable secret 5 {{ vault_enable_secret_hash }}"
+      when: "'enable secret 5' not in cfg_avant.stdout[0]"
+      no_log: true
+
+    - name: Creer le compte d'exploitation (une seule fois, hash dans le coffre)
+      cisco.ios.ios_config:
+        lines:
+          - "username {{ compte_admin }} privilege 15 secret 5 {{ vault_admin_secret_hash }}"
+      when: "'username ' ~ compte_admin ~ ' ' not in cfg_avant.stdout[0]"
+      no_log: true
+
+    - name: Creer le compte de secours (une seule fois, hash dans le coffre)
+      cisco.ios.ios_config:
+        lines:
+          - "username {{ compte_secours }} privilege 15 secret 5 {{ vault_secours_secret_hash }}"
+      when: "'username ' ~ compte_secours ~ ' ' not in cfg_avant.stdout[0]"
+      no_log: true
+
+    - name: Appliquer la grille de durcissement M3
+      cisco.ios.ios_config:
+        lines:
+          # Banniere legale
+          - "banner motd ^C{{ banniere }}^C"
+          # NTP vers le serveur du siege (10.10.99.20)
+          - "ntp authentication-key {{ ntp_key_id }} md5 {{ vault_ntp_key }}"
+          - "ntp authenticate"
+          - "ntp trusted-key {{ ntp_key_id }}"
+          - "ntp server {{ ntp_principal }} key {{ ntp_key_id }}"
+          # Horodatage a la milliseconde avec fuseau
+          - "service timestamps debug datetime msec localtime show-timezone"
+          - "service timestamps log datetime msec localtime show-timezone"
+          - "clock timezone {{ fuseau_horaire }} {{ fuseau_decalage }}"
+          # Syslog vers le collecteur (Wazuh 10.10.99.30)
+          - "logging userinfo"
+          - "logging host {{ collecteur_syslog }}"
+          - "logging trap informational"
+          - "logging buffered 16384 informational"
+          - "logging facility {{ syslog_facility }}"
+          # SSH version 2 seul
+          - "ip domain-name camtrust.local"
+          - "ip ssh version 2"
+          - "ip ssh time-out 30"
+          - "ip ssh authentication-retries 3"
+          # Desactivation des services inutiles
+          - "no ip http server"
+          - "no ip http secure-server"
+          - "no cdp run"
+          - "no ip source-route"
+          - "no ip bootp server"
+          - "no service finger"
+          - "no service tcp-small-servers"
+          - "no service udp-small-servers"
+          # Chiffrement des mots de passe et anti-force brute
+          - "service password-encryption"
+          - "login block-for 180 attempts 3 within 120"
+          # Comptes SNMP v3 seulement (pas de communaute en clair)
+          - "no snmp-server community public RO"
+          - "no snmp-server community private RW"
+          - "snmp-server group CAMTRUST_RO v3 priv read CAMTRUST_VIEW"
+          - "snmp-server view CAMTRUST_VIEW system included"
+        parents: []
+        save_when: modified
+
+    - name: Liste de filtrage ADMIN-SSH (administration depuis 10.10.99.0/24 seulement)
+      cisco.ios.ios_config:
+        lines:
+          - "permit {{ reseau_admin_siege }} {{ reseau_admin_wildcard }}"
+          - "deny any log"
+        parents:
+          - "ip access-list standard {{ acl_admin }}"
+
+    - name: "Liste de filtrage GUICHET-IN (matrice M4 - core banking 443 et DNS seulement)"
+      cisco.ios.ios_config:
+        lines:
+          - "permit tcp {{ reseau_guichet }} {{ reseau_guichet | ipaddr('wildcard') }} host {{ core_banking }} eq 443"
+          - "permit udp {{ reseau_guichet }} {{ reseau_guichet | ipaddr('wildcard') }} {{ dns_primaire }} 0.0.0.1 eq 53"
+          - "permit tcp {{ reseau_guichet }} {{ reseau_guichet | ipaddr('wildcard') }} {{ dns_primaire }} 0.0.0.1 eq 53"
+          - "deny ip any any log"
+        parents:
+          - "ip access-list extended GUICHET-IN"
+
+    - name: Interfaces d'agence (VLAN et lien Internet / VPN)
+      cisco.ios.ios_config:
+        lines:
+          - "description LAN agence (trunk 802.1Q)"
+          - "no ip address"
+        parents:
+          - "interface {{ interface_lan }}"
+
+    - name: Sous-interfaces VLAN de l'agence
+      cisco.ios.ios_config:
+        lines:
+          - "encapsulation dot1Q {{ item.vlan }}"
+          - "ip address {{ item.passerelle }} 255.255.255.0"
+        parents:
+          - "interface {{ interface_lan }}.{{ item.vlan }}"
+      loop:
+        - { vlan: "{{ vlan_backoffice }}", passerelle: "{{ passerelle_backoffice }}" }
+        - { vlan: "{{ vlan_guichet }}", passerelle: "{{ passerelle_guichet }}" }
+        - { vlan: "{{ vlan_objets }}", passerelle: "{{ passerelle_objets }}" }
+        - { vlan: "{{ vlan_invites }}", passerelle: "{{ passerelle_invites }}" }
+        - { vlan: "{{ vlan_admin }}", passerelle: "{{ adresse_gestion }}" }
+
+    - name: Appliquer le filtre GUICHET-IN sur la sous-interface guichet
+      cisco.ios.ios_config:
+        lines:
+          - "ip access-group GUICHET-IN in"
+        parents:
+          - "interface {{ interface_lan }}.{{ vlan_guichet }}"
+
+    - name: Lien Internet / VPN vers le siege
+      cisco.ios.ios_config:
+        lines:
+          - "ip address {{ adresse_wan }} {{ masque_wan }}"
+        parents:
+          - "interface {{ interface_wan }}"
+
+    - name: Restreindre les VTY a SSH et au reseau d'administration
+      cisco.ios.ios_config:
+        lines:
+          - "access-class {{ acl_admin }} in"
+          - "exec-timeout 5 0"
+          - "logging synchronous"
+          - "transport input ssh"
+          - "login local"
+        parents:
+          - "line vty 0 4"
+
+    - name: Restreindre la console
+      cisco.ios.ios_config:
+        lines:
+          - "exec-timeout 5 0"
+          - "logging synchronous"
+          - "login local"
+        parents:
+          - "line con 0"
+
+    - name: Lire la configuration apres application
+      cisco.ios.ios_command:
+        commands:
+          - show running-config
+      register: cfg_apres
+
+    - name: Verifier la grille de durcissement
+      ansible.builtin.assert:
+        that:
+          - "'banner motd' in cfg_apres.stdout[0]"
+          - "'ntp server 10.10.99.20' in cfg_apres.stdout[0]"
+          - "'service timestamps log datetime msec localtime show-timezone' in cfg_apres.stdout[0]"
+          - "'logging host 10.10.99.30' in cfg_apres.stdout[0]"
+          - "'ip ssh version 2' in cfg_apres.stdout[0]"
+          - "'no ip http server' in cfg_apres.stdout[0]"
+          - "'no cdp run' in cfg_apres.stdout[0]"
+          - "'ip access-list standard ADMIN-SSH' in cfg_apres.stdout[0]"
+          - "'ip access-list extended GUICHET-IN' in cfg_apres.stdout[0]"
+          - "'transport input ssh' in cfg_apres.stdout[0]"
+          - "'username netdevops' in cfg_apres.stdout[0]"
+          - "'username secours' in cfg_apres.stdout[0]"
+        fail_msg: "Durcissement incomplet sur {{ inventory_hostname }}"
+        success_msg: "Routeur {{ inventory_hostname }} conforme a la configuration de reference"

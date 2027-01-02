@@ -1,0 +1,24 @@
+---
+# Inventaire Ansible du binome - depot infra-camtrust (TP13.2)
+# Les adresses de Kribi viennent du plan d'agence (plan-agence-kribi.txt).
+# A adapter si le lab fournit d'autres valeurs.
+all:
+  children:
+    agences_ios:
+      vars:
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.ios.ios
+      hosts:
+        kribi:
+          ansible_host: 10.40.99.1
+          ansible_user: netdevops
+          ansible_password: "{{ vault_ansible_password }}"
+    agences_vyos:
+      vars:
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: vyos.vyos.vyos
+      hosts:
+        kribi-vyos:
+          ansible_host: 10.40.99.2
+          ansible_user: netdevops
+          ansible_password: "{{ vault_ansible_password }}"

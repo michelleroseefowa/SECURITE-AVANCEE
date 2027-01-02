@@ -1,0 +1,8 @@
+ecart,constat,gravite,controle_lie,correction,responsable,delai_jours,preuve_attendue,statut
+E01,20 VyOS non qualifies sur CVE-2023-48795 et CVE-2024-6387 (KEV),Critique,A09/A10,Relever show version puis mettre a jour VyOS vers version corrigee par lot regional apres Batfish et routeur temoin,Exploitant reseau,14,show version + rapport Batfish + commit Git,ouvert
+E02,Preuves C01 a C14 non jointes au livrable,Elevee,A03/A06/A12,Executer les playbooks et tests puis produire les captures legendees,Binome / exploitant,7,livrable/captures/C01..C14,ouvert
+E03,Fenetres de changement non signees et 2 agences sans ticket,Elevee,A11,Faire signer les fenetres par le RSSI et ouvrir les tickets manquants,RSSI / exploitant,7,fenetres-changement.csv signe + tickets,ouvert
+E04,Registre de vulnerabilites incomplet pour Nkongsamba et Mbalmayo,Moyenne,A09,Completer le registre apres releve de version,Exploitant,10,registre-vulnerabilites.csv a jour,ouvert
+E05,Revue trimestrielle des regles Wazuh non planifiee,Moyenne,A07/A08,Ajouter une revue trimestrielle des regles 100310 a 100401 et un test wazuh-logtest,SOC,30,procedure + test wazuh-logtest,ouvert
+E06,Restauration depuis Git non testee,Moyenne,A04/A12,Tester la restauration d'une configuration depuis le depot sur un routeur temoin,Exploitant,30,commit + capture + rapport de test,ouvert
+E07,Empreintes des images systeme non relevees,Moyenne,A13,Relever et archiver les empreintes fabricant et les comparer aux images en place,Exploitant,30,releve empreintes signe,ouvert

@@ -1,0 +1,16 @@
+---
+# Adresses propres a l'agence de Kribi (routeur VyOS, si present dans le binome).
+agence: Kribi
+reseau_backoffice: 10.40.10.0/24
+passerelle_backoffice: 10.40.10.1
+reseau_guichet: 10.40.20.0/24
+passerelle_guichet: 10.40.20.1
+reseau_objets: 10.40.40.0/24
+passerelle_objets: 10.40.40.1
+reseau_invites: 10.40.50.0/24
+passerelle_invites: 10.40.50.1
+reseau_admin_agence: 10.40.99.0/24
+adresse_gestion: 10.40.99.1
+interface_admin: eth0
+interface_guichet: eth1
+interface_serveurs: eth2

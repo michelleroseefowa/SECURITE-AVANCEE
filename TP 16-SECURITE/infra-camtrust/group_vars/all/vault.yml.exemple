@@ -1,0 +1,12 @@
+---
+# Copier vers group_vars/all/vault.yml puis chiffrer :
+#   ansible-vault create group_vars/all/vault.yml
+# Ne jamais mettre vault.yml en clair dans Git.
+# Verifier : git grep -i password  (ne doit rien renvoyer)
+vault_ansible_password: "A-REMPLACER"
+vault_enable_secret_hash: "$1$SEL$A-REMPLACER"
+vault_admin_secret_hash: "$1$SEL$A-REMPLACER"
+vault_secours_secret_hash: "$1$SEL$A-REMPLACER"
+vault_ntp_key: "A-REMPLACER"
+vault_vyos_admin_password: "A-REMPLACER"
+vault_vyos_secours_password: "A-REMPLACER"

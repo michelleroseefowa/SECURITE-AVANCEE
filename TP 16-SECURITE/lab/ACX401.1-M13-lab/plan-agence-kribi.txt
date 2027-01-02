@@ -1,0 +1,41 @@
+ECNSA - ACX401.1 - M13, TP13.2 - Plan de l'agence de Kribi (ouverture 2027)
+==========================================================================
+CamTrust Bank (banque fictive). Adresses privees ; plage de documentation pour le lien
+Internet. Regle d'adressage du cours (M0, M4) : 10.<site>.<VLAN>.0/24 ;
+site 10 = siege, 20 = Douala, 30 = Garoua, 40 = Kribi.
+
+1. Plan d'adressage de l'agence (10.40.0.0/16)
+   Zone                   VLAN  Reseau          Passerelle   Exemples de machines
+   Back-office            10    10.40.10.0/24   10.40.10.1   postes du chef d'agence et du back-office
+   Guichets               20    10.40.20.0/24   10.40.20.1   postes de guichet 10.40.20.11 a .30 (ex. 10.40.20.15)
+   Objets connectes       40    10.40.40.0/24   10.40.40.1   cameras, controle d'acces
+   Invites                50    10.40.50.0/24   10.40.50.1   Wi-Fi visiteurs (Internet seulement)
+   Administration         99    10.40.99.0/24   -            routeur d'agence R-KRIBI : 10.40.99.1 (adresse de gestion)
+   Lien Internet / VPN    -     203.0.113.40/29 203.0.113.41 R-KRIBI cote fournisseur : 203.0.113.42
+   Tunnel VPN vers le siege (M6) : tout le trafic 10.40.0.0/16 <-> 10.10.0.0/16.
+
+2. Serveurs du siege utiles a l'agence
+   Reseau d'administration du siege   10.10.99.0/24 (bastion 10.10.99.10, SRV-ADMIN 10.10.99.20, SIEM 10.10.99.30)
+   NTP                                10.10.99.20
+   Collecteur syslog (SIEM)           10.10.99.30
+   Serveur applicatif core banking    10.10.100.15
+   Resolveurs DNS internes            10.10.100.10 et 10.10.100.11
+
+3. Extrait de la matrice de flux (M4) applicable a l'agence
+   Id   Source                        Destination                    Port          Decision
+   F04  Guichets 10.40.20.0/24        core banking 10.10.100.15      TCP 443       autorise
+   F05  Tous les postes de l'agence   DNS 10.10.100.10-11            UDP/TCP 53    autorise
+   F07  Administration 10.10.99.0/24  R-KRIBI 10.40.99.1             TCP 22        autorise (seul acces d'administration)
+   F08  R-KRIBI                       syslog 10.10.99.30             UDP 514       autorise
+   -    R-KRIBI                       NTP 10.10.99.20                UDP 123       autorise
+   F09  Invites 10.40.50.0/24         Internet                       TCP 80, 443   autorise
+   -    Guichets / back-office        R-KRIBI 10.40.99.1             TCP 22, 23    REFUSE (aucune administration depuis l'agence)
+   -    Guichets 10.40.20.0/24        base core banking 10.10.110.10 TCP 1521      REFUSE (zone sensible)
+   -    Invites 10.40.50.0/24         tout 10.0.0.0/8                tout          REFUSE
+   Tout ce qui n'est pas autorise est refuse.
+
+4. Exemples de verifications Batfish (a completer : au moins quatre)
+   - refuse : SSH 10.40.20.15 -> 10.40.99.1 (filtre ADMIN-SSH ou le nom de votre liste)
+   - refuse : SSH 10.40.10.20 -> 10.40.99.1
+   - autorise : SSH 10.10.99.10 -> 10.40.99.1
+   - autorise : TCP 443 10.40.20.15 -> 10.10.100.15

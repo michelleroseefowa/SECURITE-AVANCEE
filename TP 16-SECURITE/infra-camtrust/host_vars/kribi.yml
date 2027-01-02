@@ -1,0 +1,31 @@
+---
+# Plan d'adressage de l'agence de Kribi (plan-agence-kribi.txt, ouverture 2027)
+agence: Kribi
+# VLAN et reseaux de l'agence 10.40.0.0/16
+reseau_backoffice: 10.40.10.0/24
+passerelle_backoffice: 10.40.10.1
+reseau_guichet: 10.40.20.0/24
+passerelle_guichet: 10.40.20.1
+reseau_objets: 10.40.40.0/24
+passerelle_objets: 10.40.40.1
+reseau_invites: 10.40.50.0/24
+passerelle_invites: 10.40.50.1
+reseau_admin_agence: 10.40.99.0/24
+adresse_gestion: 10.40.99.1
+# Interfaces du routeur R-KRIBI
+interface_lan: GigabitEthernet0/0
+interface_wan: GigabitEthernet0/1
+vlan_backoffice: 10
+vlan_guichet: 20
+vlan_objets: 40
+vlan_invites: 50
+vlan_admin: 99
+# Lien Internet / VPN vers le siege (203.0.113.40/29)
+adresse_wan: 203.0.113.42
+masque_wan: 255.255.255.248
+passerelle_wan: 203.0.113.41
+# Serveurs du siege utiles a l'agence
+core_banking: 10.10.100.15
+dns_primaire: 10.10.100.10
+dns_secondaire: 10.10.100.11
+bastion_admin: 10.10.99.10

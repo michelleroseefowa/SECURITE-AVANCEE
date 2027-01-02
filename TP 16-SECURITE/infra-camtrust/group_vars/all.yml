@@ -1,0 +1,15 @@
+---
+# Valeurs communes a toutes les agences CamTrust (plan-agence-kribi.txt)
+ntp_principal: 10.10.99.20
+collecteur_syslog: 10.10.99.30
+reseau_admin_siege: 10.10.99.0/24
+reseau_admin_wildcard: 0.0.0.255
+banniere: >-
+  ACCES RESERVE. Reseau propriete de CamTrust Bank. Toute connexion est journalisee.
+  Les acces non autorises sont poursuivis.
+fuseau_horaire: WAT
+fuseau_decalage: 1
+compte_admin: netdevops
+compte_secours: secours
+ntp_key_id: 10
+syslog_facility: local6

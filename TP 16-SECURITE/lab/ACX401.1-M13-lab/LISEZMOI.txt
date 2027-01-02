@@ -1,0 +1,14 @@
+ECNSA - ACX401.1 - M13, TP13.2 - Fichiers fournis
+=================================================
+Toutes les donnees sont fictives (CamTrust Bank, adresses privees du cours, plage de
+documentation 203.0.113.0/24).
+
+plan-agence-kribi.txt
+    "Le plan de l'agence de Kribi fourni" (etape 3) : plan d'adressage 10.40.0.0/16,
+    serveurs du siege, extrait de la matrice de flux, exemples de verifications Batfish.
+    Servez-vous-en aussi pour host_vars/kribi.yml (etape 1).
+
+R-KRIBI-config-initiale.cfg
+    Configuration minimale de livraison du routeur (adresse de gestion 10.40.99.1 et SSH).
+    Copiez-la dans infra-camtrust/snapshot/configs/ pour comparer, avec Batfish, le
+    routeur "nu" et le routeur durci (remplacez-la ensuite par la configuration obtenue).

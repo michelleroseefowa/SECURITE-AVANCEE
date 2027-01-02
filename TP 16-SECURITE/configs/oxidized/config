@@ -1,0 +1,44 @@
+---
+# Oxidized - TP13.1 (sauvegarde et versionnement des configurations)
+# Fichier : ~/.config/oxidized/config (compte oxidized du serveur mutualise)
+username: oxidized
+password: CHANGER_PAR_VARIABLE_ENV_OXIDIZED_PASSWORD
+interval: 3600
+
+input:
+  default: ssh
+
+output:
+  default: git
+  git:
+    user: Oxidized
+    email: oxidized@camtrust.lab
+    repo: "/home/oxidized/configs.git"
+    single_repo: true
+
+source:
+  default: csv
+  csv:
+    file: "/home/oxidized/router.db"
+    delimiter: !ruby/regexp /:/
+    map:
+      name: 0
+      model: 1
+
+# Option IOS : compte a faible privilege + vue complete en lecture
+vars:
+  ios_rbac: true
+
+# Crochet post_store : previent le SIEM Wazuh a chaque nouvelle configuration
+hooks:
+  alerte_siem:
+    type: exec
+    events: [post_store]
+    cmd: 'logger -n 10.10.99.30 -P 514 -t oxidized "Configuration modifiee : $OX_NODE_NAME"'
+
+# Variante complete (facultative, TP13.1 etape 3) : eleve l'alerte hors fenetre declaree.
+# Commandes :
+#   sudo cp ../surveillance/verifier-derive.sh /usr/local/bin/ && sudo chmod 755 /usr/local/bin/verifier-derive.sh
+#   sudo cp ../surveillance/fenetres-changement.csv /etc/oxidized/
+# Remplacer alors cmd par : "/usr/local/bin/verifier-derive.sh"
+# et DEPOT_CONFIGS="/home/oxidized/configs.git" dans l'environnement du service.

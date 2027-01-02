@@ -1,0 +1,22 @@
+# Secrets et coffres Ansible : ne jamais publier en clair.
+**/vault.yml
+*vault*.yml
+!vault.yml.exemple
+*.key
+*.pem
+*.kdbx
+# Sauvegardes locales de configurations.
+configs/sauvegardes/*
+!configs/sauvegardes/.gitkeep
+configs/batfish/snapshots/*
+!configs/batfish/snapshots/.gitkeep
+configs/batfish/resultats/
+# Fichier de lab PNETLab et captures brutes.
+*.unl
+*.unl.bak
+*.pcap
+*.pcapng
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,25 @@
+#!/bin/bash
+# Gate pre-deploiement : refuse le push vers infra-camtrust si Batfish echoue.
+# Installation : cp pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+set -e
+
+AUDIT="$(cd "$(dirname "$0")/../../batfish" 2>/dev/null && pwd || pwd)/audit_flux.py"
+INTERDIT=1
+
+if [ -n "${BATFISH_SKIP:-}" ] && [ "$BATFISH_SKIP" = "1" ]; then
+  echo "AVERTISSEMENT : controle Batfish ignore (BATFISH_SKIP=1) - a justifier dans le ticket"
+  exit 0
+fi
+
+if [ ! -f "$AUDIT" ]; then
+  echo "audit_flux.py introuvable : push refuse"
+  exit 1
+fi
+
+if python "$AUDIT" --snapshot snapshots/courant --politique politiques/matrice-flux.json; then
+  echo "Batfish : politique de flux conforme, push autorise"
+  exit 0
+else
+  echo "Batfish : au moins un flux interdit est ouvert, push refuse"
+  exit 1
+fi

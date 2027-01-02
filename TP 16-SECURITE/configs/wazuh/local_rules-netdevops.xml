@@ -1,0 +1,57 @@
+<group name="camtrust,netdevops,">
+  <!-- TP13.1 - regle 100400 : message envoye par Oxidized (crochet post_store)
+       Gravite moyenne par defaut. -->
+  <rule id="100400" level="7">
+    <program_name>oxidized</program_name>
+    <match>Configuration modifiee</match>
+    <description>CamTrust - Configuration modifiee sur un equipement reseau ($(OX_NODE_NAME))</description>
+    <mitre>
+      <id>T1601</id>
+    </mitre>
+  </rule>
+
+  <!-- Meme evenement hors d'une fenetre de changement declaree (M9) : gravite elevee -->
+  <rule id="100401" level="12">
+    <if_sid>100400</if_sid>
+    <match>HORS FENETRE</match>
+    <description>CamTrust - Modification de configuration HORS FENETRE planifiee (derive)</description>
+    <group>configuration_change,derive,</group>
+    <mitre>
+      <id>T1601</id>
+    </mitre>
+  </rule>
+
+  <!-- Changement de configuration Cisco IOS (syslog %SYS-5-CONFIG_I) -->
+  <rule id="100310" level="5">
+    <decoded_as>cisco-ios</decoded_as>
+    <match>Cisco IOS:.*CONFIG_I|%SYS-5-CONFIG_I</match>
+    <description>CamTrust - Changement de configuration Cisco IOS detecte</description>
+    <mitre>
+      <id>T1601</id>
+    </mitre>
+  </rule>
+
+  <!-- Commit de configuration VyOS -->
+  <rule id="100311" level="5">
+    <match>vyos.*Commit|Commit successful</match>
+    <description>CamTrust - Commit de configuration VyOS detecte</description>
+    <mitre>
+      <id>T1601</id>
+    </mitre>
+  </rule>
+
+  <!-- Refus d'acces ou echec d'authentification reseau -->
+  <rule id="100312" level="4">
+    <match>%SEC-6-IPACCESSLOGP.*denied|Login failed|authentication failure</match>
+    <description>CamTrust - Refus d'acces ou echec d'authentification reseau</description>
+  </rule>
+
+  <!-- Echecs d'identification repetes sur un routeur (force brute SSH) -->
+  <rule id="100331" level="8" frequency="5" timeframe="120">
+    <if_matched_sid>100312</if_matched_sid>
+    <description>CamTrust - Echecs SSH repetes sur un equipement reseau</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+</group>

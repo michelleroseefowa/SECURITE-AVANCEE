@@ -1,0 +1,60 @@
+---
+- name: Durcissement des routeurs d'agence VyOS
+  hosts: agences_vyos
+  gather_facts: false
+  tasks:
+    - name: Lire la configuration actuelle
+      vyos.vyos.vyos_command:
+        commands:
+          - show configuration commands
+      register: cfg_avant
+
+    - name: Creer les comptes locaux (une seule fois)
+      vyos.vyos.vyos_config:
+        lines:
+          - "set system login user {{ compte_admin }} authentication plaintext-password {{ vault_vyos_admin_password }}"
+          - "set system login user {{ compte_admin }} level admin"
+          - "set system login user {{ compte_secours }} authentication plaintext-password {{ vault_vyos_secours_password }}"
+          - "set system login user {{ compte_secours }} level admin"
+      when: "'user ' ~ compte_admin ~ ' ' not in cfg_avant.stdout[0]"
+      no_log: true
+
+    - name: Appliquer la configuration de reference
+      vyos.vyos.vyos_config:
+        lines:
+          - "set system host-name '{{ inventory_hostname }}'"
+          - "set system time-zone 'Africa/Douala'"
+          - "set system login banner pre-login '{{ banniere }}'"
+          - "delete service telnet"
+          - "delete service https"
+          - "delete service snmp"
+          - "set service ssh port '22'"
+          - "set system syslog global facility all level 'notice'"
+          - "set system syslog host '{{ collecteur_syslog }}' facility all level 'notice'"
+          - "set system syslog host '{{ collecteur_syslog }}' protocol 'udp'"
+          - "set system ntp server '{{ ntp_principal }}'"
+          - "set system ntp server '{{ ntp_secondaire }}'"
+          - "set firewall global-options state-policy invalid action 'drop'"
+          - "set firewall ipv4 name 'ADMIN-SSH' default-action 'drop'"
+          - "set firewall ipv4 name 'ADMIN-SSH' rule 10 action 'accept'"
+          - "set firewall ipv4 name 'ADMIN-SSH' rule 10 protocol 'tcp'"
+          - "set firewall ipv4 name 'ADMIN-SSH' rule 10 destination port '22'"
+          - "set firewall ipv4 name 'ADMIN-SSH' rule 10 source address '{{ reseau_admin }}'"
+        save: true
+
+    - name: Lire la configuration apres application
+      vyos.vyos.vyos_command:
+        commands:
+          - show configuration commands
+      register: cfg_apres
+
+    - name: Verifier la configuration
+      ansible.builtin.assert:
+        that:
+          - "'set service ssh' in cfg_apres.stdout[0]"
+          - "'set system syslog host 10.10.99.30' in cfg_apres.stdout[0]"
+          - "'set system ntp server 10.10.99.30' in cfg_apres.stdout[0]"
+          - "'set system login banner' in cfg_apres.stdout[0]"
+          - "'set firewall ipv4 name ADMIN-SSH' in cfg_apres.stdout[0]"
+        fail_msg: "Durcissement incomplet sur {{ inventory_hostname }}"
+        success_msg: "Routeur {{ inventory_hostname }} conforme"

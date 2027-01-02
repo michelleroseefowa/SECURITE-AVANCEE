@@ -1,0 +1,68 @@
+{
+  "description": "Politiques de flux CamTrust verifiees avant deploiement (traduction de la matrice M4).",
+  "version": "1.0",
+  "reseau": "camtrust",
+  "snapshot": "courant",
+  "politiques": [
+    {
+      "id": "FLUX-01",
+      "libelle": "Aucun flux Internet vers le plan d'administration",
+      "srcIps": "203.0.113.0/24",
+      "dstIps": "10.255.0.0/24",
+      "applications": "*",
+      "verdict": "interdit",
+      "reference": "M4 - plan d'administration uniquement accessible depuis MGMT"
+    },
+    {
+      "id": "FLUX-02",
+      "libelle": "Aucun flux LAN agence vers le plan d'administration",
+      "srcIps": "10.20.0.0/16",
+      "dstIps": "10.255.0.0/24",
+      "applications": "*",
+      "verdict": "interdit",
+      "reference": "M4 - administration hors bande"
+    },
+    {
+      "id": "FLUX-03",
+      "libelle": "Aucun flux LAN d'une agence vers le LAN d'une autre agence",
+      "srcIps": "10.20.0.0/16",
+      "dstIps": "10.20.0.0/16",
+      "applications": "*",
+      "verdict": "interdit",
+      "reference": "M4 - cloisonnement inter-agences",
+      "note": "Controle par paires ci-dessous ; ce controle global est volontairement exclu du moteur (meme prefixe source et destination)."
+    },
+    {
+      "id": "FLUX-03-GOU-DLA",
+      "libelle": "Le LAN de Garoua (10.20.3.0/24) ne joint pas le LAN de Douala (10.20.1.0/24)",
+      "srcIps": "10.20.3.0/24",
+      "dstIps": "10.20.1.0/24",
+      "applications": "*",
+      "verdict": "interdit",
+      "reference": "M4 - cloisonnement inter-agences"
+    },
+    {
+      "id": "FLUX-04",
+      "libelle": "Aucun flux Internet vers les LAN d'agence",
+      "srcIps": "203.0.113.0/24",
+      "dstIps": "10.20.0.0/16",
+      "applications": "*",
+      "verdict": "interdit",
+      "reference": "M4 - expose uniquement le reverse proxy"
+    },
+    {
+      "id": "FLUX-05",
+      "libelle": "Aucun flux LAN agence vers l'administration du SIEM",
+      "srcIps": "10.20.0.0/16",
+      "dstIps": "10.10.99.0/24",
+      "applications": "SSH",
+      "verdict": "interdit",
+      "reference": "M4 - collecte syslog seulement (UDP 514)"
+    }
+  ],
+  "controles_structurels": [
+    "initIssues",
+    "undefinedReferences",
+    "unusedStructures"
+  ]
+}
